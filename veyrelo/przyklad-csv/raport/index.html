@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
-  <meta name="description" content="Przykładowy raport Veyrelo z audytu katalogu CSV. Zobacz wykryte problemy, poprawione wartości i źródło każdej korekty.">
+  <meta name="description" content="Przykładowy raport audytu CSV z wykrytymi błędami, korektami i osobną próbką wariantów WooCommerce przed i po poprawkach.">
   <title>Przykładowy raport audytu CSV · Veyrelo</title>
   <link rel="stylesheet" href="../../assets/toolkit.css">
 </head>
@@ -26,6 +26,7 @@
       <div class="actions">
         <a class="button primary" href="./dane-raportu.json" download>Pobierz dane raportu</a>
         <a class="button secondary" href="../VEYRELO_PRZYKLAD_CSV_AUDYT_BRIEF.zip" download>Pobierz cały przykład ZIP</a>
+        <a href="#warianty">Przejdź do wariantów WooCommerce</a>
       </div>
     </section>
     <section class="panel" aria-labelledby="issues">
@@ -53,6 +54,25 @@
 <tr><th scope="row">6 · Cena</th><td><em>pusto</em></td><td><code>34,90</code></td><td>Pozycja 5 w katalogu źródłowym</td></tr></tbody></table>
       </div>
       <p class="notice">Wynik obejmuje kontrole struktury, pól i składni. Ostateczny test importu zależy od wymagań konkretnego sklepu. Adresy z domeny example.invalid pełnią rolę danych testowych.</p>
+    </section>
+    <section class="panel" id="warianty" aria-labelledby="variants-title">
+      <h2 id="variants-title">Warianty WooCommerce przed importem</h2>
+      <p>W sześciu fikcyjnych rekordach wykryto cztery zgłoszenia. Każdą korektę porównano z katalogiem odniesienia. Ponowna kontrola tych samych reguł wykazała zero zgłoszeń.</p>
+      <div class="table-wrap" role="region" aria-label="Błędy wykryte w wariantach" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Rekord</th><th scope="col">Problem</th><th scope="col">Wynik korekty</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">3 i 4</th><td>Dwa warianty mają SKU <code>DEMO-101</code>.</td><td>Rekord 4 otrzymał odrębny SKU <code>DEMO-102</code>.</td></tr>
+            <tr><th scope="row">6</th><td>Zapis ceny <code>1,234</code> jest niejednoznaczny.</td><td>Wpisano cenę <code>24.90</code> z katalogu odniesienia.</td></tr>
+            <tr><th scope="row">6</th><td>Wariant wskazuje <code>DEMO-X</code>, którego nie ma w pliku.</td><td>Pole <code>Parent</code> wskazuje faktyczny produkt nadrzędny <code>DEMO-200</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <a class="button" href="./woocommerce-warianty-przed.csv" download>Pobierz CSV przed korektami</a>
+        <a class="button secondary" href="./woocommerce-warianty-po.csv" download>Pobierz CSV po korektach</a>
+      </div>
+      <p class="notice">Próba obejmuje kontrolę pliku i powiązania przez SKU. Udany import potwierdza się osobno na kopii testowej sklepu. <a href="https://woocommerce.com/document/product-csv-importer-exporter/#prepare-a-supplier-csv-for-variable-products">Dokumentacja importu WooCommerce</a>.</p>
     </section>
     <section class="panel" aria-labelledby="request">
       <h2 id="request">Sprawdź własny katalog</h2>

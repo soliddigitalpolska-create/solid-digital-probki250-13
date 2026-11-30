@@ -1,0 +1,7 @@
+Type,SKU,Name,Parent,Regular price,Attribute 1 name,Attribute 1 value(s),Attribute 1 visible,Attribute 1 global
+variable,DEMO-100,Deska demonstracyjna,,,Kolor,"Dąb, Orzech",1,0
+variation,DEMO-101,Deska demonstracyjna Dąb,DEMO-100,49.90,Kolor,Dąb,1,0
+variation,DEMO-101,Deska demonstracyjna Orzech,DEMO-100,59.90,Kolor,Orzech,1,0
+variable,DEMO-200,Próbka materiału,,,Kolor,Brąz,1,0
+variation,DEMO-201,Próbka materiału Brąz,DEMO-X,"1,234",Kolor,Brąz,1,0
+simple,DEMO-300,Produkt dodatkowy,,19.90,,,,
