@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l1comzatxpHlJ6/4lCqybZl47XYbB/5BwIr13LOlaag='; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'; font-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="description" content="Sprawdź plik CSV przed importem do WooCommerce. Przykładowy raport pokazuje powtórzone SKU, błędne ceny i brakujące powiązania wariantów.">
+  <meta name="description" content="Audyt CSV WooCommerce przed importem. Zobacz, jak duplikat SKU, pole Parent i zapis ceny zmieniły wynik rzeczywistego importu fikcyjnych danych.">
   <link rel="canonical" href="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/audyt-csv/">
   <meta property="og:title" content="Audyt katalogu CSV przed importem do WooCommerce">
   <meta property="og:description" content="Zobacz przykładowy raport błędów SKU, cen i wariantów. Możesz pobrać fikcyjne próbki przed i po korektach.">
@@ -30,7 +30,7 @@
       <p class="lead">Jeśli import pomija produkty, odrzuca ceny albo wykrywa powtórzone SKU, sprawdzimy Twój plik CSV przed wgraniem do sklepu. Otrzymasz raport, uzgodnione poprawki i wynik ponownej kontroli.</p>
       <div class="actions">
         <a class="button primary" href="mailto:solid.digital.polska@gmail.com?subject=Audyt%20CSV%20WooCommerce%20%7C%20CloudCode%20Studio&amp;body=Dzie%C5%84%20dobry%2C%0D%0A%0D%0Achc%C4%99%20zapyta%C4%87%20o%20audyt%20CSV%20przed%20importem%20do%20WooCommerce.%0D%0A%0D%0ALiczba%20rekord%C3%B3w%20i%20wariant%C3%B3w%3A%0D%0ACo%20nie%20dzia%C5%82a%20lub%20co%20mam%20sprawdzi%C4%87%3A%0D%0ACzy%20mam%20katalog%20%C5%BAr%C3%B3d%C5%82owy%20z%20poprawnymi%20danymi%3A%0D%0AOczekiwany%20termin%3A%0D%0A">Zapytaj o audyt e-mailem</a>
-        <a class="button secondary" href="../przyklad-csv/raport/">Zobacz przykładowy raport</a>
+        <a class="button secondary" href="../przyklad-csv/raport/#wynik-importu">Zobacz wynik próbnego importu</a>
       </div>
       <p>Zakres usługi obejmuje jeden plik UTF-8 do 1000 rekordów produktów. Dobierzemy cenę i termin po sprawdzeniu próbki 5–20 anonimowych wierszy z nagłówkami. <a href="#dopasowanie">Sprawdź, czy audyt pasuje</a>.</p>
       <p>W pierwszej wiadomości podaj liczbę rekordów i opisz problem. Próbkę danych produktowych prześlij po uzgodnieniu zakresu. <a href="../przyklad-csv/#zapytanie">Przygotuj treść zapytania</a> lub <a href="../csv/">otwórz bezpłatny audytor CSV</a>.</p>
@@ -111,10 +111,10 @@
 
     <section class="panel" aria-labelledby="example-heading">
       <h2 id="example-heading">Zobacz, jak wygląda wynik</h2>
-      <p>Audyt fikcyjnego katalogu pięciu produktów wykazał sześć problemów w czterech rekordach. Raport pokazuje, które wartości poprawiono na podstawie katalogu źródłowego i co dała ponowna kontrola.</p>
+      <p>W próbie na fikcyjnych danych WooCommerce pominął wariant z powtórzonym SKU i zapisał cenę <code>1,234</code> jako 1234,00 zł. Po korektach importer zapisał trzy produkty i trzy warianty bez pominięć i błędów.</p>
       <div class="actions">
-        <a class="button" href="../przyklad-csv/raport/">Zobacz porównanie przed i po</a>
-        <a class="button secondary" href="../przyklad-csv/raport/#warianty">Zobacz próbkę wariantów WooCommerce</a>
+        <a class="button" href="../przyklad-csv/raport/#wynik-importu">Porównaj wynik importu przed i po</a>
+        <a class="button secondary" href="../przyklad-csv/raport/#warianty">Pobierz próbki CSV wariantów</a>
         <a class="button secondary" href="../przyklad-csv/">Przejdź przykład krok po kroku</a>
       </div>
     </section>

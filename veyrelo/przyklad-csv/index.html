@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hbrewWWKXJaEfdC7iKrPDw1GkWPV5xHLRPfRcLjyDvQ='; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'; font-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-R9bU93Xoc4v/qKInroelNclQHb8o8saRGVev19B6No8='; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'; font-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Fikcyjny przykład Veyrelo: 5 produktów w CSV, raport z 6 problemami, jawne korekty ze źródła i brief z kryteriami odbioru. Pobierz materiały i powtórz ćwiczenie.">
   <title>CSV → raport → brief — przykład Veyrelo</title>
@@ -152,11 +152,12 @@
           <label for="inquiry-preview">Gotowa wiadomość</label>
           <textarea id="inquiry-preview" rows="9" readonly placeholder="Tutaj pojawi się tekst do skopiowania."></textarea>
           <div class="actions">
+            <a class="button secondary" id="inquiry-email" href="mailto:solid.digital.polska@gmail.com?subject=Audyt%20CSV%20WooCommerce%20%7C%20CloudCode%20Studio">Napisz e-mail do CloudCode Studio</a>
             <button id="inquiry-copy" type="button" disabled>Skopiuj zapytanie</button>
             <button class="secondary" id="inquiry-download" type="button" disabled>Pobierz tekst</button>
           </div>
           <p id="inquiry-status" class="status" role="status"></p>
-          <p class="muted">Skopiuj tekst i wyślij go <a href="mailto:solid.digital.polska@gmail.com?subject=Audyt%20CSV%20WooCommerce%20%7C%20CloudCode%20Studio">e-mailem do CloudCode Studio</a> albo wklej w rozpoczętej rozmowie na Useme. Cenę i termin ustalimy po sprawdzeniu próbki.</p>
+          <p class="muted">Jeśli piszesz przez Useme, wklej tekst w rozpoczętej rozmowie. Cenę i termin ustalimy po sprawdzeniu próbki.</p>
           <noscript>W wiadomości podaj system docelowy, opis problemu oraz liczbę produktów, jeśli ją znasz.</noscript>
         </div>
       </div>
@@ -174,17 +175,48 @@
       const size = document.getElementById('inquiry-size');
       const source = document.getElementById('inquiry-source');
       const preview = document.getElementById('inquiry-preview');
+      const email = document.getElementById('inquiry-email');
       const copy = document.getElementById('inquiry-copy');
       const download = document.getElementById('inquiry-download');
       const status = document.getElementById('inquiry-status');
+      const genericEmailHref = email.getAttribute('href');
+      const genericEmailLabel = email.textContent;
+      const preparedEmailPrefix = genericEmailHref + encodeURIComponent(' | formularz WWW') + '&body=';
+      const maxMailtoLength = 1800;
 
-      fields.addEventListener('input', event => {
+      function resetEmail() {
+        email.href = genericEmailHref;
+        email.textContent = genericEmailLabel;
+      }
+
+      function invalidatePreparedMessage(event) {
         event.target.setCustomValidity('');
         if (preview.value) status.textContent = 'Dane się zmieniły. Przygotuj tekst ponownie.';
         preview.value = '';
+        resetEmail();
         copy.disabled = true;
         download.disabled = true;
-      });
+      }
+
+      fields.addEventListener('input', invalidatePreparedMessage);
+      fields.addEventListener('change', invalidatePreparedMessage);
+
+      function prepareEmail(message) {
+        let href;
+        try {
+          href = preparedEmailPrefix + encodeURIComponent(message.replace(/\n/g, '\r\n'));
+        } catch {
+          resetEmail();
+          return 'Skopiuj lub pobierz tekst, aby wkleić go do e-maila.';
+        }
+        if (href.length > maxMailtoLength) {
+          resetEmail();
+          return 'Tekst jest za długi, by wstawić go do linku e-mail. Skopiuj go lub pobierz.';
+        }
+        email.href = href;
+        email.textContent = 'Otwórz gotowy e-mail';
+        return 'Wiadomość gotowa. Otwórz ją w poczcie albo skopiuj tekst.';
+      }
 
       document.getElementById('inquiry-generate').addEventListener('click', () => {
         target.setCustomValidity(target.value.trim().length < 2 ? 'Podaj nazwę systemu docelowego.' : '');
@@ -200,7 +232,7 @@
         preview.value = lines.join('\n');
         copy.disabled = false;
         download.disabled = false;
-        status.textContent = 'Tekst gotowy do skopiowania.';
+        status.textContent = prepareEmail(preview.value);
         preview.focus();
       });
 
