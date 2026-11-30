@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>Aktualizacja cen w WooCommerce z CSV | Veyrelo</title>
+  <meta name="description" content="Porównamy cennik dostawcy z eksportem WooCommerce po SKU. Raport zmian, wyjaśnienia i CSV do importu dla maksymalnie 3 000 SKU. Zobacz wynik próby.">
+  <link rel="canonical" href="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/aktualizacja-cen-woocommerce/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:site_name" content="Veyrelo · CloudCode Studio">
+  <meta property="og:title" content="Aktualizacja cen w WooCommerce z CSV">
+  <meta property="og:description" content="Porównanie po SKU, raport zmian i CSV do importu. Zobacz próbę na dwóch fikcyjnych plikach po 3 000 wierszy.">
+  <meta property="og:url" content="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/aktualizacja-cen-woocommerce/">
+  <link rel="stylesheet" href="../assets/toolkit.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do oferty</a>
+  <header class="topbar">
+    <a class="brand" href="../">Veyrelo</a>
+    <nav aria-label="Oferta aktualizacji cen">
+      <a href="#zakres">Zakres</a>
+      <a href="#proba">Wynik próby</a>
+      <a href="#kontakt">Wycena</a>
+    </nav>
+  </header>
+  <main id="main" class="container">
+    <section class="hero" aria-labelledby="tytul">
+      <h1 id="tytul">Aktualizacja cen w WooCommerce</h1>
+      <p class="lead">Porównamy jeden cennik dostawcy z eksportem sklepu po SKU. Otrzymasz raport różnic, listę wierszy do wyjaśnienia i plik CSV z cenami do aktualizacji.</p>
+      <p><strong>Wstępnie 1&nbsp;300 zł netto</strong> za cennik do 3&nbsp;000 SKU. Termin wynosi do trzech dni roboczych od otrzymania plików i uzgodnienia zakresu.</p>
+      <div class="actions">
+        <a class="button primary" href="#kontakt">Zapytaj o wycenę</a>
+        <a class="button secondary" href="#proba">Zobacz wynik próby</a>
+      </div>
+    </section>
+
+    <section id="zakres" class="panel" aria-labelledby="zakres-tytul">
+      <h2 id="zakres-tytul">Co otrzymasz</h2>
+      <ul>
+        <li><strong>Raport zmian cen.</strong> Dotychczasowa i docelowa cena regularna dla SKU, przy których kwota się zmienia.</li>
+        <li><strong>Listę pozycji do wyjaśnienia.</strong> Na przykład powtórzone SKU, niejednoznaczne ceny lub pozycje występujące tylko w jednym pliku.</li>
+        <li><strong>CSV przygotowany do aktualizacji.</strong> Do pliku trafiają tylko jednoznaczne zmiany. Gdy dostępna jest kopia testowa sklepu, sprawdzimy na niej próbkę importu.</li>
+      </ul>
+    </section>
+
+    <section id="proba" class="panel" aria-labelledby="proba-tytul">
+      <h2 id="proba-tytul">Wynik próby na 3&nbsp;000 wierszy</h2>
+      <p>Porównaliśmy dwa fikcyjne pliki po 3&nbsp;000 wierszy. Wynik obejmował <strong>2 ceny do aktualizacji</strong>, <strong>2&nbsp;993 ceny bez zmiany</strong> i <strong>6 SKU do wyjaśnienia</strong>, w tym jedno występujące tylko u dostawcy.</p>
+      <p>Plik z dwiema zmianami wczytaliśmy standardowym importerem WooCommerce 11.3.1 w osobnym sklepie testowym z ośmioma produktami prostymi. Importer zapisał obie ceny, zgłosił zero błędów i pominięć oraz nie dodał produktów. Odczyt po imporcie potwierdził zachowanie identyfikatorów wszystkich ośmiu pozycji i cen sześciu pozycji kontrolnych.</p>
+      <div class="actions">
+        <a class="button secondary" href="../../cloudcode-pilots/veyrelo-proba-aktualizacji-cen.zip" download>Pobierz pliki i wynik próby (ZIP)</a>
+        <a href="../../cloudcode-pilots/#proba-aktualizacji-cen">Otwórz opis próby w portfolio</a>
+      </div>
+    </section>
+
+    <section id="kontakt" class="panel" aria-labelledby="kontakt-tytul">
+      <h2 id="kontakt-tytul">Zapytaj o wycenę</h2>
+      <p>W pierwszej wiadomości podaj liczbę SKU, format cennika i oczekiwany termin. Napisz też, czy masz eksport WooCommerce z kolumnami SKU i cena regularna.</p>
+      <div class="actions">
+        <a class="button primary" href="mailto:solid.digital.polska@gmail.com?subject=Aktualizacja%20cen%20WooCommerce%20%7C%20CloudCode%20Studio&amp;body=Dzie%C5%84%20dobry%2C%0D%0A%0D%0Achc%C4%99%20zapyta%C4%87%20o%20aktualizacj%C4%99%20cen%20w%20WooCommerce.%0D%0A%0D%0ALiczba%20SKU%3A%0D%0AFormat%20cennika%20dostawcy%3A%0D%0ACzy%20mam%20eksport%20WooCommerce%20z%20SKU%20i%20cen%C4%85%20regularn%C4%85%3A%0D%0AOczekiwany%20termin%3A%0D%0A">Zapytaj e-mailem</a>
+        <a class="button secondary" href="https://useme.com/pl/roles/contractor/cloudcode-studio,633782/">Zapytaj przez Useme</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>Veyrelo · CloudCode Studio</p>
+    <a href="../../cloudcode-pilots/">Zobacz pozostałe próbki CloudCode Studio</a>
+  </footer>
+</body>
+</html>
