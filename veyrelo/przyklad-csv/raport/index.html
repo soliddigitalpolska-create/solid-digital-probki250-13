@@ -76,7 +76,20 @@
         <a class="button" href="./woocommerce-warianty-przed.csv" download>Pobierz CSV przed korektami</a>
         <a class="button secondary" href="./woocommerce-warianty-po.csv" download>Pobierz CSV po korektach</a>
       </div>
-      <p class="notice">Próba obejmuje kontrolę pliku i powiązania przez SKU. Udany import potwierdza się osobno na kopii testowej sklepu. <a href="https://woocommerce.com/document/product-csv-importer-exporter/#prepare-a-supplier-csv-for-variable-products">Dokumentacja importu WooCommerce</a>.</p>
+      <h3 id="wynik-importu">Wynik próbnego importu w WooCommerce 11.3.1</h3>
+      <p>Obie próbki wczytano standardowym importerem CSV WooCommerce, każdą do osobnego, pustego katalogu testowego w PLN. Po imporcie ponownie odczytano zapisane produkty, ceny i powiązania wariantów.</p>
+      <div class="table-wrap" role="region" aria-label="Porównanie wyników importu WooCommerce" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Sprawdzenie</th><th scope="col">Przed korektami</th><th scope="col">Po korektach</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Duplikat SKU</th><td>Importer pominął drugi wariant o SKU <code>DEMO-101</code>.</td><td>Importer zapisał oba warianty, <code>DEMO-101</code> i <code>DEMO-102</code>, przy <code>DEMO-100</code>.</td></tr>
+            <tr><th scope="row">Produkt nadrzędny</th><td><code>DEMO-201</code> trafił do tymczasowego rekordu importu <code>DEMO-X</code>.</td><td><code>DEMO-201</code> trafił do właściwego produktu <code>DEMO-200</code>.</td></tr>
+            <tr><th scope="row">Cena wariantu</th><td>Wartość <code>1,234</code> zapisano jako 1234,00 zł.</td><td>Zapisano oczekiwaną cenę 24,90 zł.</td></tr>
+            <tr><th scope="row">Podsumowanie importera</th><td>3 produkty, 2 warianty i 1 pominięty wiersz.</td><td>3 produkty, 3 warianty, 0 pominiętych wierszy i 0 błędów.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="notice">Wynik dotyczy sześciu fikcyjnych rekordów w pustym sklepie. Dla własnego katalogu powtórz próbę na kopii sklepu, uwzględniając produkty już zapisane. <a href="https://woocommerce.com/document/product-csv-importer-exporter/#prepare-a-supplier-csv-for-variable-products">Dokumentacja importu WooCommerce</a>.</p>
     </section>
     <section class="panel" aria-labelledby="request">
       <h2 id="request">Sprawdź własny katalog</h2>
