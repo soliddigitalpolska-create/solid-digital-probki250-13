@@ -1,0 +1,68 @@
+{
+  "samples": [
+    {
+      "id": "veyrelo/audyt-csv",
+      "url": "https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/audyt-csv/",
+      "title": "Audyt katalogu CSV przed importem",
+      "summary": "Zakres sprawdzenia pliku produktowego, przykładowy raport i lista informacji potrzebnych do wyceny.",
+      "categories": ["SKLEP", "UX"],
+      "tags": ["woocommerce", "csv", "sku", "gtin", "import", "hurtownia", "veyrelo"]
+    },
+    {
+      "id": "veyrelo/csv",
+      "url": "https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/csv/",
+      "title": "Audytor CSV produktów w przeglądarce",
+      "summary": "Sprawdź w pliku powtórzone SKU, ceny, GTIN i składnię adresów URL. Raport zapiszesz lokalnie.",
+      "categories": ["SKLEP", "IT"],
+      "tags": ["csv", "woocommerce", "katalog", "walidacja", "sku"]
+    },
+    {
+      "id": "veyrelo/brief",
+      "url": "https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/brief/",
+      "title": "Kreator briefu i kryteriów odbioru",
+      "summary": "Przygotuj zakres automatyzacji lub integracji, wskaż materiały i zapisz brief w Markdown lub JSON.",
+      "categories": ["BIUROWE", "AUTOMATYZACJA"],
+      "tags": ["brief", "odbiór", "wymagania", "integracja", "projekt"]
+    },
+    {
+      "id": "cloudcode-pilots/checkout-reconcile-20261122",
+      "url": "https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/cloudcode-pilots/checkout-reconcile-20261122/",
+      "title": "Uzgodnienie checkoutu i eksportu zamówień",
+      "summary": "Fikcyjna próbka wychwytuje brak kaucji, różnicę waluty i duplikaty na podstawie danych wejściowych.",
+      "categories": ["SKLEP", "IT"],
+      "tags": ["checkout", "woocommerce", "shopify", "kaucja", "waluta", "cloudcode"]
+    },
+    {
+      "id": "cloudcode-pilots/promo-rules-20261122",
+      "url": "https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/cloudcode-pilots/promo-rules-20261122/",
+      "title": "Kalkulator reguł promocji sklepu",
+      "summary": "Porównaj wyniki promocji koszyka i podstawy obliczeń na zestawie przykładowych reguł.",
+      "categories": ["SKLEP", "MARKETING"],
+      "tags": ["rabat", "promocja", "koszyk", "kalkulator", "cloudcode"]
+    },
+    {
+      "id": "cloudcode-pilots/product-motion-20261122",
+      "url": "https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/cloudcode-pilots/product-motion-20261122/",
+      "title": "Film produktowy 15 sekund",
+      "summary": "Próbka pionowego filmu z autorskim modelem 3D, animacją kamery, napisami i dźwiękiem.",
+      "categories": ["VIDEO", "3D"],
+      "tags": ["film", "reels", "produkt", "animacja", "model 3d", "cloudcode"]
+    },
+    {
+      "id": "cloudcode-pilots/moto-baner-rollup-20261122",
+      "url": "https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/cloudcode-pilots/moto-baner-rollup-20261122/",
+      "title": "Projekt banera i roll-upu",
+      "summary": "Dwie palety kolorów, opcjonalne prowadnice i przykładowy eksport SVG w obu formatach.",
+      "categories": ["GRAFIKA", "DTP"],
+      "tags": ["baner", "roll-up", "svg", "druk", "cloudcode"]
+    },
+    {
+      "id": "gotowce/shopify-pomiar-zakupu",
+      "url": "https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/gotowce/shopify-pomiar-zakupu/",
+      "title": "Kontrola zdarzenia purchase w Shopify i GA4",
+      "summary": "Porównaj przykładowy niepoprawny i poprawny pomiar zakupu w fikcyjnych danych.",
+      "categories": ["SKLEP", "IT"],
+      "tags": ["shopify", "ga4", "purchase", "analityka", "pomiar"]
+    }
+  ]
+}

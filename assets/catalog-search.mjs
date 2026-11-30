@@ -1,4 +1,5 @@
 const BASE = 'https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/';
+const MAX_CATALOG_ROWS = 1000;
 export const CATEGORY_LABELS = Object.freeze({ WWW: 'Strony internetowe', SKLEP: 'Sklepy i e-commerce', AUTOMATYZACJA: 'Automatyzacje', IT: 'Aplikacje i integracje', GRAFIKA: 'Grafika i identyfikacja', UX: 'UX i audyty', DTP: 'Dokumenty i skład', VIDEO: 'Wideo i animacja', MARKETING: 'Marketing', BIUROWE: 'Procesy i organizacja', '3D': 'Projekty 3D', COPY: 'Treści', TLUMACZENIA: 'Wersje językowe' });
 
 export function normalizeText(value) {
@@ -7,7 +8,7 @@ export function normalizeText(value) {
 }
 
 export function prepareCatalog(rows) {
-  if (!Array.isArray(rows) || rows.length > 1000) throw new Error('Nieprawidłowy katalog.');
+  if (!Array.isArray(rows) || rows.length > MAX_CATALOG_ROWS) throw new Error('Nieprawidłowy katalog.');
   const seen = new Set();
   return rows.flatMap(row => {
     if (!row || typeof row.id !== 'string' || !/^[a-z0-9][a-z0-9-]*(?:\/[a-z0-9][a-z0-9-]*){0,4}$/u.test(row.id)
@@ -34,6 +35,15 @@ export function findSamples(items, query, category) {
 export function readFilters(search) {
   const params = new URLSearchParams(search), category = params.get('kategoria') || '';
   return { query: (params.get('q') || '').slice(0, 160), category: Object.hasOwn(CATEGORY_LABELS, category) ? category : '' };
+}
+
+async function loadRows(filename, timeout) {
+  const url = new URL('./assets/' + filename, document.baseURI);
+  const response = await fetch(url, { signal: AbortSignal.timeout(timeout) });
+  if (!response.ok) throw new Error('Katalog niedostępny.');
+  const data = await response.json();
+  if (!Array.isArray(data.samples)) throw new Error('Katalog ma nieprawidłowy format.');
+  return data.samples;
 }
 
 async function mountCatalog() {
@@ -71,9 +81,14 @@ async function mountCatalog() {
     history.replaceState(null, '', url);
   };
   try {
-    const response = await fetch(new URL('./assets/portfolio-catalog.json', document.baseURI), { signal: AbortSignal.timeout(15000) });
-    if (!response.ok) throw new Error('Katalog niedostępny.');
-    const data = await response.json(); items = prepareCatalog(data.samples);
+    const [baseRows, recentRows] = await Promise.all([
+      loadRows('portfolio-catalog.json', 15000),
+      loadRows('portfolio-recent.json', 3000).catch(() => []),
+    ]);
+    const rows = baseRows.length + recentRows.length <= MAX_CATALOG_ROWS
+      ? baseRows.concat(recentRows)
+      : baseRows;
+    items = prepareCatalog(rows);
     if (!items.length) throw new Error('Katalog jest pusty.');
     const available = new Set(items.flatMap(item => item.categories));
     for (const [value, label] of Object.entries(CATEGORY_LABELS)) {
