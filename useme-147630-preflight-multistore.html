@@ -87,26 +87,39 @@ const existingNames = new Map([["1|DEMO-100", "Uchwyt A"], ["2|DEMO-100", "Uchwy
 
 function parseCsv(input) {
   const records = [];
-  let row = [], cell = "", quoted = false;
+  let row = [], cell = "", state = "start";
   const data = input.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
   for (let i = 0; i < data.length; i++) {
     const char = data[i];
-    if (char === '"') {
-      if (quoted && data[i + 1] === '"') {cell += '"'; i++;}
-      else if (quoted || !cell.trim()) quoted = !quoted;
-      else throw new Error("Cudzysłów w niewłaściwym miejscu.");
-    } else if (!quoted && (char === ";" || char === "\n")) {
+    if (state === "quoted") {
+      if (char === '"') {
+        if (data[i + 1] === '"') {
+          cell += '"';
+          i++;
+        } else {
+          state = "closed";
+        }
+      } else {
+        cell += char;
+      }
+    } else if (char === ";" || char === "\n") {
       row.push(cell.trim());
       cell = "";
+      state = "start";
       if (char === "\n") {
         if (row.some(Boolean)) records.push(row);
         row = [];
       }
+    } else if (state === "closed") {
+      if (char.trim()) throw new Error("Niedozwolony znak po zamykającym cudzysłowie.");
+    } else if (char === '"') {
+      if (cell.trim()) throw new Error("Cudzysłów w niewłaściwym miejscu.");
+      state = "quoted";
     } else {
       cell += char;
     }
   }
-  if (quoted) throw new Error("Brakuje zamknięcia cudzysłowu.");
+  if (state === "quoted") throw new Error("Brakuje zamknięcia cudzysłowu.");
   row.push(cell.trim());
   if (row.some(Boolean)) records.push(row);
   return records;
