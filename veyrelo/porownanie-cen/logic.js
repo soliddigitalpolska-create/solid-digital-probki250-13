@@ -1,10 +1,12 @@
-import { detectDelimiter, parseCSV, parsePrice } from '../csv/logic.js';
+import { detectDelimiter, parseCSV, parsePrice, validateGTIN } from '../csv/logic.js';
 import { getMessages } from './messages.js';
 
 const rowLimit = 3000;
 const priceHeaders = new Set(['regular price', 'target regular price pln', 'cena regularna', 'cena']);
+const gtinHeaders = new Set(['gtin', 'ean', 'upc', 'gtin, upc, ean, or isbn']);
+const validSku = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$/;
 
-function readPriceRows(text, label, messages) {
+function readTable(text, label, messages) {
   let delimiter;
   try {
     ({ delimiter } = detectDelimiter(text));
@@ -19,30 +21,88 @@ function readPriceRows(text, label, messages) {
   if (new Set(names).size !== names.length) {
     throw new Error(`${label}: ${messages.repeatedHeaders}`);
   }
-  const skuIndex = names.indexOf('sku');
   const priceIndexes = names.flatMap((name, index) => priceHeaders.has(name) ? [index] : []);
+  return { names, records, priceIndexes };
+}
+
+function checkRecordCount(records, label, messages) {
+  if (!records.length) throw new Error(`${label}: ${messages.emptyRows}`);
+  if (records.length > rowLimit) throw new Error(`${label}: ${messages.rowLimit(rowLimit)}`);
+}
+
+function addRow(rows, key, row) {
+  const matches = rows.get(key) ?? [];
+  matches.push(row);
+  rows.set(key, matches);
+}
+
+function readPriceRows(text, label, messages, isStore) {
+  const { names, records, priceIndexes } = readTable(text, label, messages);
+  const skuIndex = names.indexOf('sku');
   if (skuIndex === -1 || priceIndexes.length !== 1) {
     throw new Error(`${label}: ${messages.requiredColumns}`);
   }
-  if (!records.length) throw new Error(`${label}: ${messages.emptyRows}`);
-  if (records.length > rowLimit) throw new Error(`${label}: ${messages.rowLimit(rowLimit)}`);
+  checkRecordCount(records, label, messages);
 
   const rows = new Map();
-  const invalidSkus = [];
+  const exceptions = [];
   for (const { line, values } of records) {
     const rawSku = values[skuIndex];
     const sku = rawSku.trim();
-    if (!/^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$/.test(sku)) {
-      invalidSkus.push({ line, sku });
+    if (!validSku.test(sku)) {
+      exceptions.push({
+        sku,
+        reason: isStore ? messages.invalidShopSku : messages.invalidSupplierSku,
+        shopLines: isStore ? [line] : [],
+        supplierLines: isStore ? [] : [line],
+      });
       continue;
     }
 
-    const key = sku.toLowerCase();
-    const matches = rows.get(key) ?? [];
-    matches.push({ line, sku, padded: sku !== rawSku, price: values[priceIndexes[0]].trim() });
-    rows.set(key, matches);
+    addRow(rows, sku.toLowerCase(), {
+      line, sku, padded: sku !== rawSku, price: values[priceIndexes[0]].trim(),
+    });
   }
-  return { rows, invalidSkus, recordCount: records.length };
+  return { rows, exceptions, recordCount: records.length };
+}
+
+function readGtinPriceRows(text, label, messages, isStore) {
+  const { names, records, priceIndexes } = readTable(text, label, messages);
+  const skuIndex = names.indexOf('sku');
+  const gtinIndexes = names.flatMap((name, index) => gtinHeaders.has(name) ? [index] : []);
+  if (gtinIndexes.length !== 1 || priceIndexes.length !== 1 || (isStore && skuIndex === -1)) {
+    throw new Error(`${label}: ${isStore ? messages.gtinShopColumns : messages.gtinSupplierColumns}`);
+  }
+  checkRecordCount(records, label, messages);
+
+  const rows = new Map();
+  const skuCounts = new Map();
+  const exceptions = [];
+  for (const { line, values } of records) {
+    const rawSku = isStore ? values[skuIndex] : '';
+    const sku = rawSku.trim();
+    const skuKey = sku.toLowerCase();
+    const gtin = values[gtinIndexes[0]].trim();
+    if (isStore && validSku.test(sku)) {
+      skuCounts.set(skuKey, (skuCounts.get(skuKey) ?? 0) + 1);
+    }
+
+    if (!validateGTIN(gtin).valid || /^0+$/.test(gtin)) {
+      exceptions.push({
+        sku,
+        gtin,
+        reason: isStore ? messages.invalidShopGtin : messages.invalidSupplierGtin,
+        shopLines: isStore ? [line] : [],
+        supplierLines: isStore ? [] : [line],
+      });
+      continue;
+    }
+
+    addRow(rows, gtin.padStart(14, '0'), {
+      line, sku, gtin, padded: sku !== rawSku, price: values[priceIndexes[0]].trim(),
+    });
+  }
+  return { rows, skuCounts, exceptions, recordCount: records.length };
 }
 
 function readPrice(text) {
@@ -53,7 +113,7 @@ function readPrice(text) {
   return { amount: `${whole.replace(/^0+(?=\d)/, '')}.${cents.padEnd(2, '0')}` };
 }
 
-function blockReason(shopRows, supplierRows, oldPrice, newPrice, messages) {
+function skuMatchError(shopRows, supplierRows, messages) {
   const [shop] = shopRows;
   const [supplier] = supplierRows;
   if (shopRows.length > 1) return messages.duplicateShop;
@@ -62,6 +122,22 @@ function blockReason(shopRows, supplierRows, oldPrice, newPrice, messages) {
   if (!shop) return messages.onlySupplier;
   if (!supplier) return messages.missingSupplier;
   if (shop.sku !== supplier.sku) return messages.differentSku;
+  return null;
+}
+
+function gtinMatchError(shopRows, supplierRows, messages, skuCounts) {
+  const [shop] = shopRows;
+  if (shopRows.length > 1) return messages.duplicateShopGtin;
+  if (supplierRows.length > 1) return messages.duplicateSupplierGtin;
+  if (!shop) return messages.gtinOnlySupplier;
+  if (!supplierRows.length) return messages.gtinMissingSupplier;
+  if (!validSku.test(shop.sku)) return messages.invalidShopSku;
+  if (shop.padded) return messages.paddedSku;
+  if (skuCounts.get(shop.sku.toLowerCase()) > 1) return messages.duplicateShop;
+  return null;
+}
+
+function priceError(oldPrice, newPrice, messages) {
   if (oldPrice.error) return messages.invalidStorePrice;
   if (newPrice.error === 'empty') return messages.emptySupplierPrice;
   if (newPrice.error === 'PRICE_AMBIGUOUS') return messages.ambiguousSupplierPrice;
@@ -69,10 +145,12 @@ function blockReason(shopRows, supplierRows, oldPrice, newPrice, messages) {
   return null;
 }
 
-export function comparePrices(shopText, supplierText, language) {
+export function comparePrices(shopText, supplierText, language, matchBy = 'sku') {
   const messages = getMessages(language);
-  const shop = readPriceRows(shopText, messages.shop, messages);
-  const supplier = readPriceRows(supplierText, messages.supplier, messages);
+  const matchByGtin = matchBy === 'gtin';
+  const readRows = matchByGtin ? readGtinPriceRows : readPriceRows;
+  const shop = readRows(shopText, messages.shop, messages, true);
+  const supplier = readRows(supplierText, messages.supplier, messages, false);
   const result = {
     currency: 'PLN',
     shopRecords: shop.recordCount,
@@ -81,34 +159,32 @@ export function comparePrices(shopText, supplierText, language) {
     exceptions: [],
     unchanged: 0,
   };
+  if (matchByGtin) result.matchBy = 'gtin';
   const keys = new Set([...shop.rows.keys(), ...supplier.rows.keys()]);
   for (const key of [...keys].sort()) {
     const shopRows = shop.rows.get(key) ?? [];
     const supplierRows = supplier.rows.get(key) ?? [];
-    const sku = (shopRows[0] ?? supplierRows[0]).sku;
+    const firstRow = shopRows[0] ?? supplierRows[0];
+    const product = matchByGtin ? { sku: firstRow.sku, gtin: firstRow.gtin } : { sku: firstRow.sku };
     const oldPrice = readPrice(shopRows[0]?.price);
     const newPrice = readPrice(supplierRows[0]?.price);
-    const reason = blockReason(shopRows, supplierRows, oldPrice, newPrice, messages);
+    const matchError = matchByGtin
+      ? gtinMatchError(shopRows, supplierRows, messages, shop.skuCounts)
+      : skuMatchError(shopRows, supplierRows, messages);
+    const reason = matchError ?? priceError(oldPrice, newPrice, messages);
 
     if (reason) {
       const shopLines = shopRows.map(row => row.line);
       const supplierLines = supplierRows.map(row => row.line);
-      result.exceptions.push({ sku, reason, shopLines, supplierLines });
+      result.exceptions.push({ ...product, reason, shopLines, supplierLines });
     } else if (oldPrice.amount !== newPrice.amount) {
-      result.changes.push({ sku, oldPrice: oldPrice.amount, newPrice: newPrice.amount });
+      result.changes.push({ ...product, oldPrice: oldPrice.amount, newPrice: newPrice.amount });
     } else {
       result.unchanged++;
     }
   }
 
-  for (const { sku, line } of shop.invalidSkus) {
-    result.exceptions.push({ sku, reason: messages.invalidShopSku,
-      shopLines: [line], supplierLines: [] });
-  }
-  for (const { sku, line } of supplier.invalidSkus) {
-    result.exceptions.push({ sku, reason: messages.invalidSupplierSku,
-      shopLines: [], supplierLines: [line] });
-  }
+  result.exceptions.push(...shop.exceptions, ...supplier.exceptions);
   return result;
 }
 
@@ -124,5 +200,25 @@ export function createExample() {
   return {
     shop: ['SKU,Regular price', ...shop].join('\n'),
     supplier: ['SKU;Target regular price PLN', ...supplier].join('\n'),
+  };
+}
+
+export function createGtinExample() {
+  return {
+    shop: [
+      'SKU,"GTIN, UPC, EAN, or ISBN",Regular price',
+      '000101,9521101530001,19.90',
+      '000102,9521101530018,29.90',
+      '000103,9521101530025,39.90',
+      '000104,9521101530032,49.90',
+    ].join('\n'),
+    supplier: [
+      'EAN;Regular price',
+      '09521101530001;24,90',
+      '9521101530018;29,90',
+      '9521101530025;35,90',
+      '09521101530025;37,90',
+      '9521101530049;79,90',
+    ].join('\n'),
   };
 }

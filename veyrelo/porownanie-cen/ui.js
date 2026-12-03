@@ -1,11 +1,13 @@
 import { decodeUTF8, LIMITS } from '../csv/logic.js';
-import { comparePrices, createExample } from './logic.js';
+import { comparePrices, createExample, createGtinExample } from './logic.js';
 import { createInquiry } from './inquiry.js';
 import { getMessages } from './messages.js';
 
 const exampleButton = document.querySelector('#example');
+const gtinExampleButton = document.querySelector('#gtin-example');
 const form = document.querySelector('#file-form');
 const fileControls = document.querySelector('#file-controls');
+const matchKey = document.querySelector('#match-key');
 const shopFile = document.querySelector('#shop-file');
 const supplierFile = document.querySelector('#supplier-file');
 const progress = document.querySelector('#progress');
@@ -16,6 +18,8 @@ const changePreview = document.querySelector('#change-preview');
 const exceptionPreview = document.querySelector('#exception-preview');
 const changeRows = document.querySelector('#changes');
 const exceptionRows = document.querySelector('#exceptions');
+const changeIdentifier = document.querySelector('#change-identifier');
+const exceptionIdentifier = document.querySelector('#exception-identifier');
 const report = document.querySelector('#report');
 const inquiry = document.querySelector('#inquiry-draft');
 const inquiryCopy = document.querySelector('#inquiry-copy');
@@ -61,6 +65,11 @@ function previewLines(lines) {
   return lines.length > 6 ? `${firstLines}…` : firstLines;
 }
 
+function identifierText({ sku, gtin }) {
+  const identifier = [sku, gtin].filter(Boolean).join(' / ');
+  return identifier.length > 120 ? `${identifier.slice(0, 120)}…` : identifier;
+}
+
 function showResult(result, label, example) {
   const { changes, exceptions, unchanged, shopRecords, supplierRecords } = result;
   heading.textContent = label;
@@ -74,12 +83,13 @@ function showResult(result, label, example) {
   }
   changePreview.hidden = !changes.length;
   exceptionPreview.hidden = !exceptions.length;
-  fillRows(changeRows, changes.slice(0, previewLimit).map(({ sku, oldPrice, newPrice }) =>
-    [sku, messages.displayPrice(oldPrice), messages.displayPrice(newPrice)]));
+  const identifierLabel = result.matchBy === 'gtin' ? messages.skuAndGtin : 'SKU';
+  changeIdentifier.textContent = identifierLabel;
+  exceptionIdentifier.textContent = identifierLabel;
+  fillRows(changeRows, changes.slice(0, previewLimit).map(row =>
+    [identifierText(row), messages.displayPrice(row.oldPrice), messages.displayPrice(row.newPrice)]));
   fillRows(exceptionRows, exceptions.slice(0, previewLimit)
-    .map(({ sku, reason, shopLines, supplierLines }) =>
-      [sku.length > 100 ? `${sku.slice(0, 100)}…` : sku, reason,
-        previewLines(shopLines), previewLines(supplierLines)]));
+    .map(row => [identifierText(row), row.reason, previewLines(row.shopLines), previewLines(row.supplierLines)]));
   reportUrl = URL.createObjectURL(new Blob([JSON.stringify(result, null, 2)], { type: 'application/json' }));
   report.href = reportUrl;
   inquiry.value = createInquiry(example ? undefined : result, language);
@@ -98,14 +108,15 @@ async function readFile(file, label) {
   }
 }
 
-async function runComparison(readInputs, label, example = false) {
+async function runComparison(readInputs, label, matchBy, example = false) {
   resetResult();
   fileControls.disabled = true;
   exampleButton.disabled = true;
+  gtinExampleButton.disabled = true;
   progress.textContent = messages.loading;
   try {
     const { shop, supplier } = await readInputs();
-    showResult(comparePrices(shop, supplier, language), label, example);
+    showResult(comparePrices(shop, supplier, language, matchBy), label, example);
     progress.textContent = messages.ready;
   } catch (error) {
     progress.classList.add('error');
@@ -113,12 +124,19 @@ async function runComparison(readInputs, label, example = false) {
   } finally {
     fileControls.disabled = false;
     exampleButton.disabled = false;
+    gtinExampleButton.disabled = false;
   }
 }
 
 exampleButton.addEventListener('click', () => {
   form.reset();
-  void runComparison(createExample, messages.exampleResult, true);
+  void runComparison(createExample, messages.exampleResult, 'sku', true);
+});
+
+gtinExampleButton.addEventListener('click', () => {
+  form.reset();
+  matchKey.value = 'gtin';
+  void runComparison(createGtinExample, messages.gtinExampleResult, 'gtin', true);
 });
 
 inquiry.addEventListener('input', () => {
@@ -145,8 +163,9 @@ form.addEventListener('submit', event => {
   void runComparison(async () => ({
     shop: await readFile(shopFile.files[0], messages.shop),
     supplier: await readFile(supplierFile.files[0], messages.supplier),
-  }), messages.actualResult);
+  }), messages.actualResult, matchKey.value);
 });
 
 fileControls.disabled = false;
 exampleButton.disabled = false;
+gtinExampleButton.disabled = false;

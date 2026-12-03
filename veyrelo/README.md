@@ -12,14 +12,22 @@ Kalkulator: wartość uwolnionego czasu nie jest wpływem gotówki ani gwarancj�
 
 - **Importer odrzuca wiersze lub rozpoznaje złą cenę.** W [audytorze CSV](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/csv/) wczytaj plik UTF-8 albo wstaw fikcyjny przykład. Raport JSON wskazuje regułę i numer rekordu.
 - **Po imporcie znikają warianty WooCommerce.** W [raporcie próby importu wariantów](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/przyklad-csv/raport/#wynik-importu) sprawdź relację między polem `Parent` a SKU produktu nadrzędnego. Powtórz próbę na kopii testowej sklepu.
-- **Trzeba porównać cennik dostawcy z cenami sklepu.** W [porównywarce cen](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/porownanie-cen/) wczytaj dwa pliki CSV UTF-8 z kolumnami SKU i ceny regularnej w PLN lub uruchom próbę po 3 000 wierszy. Raport JSON wskazuje różnice cen i wyjątki z numerami wierszy.
+- **Trzeba porównać cennik dostawcy z cenami sklepu.** W [porównywarce cen](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/porownanie-cen/) wczytaj dwa pliki CSV UTF-8 z cenami regularnymi w PLN. Jeśli dostawca używa własnych SKU, spróbuj po EAN. Narzędzie pokazuje SKU sklepu, zmiany cen i wyjątki z numerami wierszy.
 - **Dostawca daje osobne XML z ceną regularną i promocją.** W [próbie dla Shopera](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/proba-xml-ceny-shoper/#wynik) zmień datę i sprawdź, kiedy sprzeczne promocje wymagają ręcznej decyzji. Oba przykładowe pliki można pobrać.
 
 [Próba importu pięciu produktów do WooCommerce](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/maly-import-woocommerce/) zawiera ZIP z plikiem wejściowym, plikiem przygotowanym do importu i wynikiem z kopii testowej.
 
 [Diagnoza katalogu](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/cloudcode-pilots/#diagnoza-katalogu) obejmuje dwa pliki CSV lub XML i próbkę do 10 produktów. Wstępna cena to **150 zł netto**, a termin to **jeden dzień roboczy** od otrzymania próbki i uzgodnienia zakresu. Do pierwszego zapytania wystarczą platforma, format plików i opis problemu.
 
-**English** · [Compare prices by SKU](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/porownanie-cen/en/) in two UTF-8 CSV files. The comparison works in your browser and supports Polish zloty (PLN). Try the built-in example, then download the differences and exceptions as JSON.
+**English** · [Compare prices by SKU or GTIN](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/porownanie-cen/en/) in two UTF-8 CSV files. The comparison works in your browser and supports Polish zloty (PLN). Try the built-in examples, then download the differences and exceptions as JSON.
+
+### Dopasowanie po EAN
+
+1. Z eksportu sklepu potrzebne są jego SKU, cena regularna i jeden identyfikator EAN / GTIN. Z cennika dostawcy wystarczy cena regularna i wspólny EAN / GTIN.
+2. Wybierz **EAN / GTIN**. Narzędzie sprawdza długość i cyfrę kontrolną, po czym dopasowuje poprawne numery w 14-cyfrowym zapisie GS1. Oryginalny zapis numeru i SKU sklepu pozostają w raporcie.
+3. Rozstrzygnij duplikaty EAN, powtórzone SKU i rozbieżności przed aktualizacją. Raport można wykorzystać do przygotowania osobnego pliku i próby importu na kopii sklepu.
+
+[Zapis identyfikatorów w GS1](https://ref.gs1.org/standards/genspecs/23.0.0/#page=30) · [Dopasowanie przy aktualizacji produktów w WooCommerce](https://woocommerce.com/document/product-csv-importer-exporter/#update-existing-products)
 
 ## Funkcje briefu, podstawowego audytu CSV i kalkulatora
 

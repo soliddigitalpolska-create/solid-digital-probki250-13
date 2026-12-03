@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
-  <title>Porównanie cen w dwóch CSV po SKU | Veyrelo</title>
-  <meta name="description" content="Sprawdź różnice w cenach regularnych oraz duplikaty, braki i niejednoznaczne wartości w dwóch plikach CSV. Analiza działa lokalnie w przeglądarce.">
+  <title>Porównanie cen CSV po SKU lub EAN | Veyrelo</title>
+  <meta name="description" content="Porównaj ceny regularne po SKU lub EAN. Wykryj duplikaty, braki i niejednoznaczne ceny w dwóch plikach CSV lokalnie w przeglądarce.">
   <link rel="canonical" href="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/porownanie-cen/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Veyrelo">
@@ -36,17 +36,28 @@
   </header>
   <main id="main" class="container">
     <section class="hero" aria-labelledby="page-title">
-      <h1 id="page-title">Porównaj ceny po SKU</h1>
+      <h1 id="page-title">Porównaj ceny po SKU lub EAN</h1>
       <p class="lead">Sprawdź, które ceny różnią się między cennikiem dostawcy a eksportem sklepu. Wiersze z duplikatami, brakami lub niejednoznacznymi cenami trafią do wyjaśnienia.</p>
-      <button id="example" class="button primary" type="button" disabled>Pokaż przykład na 3&nbsp;000 wierszy</button>
+      <div class="actions">
+        <button id="example" class="button primary" type="button" disabled>Pokaż przykład na 3&nbsp;000 wierszy</button>
+        <button id="gtin-example" class="button secondary" type="button" disabled>Pokaż przykład z EAN</button>
+      </div>
     </section>
 
     <section class="panel" aria-labelledby="input-title">
       <h2 id="input-title">Porównaj własne pliki</h2>
-      <p id="file-guide">Użyj dwóch plików CSV UTF-8 z kolumną SKU i jedną kolumną ceny regularnej, np. „Cena regularna” lub „Regular price”. Podaj ceny w PLN bez symbolu waluty. Każdy plik może zawierać do 3&nbsp;000 wierszy i zajmować do 2 MiB. Pliki są czytane lokalnie.</p>
+      <p id="file-guide">Użyj dwóch plików CSV UTF-8 z jedną kolumną ceny regularnej, np. „Cena regularna” lub „Regular price”. Podaj ceny w PLN bez symbolu waluty. Każdy plik może zawierać do 3&nbsp;000 wierszy i zajmować do 2 MiB. Pliki są czytane lokalnie.</p>
       <form id="file-form">
         <fieldset id="file-controls" aria-describedby="file-guide" disabled>
           <legend>Pliki CSV</legend>
+          <div class="field">
+            <label for="match-key">Dopasuj produkty według</label>
+            <select id="match-key" aria-describedby="match-key-guide">
+              <option value="sku">SKU</option>
+              <option value="gtin">EAN / GTIN</option>
+            </select>
+            <small id="match-key-guide">W trybie SKU oba pliki wymagają kolumny <code>SKU</code>. W trybie EAN każdy plik wymaga jednej kolumny <code>EAN</code>, <code>GTIN</code>, <code>UPC</code> lub <code>GTIN, UPC, EAN, or ISBN</code>. Eksport sklepu musi także zawierać jego SKU. Zachowaj identyfikatory jako tekst. Kontrola EAN sprawdza długość i cyfrę kontrolną.</small>
+          </div>
           <div class="two-col">
             <div class="field">
               <label for="shop-file">Eksport sklepu</label>
@@ -71,7 +82,7 @@
         <h3>Ceny do zmiany</h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th scope="col">SKU</th><th scope="col">Cena sklepu</th><th scope="col">Cena dostawcy</th></tr></thead>
+            <thead><tr><th scope="col" id="change-identifier">SKU</th><th scope="col">Cena sklepu</th><th scope="col">Cena dostawcy</th></tr></thead>
             <tbody id="changes"></tbody>
           </table>
         </div>
@@ -80,7 +91,7 @@
         <h3>Pozycje do wyjaśnienia</h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th scope="col">SKU</th><th scope="col">Powód</th><th scope="col">Linie eksportu</th><th scope="col">Linie cennika</th></tr></thead>
+            <thead><tr><th scope="col" id="exception-identifier">SKU</th><th scope="col">Powód</th><th scope="col">Linie eksportu</th><th scope="col">Linie cennika</th></tr></thead>
             <tbody id="exceptions"></tbody>
           </table>
         </div>
