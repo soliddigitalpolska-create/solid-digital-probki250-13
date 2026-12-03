@@ -25,7 +25,9 @@ Kalkulator: wartość uwolnionego czasu nie jest wpływem gotówki ani gwarancj�
 
 1. Z eksportu sklepu potrzebne są jego SKU, cena regularna i jeden identyfikator EAN / GTIN. Z cennika dostawcy wystarczy cena regularna i wspólny EAN / GTIN.
 2. Wybierz **EAN / GTIN**. Narzędzie sprawdza długość i cyfrę kontrolną, po czym dopasowuje poprawne numery w 14-cyfrowym zapisie GS1. Oryginalny zapis numeru i SKU sklepu pozostają w raporcie.
-3. Rozstrzygnij duplikaty EAN, powtórzone SKU i rozbieżności przed aktualizacją. Raport można wykorzystać do przygotowania osobnego pliku i próby importu na kopii sklepu.
+3. Rozstrzygnij duplikaty EAN, powtórzone SKU i rozbieżności przed aktualizacją. Pobierz pełny raport JSON albo próbkę WooCommerce z maksymalnie pięcioma zmienionymi cenami. Próbka zawiera kolumny `SKU` i `Regular price`. Przetestuj aktualizację istniejących produktów na kopii sklepu.
+
+Skrócony kod UPC-E podaj w pełnym zapisie GTIN-12. Osiem cyfr może oznaczać także EAN-8. Gdy źródło potwierdza ten format, użyj nagłówka `EAN-8` lub `GTIN-8`.
 
 [Zapis identyfikatorów w GS1](https://ref.gs1.org/standards/genspecs/23.0.0/#page=30) · [Dopasowanie przy aktualizacji produktów w WooCommerce](https://woocommerce.com/document/product-csv-importer-exporter/#update-existing-products)
 

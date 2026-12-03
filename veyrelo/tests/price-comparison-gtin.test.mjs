@@ -36,7 +36,7 @@ test('matches equivalent GTIN-8, UPC, EAN and GTIN-14 forms and preserves store 
 test('matches by the GTIN even if supplier SKUs are padded, reused or missing', () => {
   const result = compareByGtin(
     shop('A,012345678905,10', 'B,4006381333931,20', 'C,96385074,30'),
-    ['UPC;SKU;Regular price', '0012345678905; A ;12', '4006381333931; A ;21', '96385074;;31'].join('\n'),
+    ['GTIN;SKU;Regular price', '0012345678905; A ;12', '4006381333931; A ;21', '96385074;;31'].join('\n'),
   );
 
   assert.deepEqual(result.changes.map(item => item.sku).sort(), ['A', 'B', 'C']);
@@ -134,4 +134,25 @@ test('default SKU mode retains its existing public result shape', () => {
 
   assert.ok(!Object.hasOwn(result, 'matchBy'));
   assert.deepEqual(result.changes, [{ sku: 'A', oldPrice: '10.00', newPrice: '12.00' }]);
+});
+
+test('does not use a compressed UPC-E as an EAN-8, even with a valid check digit', () => {
+  for (const header of ['UPC', 'EAN', 'GTIN', '"GTIN, UPC, EAN, or ISBN"']) {
+    const result = compareByGtin(
+      shop('CORRECT,012345000058,19.90', 'UNRELATED,00000001234558,99.00'),
+      `${header},Regular price\n01234558,24.90`,
+    );
+    assert.deepEqual(result.changes, []);
+    assert.match(assertException(result, 'supplierLines', 2).reason, /UPC-E/);
+  }
+});
+
+test('matches an explicitly identified EAN-8 to a zero-padded GTIN', () => {
+  const result = compareByGtin(
+    shop('A,00000095200002,19.90'),
+    'EAN-8,Regular price\n95200002,24.90',
+  );
+  assert.deepEqual(result.changes, [
+    { sku: 'A', gtin: '00000095200002', oldPrice: '19.90', newPrice: '24.90' },
+  ]);
 });

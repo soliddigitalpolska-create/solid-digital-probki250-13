@@ -1,5 +1,5 @@
 import { decodeUTF8, LIMITS } from '../csv/logic.js';
-import { comparePrices, createExample, createGtinExample } from './logic.js';
+import { buildWooPriceSample, comparePrices, createExample, createGtinExample } from './logic.js';
 import { createInquiry } from './inquiry.js';
 import { getMessages } from './messages.js';
 
@@ -21,6 +21,8 @@ const exceptionRows = document.querySelector('#exceptions');
 const changeIdentifier = document.querySelector('#change-identifier');
 const exceptionIdentifier = document.querySelector('#exception-identifier');
 const report = document.querySelector('#report');
+const wooSamplePanel = document.querySelector('#woo-sample');
+const wooSampleDownload = document.querySelector('#woo-sample-download');
 const inquiry = document.querySelector('#inquiry-draft');
 const inquiryCopy = document.querySelector('#inquiry-copy');
 const inquiryStatus = document.querySelector('#inquiry-status');
@@ -29,6 +31,7 @@ const language = document.documentElement.lang;
 const messages = getMessages(language);
 const number = new Intl.NumberFormat(language === 'en' ? 'en-GB' : 'pl-PL');
 let reportUrl;
+let wooSampleUrl;
 
 function resetResult() {
   resultPanel.hidden = true;
@@ -37,6 +40,10 @@ function resetResult() {
   if (reportUrl) URL.revokeObjectURL(reportUrl);
   reportUrl = undefined;
   report.removeAttribute('href');
+  if (wooSampleUrl) URL.revokeObjectURL(wooSampleUrl);
+  wooSampleUrl = undefined;
+  wooSampleDownload.removeAttribute('href');
+  wooSamplePanel.hidden = true;
   inquiry.value = '';
   inquiryStatus.textContent = '';
 }
@@ -92,6 +99,13 @@ function showResult(result, label, example) {
     .map(row => [identifierText(row), row.reason, previewLines(row.shopLines), previewLines(row.supplierLines)]));
   reportUrl = URL.createObjectURL(new Blob([JSON.stringify(result, null, 2)], { type: 'application/json' }));
   report.href = reportUrl;
+  const wooSample = buildWooPriceSample(result);
+  if (wooSample) {
+    wooSampleUrl = URL.createObjectURL(new Blob([wooSample], { type: 'text/csv;charset=utf-8' }));
+    wooSampleDownload.href = wooSampleUrl;
+    wooSampleDownload.download = example ? 'veyrelo-woo-example.csv' : 'veyrelo-woo-price-sample.csv';
+    wooSamplePanel.hidden = false;
+  }
   inquiry.value = createInquiry(example ? undefined : result, language);
   resultPanel.hidden = false;
   heading.focus();

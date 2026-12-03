@@ -3,7 +3,8 @@ import { getMessages } from './messages.js';
 
 const rowLimit = 3000;
 const priceHeaders = new Set(['regular price', 'target regular price pln', 'cena regularna', 'cena']);
-const gtinHeaders = new Set(['gtin', 'ean', 'upc', 'gtin, upc, ean, or isbn']);
+const gtin8Headers = new Set(['ean-8', 'gtin-8']);
+const gtinHeaders = new Set(['gtin', 'ean', 'upc', 'gtin, upc, ean, or isbn', ...gtin8Headers]);
 const validSku = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$/;
 
 function readTable(text, label, messages) {
@@ -74,6 +75,9 @@ function readGtinPriceRows(text, label, messages, isStore) {
     throw new Error(`${label}: ${isStore ? messages.gtinShopColumns : messages.gtinSupplierColumns}`);
   }
   checkRecordCount(records, label, messages);
+  const gtinIndex = gtinIndexes[0];
+  const gtinHeader = names[gtinIndex];
+  const gtin8Column = gtin8Headers.has(gtinHeader);
 
   const rows = new Map();
   const skuCounts = new Map();
@@ -82,16 +86,21 @@ function readGtinPriceRows(text, label, messages, isStore) {
     const rawSku = isStore ? values[skuIndex] : '';
     const sku = rawSku.trim();
     const skuKey = sku.toLowerCase();
-    const gtin = values[gtinIndexes[0]].trim();
+    const gtin = values[gtinIndex].trim();
     if (isStore && validSku.test(sku)) {
       skuCounts.set(skuKey, (skuCounts.get(skuKey) ?? 0) + 1);
     }
 
-    if (!validateGTIN(gtin).valid || /^0+$/.test(gtin)) {
+    // UPC-E is a compressed GTIN-12. Its printed digits can pass an EAN-8 checksum.
+    const ambiguousUpc = /^\d{8}$/.test(gtin)
+      && (gtinHeader === 'upc' || (/^[01]/.test(gtin) && !gtin8Column));
+    if (ambiguousUpc || !validateGTIN(gtin).valid || /^0+$/.test(gtin)
+        || (gtin8Column && gtin.length !== 8)) {
       exceptions.push({
         sku,
         gtin,
-        reason: isStore ? messages.invalidShopGtin : messages.invalidSupplierGtin,
+        reason: ambiguousUpc ? messages.ambiguousUpc
+          : (isStore ? messages.invalidShopGtin : messages.invalidSupplierGtin),
         shopLines: isStore ? [line] : [],
         supplierLines: isStore ? [] : [line],
       });
@@ -186,6 +195,12 @@ export function comparePrices(shopText, supplierText, language, matchBy = 'sku')
 
   result.exceptions.push(...shop.exceptions, ...supplier.exceptions);
   return result;
+}
+
+export function buildWooPriceSample({ changes }) {
+  if (!changes.length) return null;
+  const rows = changes.slice(0, 5).map(({ sku, newPrice }) => `${sku},${newPrice}`);
+  return ['SKU,Regular price', ...rows, ''].join('\r\n');
 }
 
 export function createExample() {
