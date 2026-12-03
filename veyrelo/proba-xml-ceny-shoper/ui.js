@@ -26,7 +26,12 @@ const htmlReport = document.querySelector('#raport-proby-html');
 const downloads = [report, htmlReport];
 const contactMail = document.querySelector('#mail-xml');
 const contactInfo = document.querySelector('#mail-xml-info');
+const contactDetails = document.querySelector('#szkic-xml');
+const contactDraft = document.querySelector('#tekst-xml');
+const copyDraft = document.querySelector('#kopiuj-xml');
+const draftFeedback = document.querySelector('#status-szkicu');
 const originalMail = contactMail.getAttribute('href');
+const originalDraft = new URL(contactMail.href).searchParams.get('body');
 const periodLimit = 6;
 let comparisonResults = [];
 
@@ -38,6 +43,13 @@ async function readStoreCsv(file) {
   if (!file) return null;
   if (file.size > LIMITS.bytes) throw new Error('Eksport sklepu przekracza 2 MiB.');
   return decodeUTF8(await file.arrayBuffer());
+}
+
+function updateContact(summary = '') {
+  contactMail.href = originalMail + encodeURIComponent(summary);
+  contactDraft.value = originalDraft + summary;
+  contactInfo.hidden = !summary;
+  draftFeedback.textContent = '';
 }
 
 function resetResult() {
@@ -52,8 +64,7 @@ function resetResult() {
   if (previewSearch) previewSearch.value = '';
   previewFeedback.textContent = '';
   comparisonResults = [];
-  contactMail.href = originalMail;
-  contactInfo.hidden = true;
+  updateContact();
   feedback.classList.remove('error');
   feedback.textContent = '';
   storeFeedback.textContent = '';
@@ -99,6 +110,16 @@ function renderPreview() {
 
 previewFilter.addEventListener('change', renderPreview);
 previewSearch?.addEventListener('input', renderPreview);
+copyDraft.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(contactDraft.value);
+    draftFeedback.textContent = 'Szkic skopiowany. Możesz go wkleić do wiadomości.';
+  } catch {
+    contactDraft.focus();
+    contactDraft.select();
+    draftFeedback.textContent = 'Szkic zaznaczony. Skopiuj go w swojej przeglądarce.';
+  }
+});
 
 form.addEventListener('change', event => {
   resetResult();
@@ -142,15 +163,15 @@ form.addEventListener('submit', async event => {
     previewControls.hidden = false;
     renderPreview();
     if (!useExample) {
-      const summary = [
+      const summaryLines = [
         '',
         `Data porównania: ${formatDate(selectedDate)}`,
         `Cennik regularny: ${regular.length} wpisów`,
         `Cennik promocyjny: ${promotions.length} wpisów`,
         summaryText,
-      ].join('\r\n');
-      contactMail.href = originalMail + encodeURIComponent(summary);
-      contactInfo.hidden = false;
+      ];
+      if (storeReport) summaryLines.push(formatStoreSummary(storeReport));
+      updateContact(summaryLines.join('\r\n'));
     }
   } catch (error) {
     feedback.classList.add('error');
@@ -160,4 +181,6 @@ form.addEventListener('submit', async event => {
   }
 });
 
+updateContact();
+contactDetails.hidden = false;
 form.hidden = false;

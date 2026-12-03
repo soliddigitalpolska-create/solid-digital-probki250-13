@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Próba Shoper na fikcyjnych danych. SKU 000106 ma konflikt cen 3 grudnia i jedną aktywną promocję 9 grudnia.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../assets/toolkit.css">
-  <script type="module" src="./ui.js?v=store-export-1"></script>
+  <script type="module" src="./ui.js?v=quote-draft-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Przejdź do treści</a>
@@ -198,6 +198,13 @@
         <a class="button secondary" href="https://m.me/1105477275979475">Napisz na Messengerze</a>
       </div>
       <p class="hint" id="mail-xml-info" hidden>W szkicu e-mail znajdziesz datę i podsumowanie liczby pozycji. Nazwy plików, ceny i SKU pozostają w raporcie.</p>
+      <details id="szkic-xml" hidden>
+        <summary>Skopiuj zapytanie do Useme lub wiadomości</summary>
+        <label for="tekst-xml">Szkic zapytania o diagnozę</label>
+        <textarea id="tekst-xml" rows="8" readonly></textarea>
+        <div class="actions"><button id="kopiuj-xml" class="button secondary" type="button">Skopiuj szkic</button></div>
+        <p id="status-szkicu" class="status" role="status"></p>
+      </details>
     </section>
   </main>
   <footer class="container">Veyrelo · CloudCode Studio</footer>
