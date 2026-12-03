@@ -35,7 +35,7 @@ Skrócony kod UPC-E podaj w pełnym zapisie GTIN-12. Osiem cyfr może oznaczać 
 
 ### Porównanie w terminalu
 
-[Pobierz samodzielny ZIP porównywarki](https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-cli-2026-12-03) z instrukcją, testami i dwoma fikcyjnymi plikami. Możesz także użyć polecenia z katalogu głównego repozytorium. Wymaga Node.js 22 lub nowszego.
+[Pobierz samodzielny ZIP porównywarki](https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-cli-1.1-2026-12-03) z instrukcją, testami i dwoma fikcyjnymi plikami. Możesz także użyć polecenia z katalogu głównego repozytorium. Wymaga Node.js 22 lub nowszego.
 
 ```text
 node veyrelo/porownanie-cen/cli.mjs --match gtin eksport-sklepu.csv cennik-dostawcy.csv
