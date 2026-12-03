@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Ceny regularne i promocje z XML do Shoper | Veyrelo</title>
   <meta name="description" content="Porównaj dwa XML hurtowni i ceny bazowe z eksportu CSV Shopera. Sprawdź SKU, daty promocji, duplikaty i różnice. Raport HTML i JSON powstaje lokalnie.">
   <link rel="canonical" href="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/proba-xml-ceny-shoper/">
@@ -25,7 +25,7 @@
   <a class="skip-link" href="#main">Przejdź do treści</a>
   <header class="container topbar">
     <a class="brand" href="../">Veyrelo</a>
-    <nav aria-label="Na tej stronie"><a href="#wynik">Wynik próby</a><a href="#kontakt">Wycena diagnozy</a></nav>
+    <nav aria-label="Na tej stronie"><a href="#wynik">Wynik próby</a><a href="#film">Film</a><a href="#kontakt">Wycena diagnozy</a></nav>
   </header>
   <main class="container" id="main">
     <section class="panel" aria-labelledby="nazwa-proby">
@@ -164,6 +164,29 @@
         <p>Próbka używa własnego formatu XML. Dla cennika hurtowni potwierdź wspólny kod w obu plikach, walutę, ceny netto lub brutto i znaczenie dat. W Shoper możesz porównać kody produktów i ceny bazowe przez eksport CSV. Harmonogram i cenę promocji sprawdź osobno w sklepie, także po zmianie ceny bazowej i zaokrągleniu.</p>
         <p><a href="https://www.shoper.pl/learn/artykul/opis-import-eksport-csv">Zakres eksportu i importu CSV</a> · <a href="https://www.shoper.pl/learn/artykul/pola-plik-csv-produkty">Nazwy pól i znaczenie w dokumentacji Shoper</a></p>
       </details>
+    </section>
+    <section class="panel" id="film" aria-labelledby="nazwa-filmu">
+      <h2 id="nazwa-filmu">Jedno SKU i dwie różne promocje</h2>
+      <div class="two-col">
+        <div>
+          <p>W tej próbie wyliczasz różnicę między ceną bazową sklepu a cennikiem hurtowni. W osobnym XML sprawdzasz, które promocje obowiązują tego samego dnia.</p>
+          <details>
+            <summary>Transkrypcja filmu bez dźwięku</summary>
+            <ol>
+              <li>W fikcyjnych danych SKU <code>000106</code> ma 3 grudnia dwie ceny promocyjne, 289,90 zł i 269,90 zł.</li>
+              <li>CSV sklepu zawiera cenę bazową. Dwa XML zawierają ceny regularne dostawcy oraz promocje z datami.</li>
+              <li>Cena bazowa <code>000102</code> w CSV to 129,90 zł. Cena w cenniku hurtowni to 119,90 zł. Różnica to 10 zł. Osobna cena promocyjna to 99,90 zł.</li>
+              <li>Promocje <code>000106</code> obowiązują od 1 do 10 oraz od 2 do 8 grudnia. Obie obejmują 3 grudnia. W CSV sklepu kod występuje dwa razy.</li>
+              <li>Otwórz próbę Veyrelo, zmień datę i przelicz wynik.</li>
+            </ol>
+          </details>
+          <div class="actions"><a class="button secondary" href="#wynik">Otwórz próbę</a></div>
+        </div>
+        <video class="proof-video" controls playsinline preload="none" width="1080" height="1920" poster="./shoper-xml-film-okladka.png" aria-label="Film bez dźwięku o porównaniu cenników XML i CSV">
+          <source src="./shoper-xml-film.mp4" type="video/mp4">
+          <a href="./shoper-xml-film.mp4">Otwórz film MP4</a>
+        </video>
+      </div>
     </section>
     <section class="panel" id="kontakt" aria-labelledby="nazwa-kontaktu">
       <h2 id="nazwa-kontaktu">Zapytaj o sprawdzenie własnych cenników</h2>
