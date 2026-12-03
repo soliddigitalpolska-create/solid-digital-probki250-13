@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Ceny regularne i promocje z XML do Shoper | Veyrelo</title>
-  <meta name="description" content="Próba porównania dwóch XML hurtowni. Veyrelo dopasowuje ceny po SKU, sprawdza daty promocji i wykrywa duplikaty oraz konflikty przed zmianą w Shoper.">
+  <meta name="description" content="Porównaj dwa XML hurtowni i ceny bazowe z eksportu CSV Shopera. Sprawdź SKU, daty promocji, duplikaty i różnice. Raport HTML i JSON powstaje lokalnie.">
   <link rel="canonical" href="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/proba-xml-ceny-shoper/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Veyrelo">
   <meta property="og:url" content="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/proba-xml-ceny-shoper/">
   <meta property="og:title" content="Sprawdź daty promocji XML dla Shoper">
-  <meta property="og:description" content="Porównaj przykładowy cennik regularny i promocyjny. Zmień datę, aby sprawdzić, kiedy konflikt dla jednego SKU znika.">
+  <meta property="og:description" content="Porównaj XML z cenami hurtowni oraz bazowe ceny z CSV sklepu. Zobacz, który wpis odpowiada za konflikt lub różnicę w raporcie.">
   <meta property="og:locale" content="pl_PL">
   <meta property="og:image" content="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/assets/shoper-xml-share.png">
   <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
   <main class="container" id="main">
     <section class="panel" aria-labelledby="nazwa-proby">
       <h1 id="nazwa-proby">Które ceny z XML przenieść do sklepu?</h1>
-      <p>Hurtownia przesyła jeden cennik regularny i drugi z promocjami. Przed aktualizacją dopasuj wiersze po SKU, sprawdź okres promocji i odłóż pozycje, które mają dwa różne rabaty.</p>
+      <p>Hurtownia przesyła jeden cennik regularny i drugi z promocjami. Przed aktualizacją dopasuj wiersze po SKU, sprawdź okresy promocji i porównaj ceny bazowe z eksportem sklepu.</p>
       <div class="actions"><a class="button" href="#kontakt">Zapytaj o diagnozę cenników</a></div>
     </section>
     <section class="panel" id="wynik" aria-labelledby="nazwa-wyniku">
@@ -158,6 +158,7 @@
 000999;99.00;PLN</code></pre>
         <p>To dane fikcyjne w formacie z nagłówkami opisanymi przez Shoper. Sprawdzenie CSV dotyczy cen bazowych.</p>
       </details>
+      <p><a href="https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-shoper-proba-2026-12-03">Pobierz trzy przykładowe pliki, raport i instrukcję w jednym ZIP</a></p>
       <details>
         <summary>Co sprawdzić w sklepie Shoper?</summary>
         <p>Próbka używa własnego formatu XML. Dla cennika hurtowni potwierdź wspólny kod w obu plikach, walutę, ceny netto lub brutto i znaczenie dat. W Shoper możesz porównać kody produktów i ceny bazowe przez eksport CSV. Harmonogram i cenę promocji sprawdź osobno w sklepie, także po zmianie ceny bazowej i zaokrągleniu.</p>
