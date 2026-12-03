@@ -4,7 +4,10 @@ import { getMessages } from './messages.js';
 const rowLimit = 3000;
 const priceHeaders = new Set(['regular price', 'target regular price pln', 'cena regularna', 'cena']);
 const gtin8Headers = new Set(['ean-8', 'gtin-8']);
-const gtinHeaders = new Set(['gtin', 'ean', 'upc', 'gtin, upc, ean, or isbn', ...gtin8Headers]);
+const gtinHeaders = new Set([
+  'gtin', 'ean', 'upc', 'gtin, upc, ean, or isbn', 'gtin, upc, ean lub isbn',
+  ...gtin8Headers,
+]);
 const validSku = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$/;
 
 function readTable(text, label, messages) {

@@ -156,3 +156,14 @@ test('matches an explicitly identified EAN-8 to a zero-padded GTIN', () => {
     { sku: 'A', gtin: '00000095200002', oldPrice: '19.90', newPrice: '24.90' },
   ]);
 });
+
+test('reads the native Polish WooCommerce GTIN and regular price column names', () => {
+  const result = compareByGtin(
+    'SKU,"GTIN, UPC, EAN lub ISBN",Cena\n000101,9521101530001,"19,90"',
+    'EAN;Cena\n09521101530001;24,90',
+  );
+  assert.deepEqual(result.changes, [
+    { sku: '000101', gtin: '9521101530001', oldPrice: '19.90', newPrice: '24.90' },
+  ]);
+  assert.deepEqual(result.exceptions, []);
+});
