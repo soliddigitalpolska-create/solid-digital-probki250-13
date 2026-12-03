@@ -137,6 +137,22 @@ test('requires an id prefix for bare numeric values if there is only an ID colum
 
   assert.deepEqual(parentIssues.map(({ record, code }) => [record, code]), [[3, 'WOO_PARENT_NOT_IN_FILE']]);
 });
+
+test('flags parent SKU spelling differences and case-only ambiguity in WooCommerce mode', () => {
+  const contents = 'ID;Type;SKU;Name;Regular price;Parent\n'
+    + '10;variable;Store-Parent-AbC;Parent;;\n'
+    + '20;variable;Other-Parent;Second;;\n'
+    + '21;variable;other-parent;Third;;\n'
+    + '11;variation;000701;Lowercase;19,90;store-parent-abc\n'
+    + '12;variation;000702;Ambiguous;19,90;Other-Parent\n'
+    + '13;variation;000703;Correct;19,90;Store-Parent-AbC';
+  const table = parseCSV(contents, ';');
+  const result = auditTable(table, inferMapping(table.headers), { checkWooVariants: true });
+
+  assert.deepEqual(result.issues.map(({ record, code }) => [record, code]), [
+    [5, 'WOO_PARENT_CASE_DIFFERS'], [6, 'WOO_PARENT_AMBIGUOUS'],
+  ]);
+});
 for (const gtin of ['96385074','036000291452','4006381333931','00012345600012']) {
   test(`accepts hand-checked GTIN ${gtin}`, () => assert.equal(validateGTIN(gtin).valid, true));
 }

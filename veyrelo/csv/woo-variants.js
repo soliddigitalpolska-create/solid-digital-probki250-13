@@ -32,7 +32,7 @@ export function auditWooVariantParents(records, skuColumn, columns) {
   const issues = [];
   let variants = 0;
   for (const row of records) {
-    if (skuColumn !== columns.id) indexRow(bySku, row.values[skuColumn].trim(), row);
+    if (skuColumn !== columns.id) indexRow(bySku, row.values[skuColumn].trim().toLowerCase(), row);
     if (columns.id !== -1) indexRow(byId, normalizedId(row.values[columns.id].trim()), row);
   }
 
@@ -48,15 +48,17 @@ export function auditWooVariantParents(records, skuColumn, columns) {
       continue;
     }
     const id = reference.match(/^id:(\d+)$/)?.[1];
-    const matches = (id ? byId.get(normalizedId(id)) : bySku.get(reference)) ?? [];
+    const matches = (id ? byId.get(normalizedId(id)) : bySku.get(reference.toLowerCase())) ?? [];
     if (matches.length === 0) {
       addIssue(row, 'WOO_PARENT_NOT_IN_FILE', 'Brak produktu nadrzędnego w tym pliku. Sprawdź jego SKU lub ID w sklepie docelowym.');
     } else if (matches.length > 1) {
-      addIssue(row, 'WOO_PARENT_AMBIGUOUS', 'Kilka wierszy pasuje do wskazanego produktu nadrzędnego. Potwierdź jednoznaczne SKU lub ID.');
+      addIssue(row, 'WOO_PARENT_AMBIGUOUS', 'Kilka wierszy pasuje do wskazanego produktu nadrzędnego, także po pominięciu wielkości liter. Potwierdź jednoznaczne SKU lub ID.');
     } else if (matches[0] === row) {
       addIssue(row, 'WOO_PARENT_SELF', 'Wariant wskazuje na własny wiersz. Podaj odrębny produkt nadrzędny.');
     } else if (wooProductType(matches[0], columns.type) !== 'variable') {
       addIssue(row, 'WOO_PARENT_NOT_VARIABLE', 'Wskazany wiersz nie ma typu variable. Sprawdź typ produktu nadrzędnego.');
+    } else if (!id && matches[0].values[skuColumn].trim() !== reference) {
+      addIssue(row, 'WOO_PARENT_CASE_DIFFERS', 'Odwołanie różni się wielkością liter od SKU produktu nadrzędnego. Użyj dokładnego zapisu z eksportu sklepu.');
     }
   }
   return { issues, variants };
