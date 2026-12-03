@@ -1,5 +1,6 @@
 import { decodeUTF8, LIMITS } from '../csv/logic.js';
 import { createImportCheckExample, verifyImport } from './logic.js?v=wide-export-1';
+import { buildImportCheckHtml, formatImportCheckIssue, formatImportCheckSummary } from './report.js';
 
 const form = document.querySelector('#file-form');
 const fileControls = document.querySelector('#file-controls');
@@ -18,6 +19,8 @@ const issuePreview = document.querySelector('#issue-preview');
 const previewLimitNote = document.querySelector('#preview-limit');
 const issueRows = document.querySelector('#issues');
 const report = document.querySelector('#report');
+const htmlReport = document.querySelector('#report-html');
+const reports = [report, htmlReport];
 
 const previewLimit = 20;
 const cellLimit = 120;
@@ -26,13 +29,9 @@ const messages = language === 'en' ? {
   before: 'Export before import',
   plan: 'Price update plan',
   after: 'Export after import',
-  lineLabels: ['Before', 'Plan', 'After'],
-  blank: 'Empty field',
-  previewLimit: count => `The preview shows the first ${count} issues. Download the JSON report for the full list.`,
+  previewLimit: count => `The preview shows the first ${count} issues. Download a report for the full list.`,
   differences: count => `Issues found (${count}).`,
   noDifferences: 'The result matches the plan within the checked scope.',
-  summary: ({ beforeRows, afterRows, plannedRows, matchedPrices, observedPriceChanges }) =>
-    `The row counts are ${beforeRows} before import, ${afterRows} after import, and ${plannedRows} in the plan. Prices matching the plan total ${matchedPrices}. Observed price changes total ${observedPriceChanges}.`,
   download: 'veyrelo-import-check.json',
   sampleDownload: 'veyrelo-import-check-example.json',
   missingFile: label => `Choose the file for “${label}”.`,
@@ -47,13 +46,9 @@ const messages = language === 'en' ? {
   before: 'Eksport przed importem',
   plan: 'Plan aktualizacji cen',
   after: 'Eksport po imporcie',
-  lineLabels: ['Przed', 'Plan', 'Po'],
-  blank: 'Puste pole',
-  previewLimit: count => `Podgląd obejmuje pierwsze ${count} pozycji. Pełna lista jest w raporcie JSON.`,
+  previewLimit: count => `Podgląd obejmuje pierwsze ${count} pozycji. Pełna lista jest w pobieranym raporcie.`,
   differences: count => `Wykryte odstępstwa (${count}).`,
   noDifferences: 'Zgodność w sprawdzonym zakresie.',
-  summary: ({ beforeRows, afterRows, plannedRows, matchedPrices, observedPriceChanges }) =>
-    `Liczba wierszy przed importem to ${beforeRows}, po imporcie ${afterRows}, a w planie ${plannedRows}. Liczba cen zgodnych z planem to ${matchedPrices}. Liczba zaobserwowanych zmian cen to ${observedPriceChanges}.`,
   download: 'veyrelo-kontrola-importu.json',
   sampleDownload: 'veyrelo-kontrola-importu-przyklad.json',
   missingFile: label => `Dodaj plik „${label}”.`,
@@ -65,27 +60,6 @@ const messages = language === 'en' ? {
   cleanExample: 'Fikcyjny przykład zgodny z planem',
   driftExample: 'Fikcyjny przykład z różnicami',
 };
-const issueLabels = new Map(language === 'en' ? [
-  ['MISSING_PRODUCT', 'Product missing from the export after import'],
-  ['EXTRA_PRODUCT', 'Extra product in the export after import'],
-  ['UNKNOWN_PLAN_SKU', 'Planned SKU missing from the export before import'],
-  ['AMBIGUOUS_PLAN_SKU', 'Planned SKU matches more than one product'],
-  ['SCOPED_PRICE_MISMATCH', 'Price after import differs from the plan'],
-  ['UNPLANNED_PRICE_CHANGE', 'Unplanned regular price change'],
-  ['PROTECTED_FIELD_CHANGE', 'Change to a field other than regular price'],
-  ['INVALID_REGULAR_PRICE', 'Invalid or ambiguous regular price'],
-] : [
-  ['MISSING_PRODUCT', 'Brak produktu w eksporcie po imporcie'],
-  ['EXTRA_PRODUCT', 'Dodatkowy produkt w eksporcie po imporcie'],
-  ['UNKNOWN_PLAN_SKU', 'SKU z planu nie występuje w eksporcie przed importem'],
-  ['AMBIGUOUS_PLAN_SKU', 'SKU z planu nie wskazuje jednego produktu'],
-  ['SCOPED_PRICE_MISMATCH', 'Cena po imporcie różni się od planu'],
-  ['UNPLANNED_PRICE_CHANGE', 'Zmiana ceny poza planem'],
-  ['PROTECTED_FIELD_CHANGE', 'Zmiana pola poza ceną regularną'],
-  ['INVALID_REGULAR_PRICE', 'Niejednoznaczna cena regularna'],
-]);
-let reportUrl;
-
 function setBusy(busy) {
   fileControls.disabled = busy;
   exampleOk.disabled = busy;
@@ -97,14 +71,13 @@ function clearResult() {
   issueRows.replaceChildren();
   progress.classList.remove('error');
   progress.textContent = '';
-  if (reportUrl) URL.revokeObjectURL(reportUrl);
-  reportUrl = undefined;
-  report.removeAttribute('href');
+  for (const link of reports) {
+    if (link.hasAttribute('href')) URL.revokeObjectURL(link.href);
+    link.removeAttribute('href');
+  }
 }
 
-function displayValue(value) {
-  if (value === '') return messages.blank;
-  if (value == null) return '—';
+function previewValue(value) {
   const text = String(value);
   return text.length > cellLimit ? `${text.slice(0, cellLimit)}…` : text;
 }
@@ -114,19 +87,16 @@ function renderIssues(issues) {
   previewLimitNote.hidden = issues.length <= previewLimit;
   previewLimitNote.textContent = messages.previewLimit(previewLimit);
   const fragment = document.createDocumentFragment();
-  for (const { id, sku, field, expected, actual, beforeLine, planLine, afterLine, code } of issues.slice(0, previewLimit)) {
+  for (const issue of issues.slice(0, previewLimit)) {
+    const [identifier, ...fields] = formatImportCheckIssue(issue, language);
     const row = document.createElement('tr');
     const product = document.createElement('th');
     product.scope = 'row';
-    product.textContent = [id == null ? '' : `ID ${displayValue(id)}`, sku == null ? '' : `SKU ${displayValue(sku)}`]
-      .filter(Boolean).join(' · ') || '—';
+    product.textContent = previewValue(identifier);
     row.append(product);
-    const lines = [beforeLine, planLine, afterLine]
-      .map((line, index) => line == null ? '' : `${messages.lineLabels[index]} ${displayValue(line)}`)
-      .filter(Boolean).join(', ');
-    for (const value of [issueLabels.get(code) ?? displayValue(code), displayValue(field), displayValue(expected), displayValue(actual), lines || '—']) {
+    for (const value of fields) {
       const cell = document.createElement('td');
-      cell.textContent = value;
+      cell.textContent = previewValue(value);
       row.append(cell);
     }
     fragment.append(row);
@@ -138,12 +108,18 @@ function showResult(result, label, example) {
   const { issues } = result;
   heading.textContent = label;
   verdict.textContent = issues.length ? messages.differences(issues.length) : messages.noDifferences;
-  summary.textContent = messages.summary(result);
+  summary.textContent = formatImportCheckSummary(result, language);
   checkedFields.textContent = result.checkedFields.join(' · ');
   renderIssues(issues);
-  reportUrl = URL.createObjectURL(new Blob([JSON.stringify(result, null, 2)], { type: 'application/json' }));
-  report.href = reportUrl;
-  report.download = example ? messages.sampleDownload : messages.download;
+  for (const [link, blob] of [
+    [report, new Blob([JSON.stringify(result, null, 2)], { type: 'application/json' })],
+    [htmlReport, new Blob([buildImportCheckHtml(result, language, example)], { type: 'text/html;charset=utf-8' })],
+  ]) {
+    link.href = URL.createObjectURL(blob);
+  }
+  const basename = example ? messages.sampleDownload : messages.download;
+  report.download = basename;
+  htmlReport.download = basename.replace(/\.json$/, '.html');
   resultPanel.hidden = false;
   heading.focus();
 }

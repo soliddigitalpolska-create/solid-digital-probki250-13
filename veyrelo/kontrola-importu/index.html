@@ -20,7 +20,7 @@
   <meta property="og:image:alt" content="Import CSV zakończony. Czy ceny się zgadzają?">
   <link rel="stylesheet" href="../assets/toolkit.css">
   <link rel="stylesheet" href="./check.css?v=post-import-video-1">
-  <script type="module" src="./ui.js?v=wide-export-1"></script>
+  <script type="module" src="./ui.js?v=readable-report-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Przejdź do kontroli importu</a>
@@ -49,6 +49,7 @@
       <p>Żeby wykryć zmiany promocji, dodaj do obu eksportów <code>Sale price</code>, <code>Date sale price starts</code> i <code>Date sale price ends</code>. <a href="../aktualizacja-cen-woocommerce/#promocja-a-cena-regularna">Zobacz próbę z czterema wyczyszczonymi cenami promocyjnymi</a>.</p>
       <p id="file-limits" class="muted">Limit jednego eksportu CSV UTF-8 wynosi 2 MiB, 5&nbsp;000 wierszy danych, 100 kolumn, 100&nbsp;000 komórek i 10&nbsp;000 znaków w komórce. Przy większych plikach wybierz ten sam mniejszy zestaw kolumn lub produktów w obu eksportach. Użyj oryginalnego zapisu cen z eksportu, bez separatorów tysięcy. Pliki są odczytywane w tej karcie. Pobierany raport zawiera szczegóły różnic.</p>
       <p>Możesz odtworzyć wynik na <a href="../aktualizacja-cen-po-ean/#kontrola-po-imporcie">trzech plikach z naszej próby WooCommerce</a>.</p>
+      <p>Masz eksport z polami własnymi? <a href="https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-woo-szeroki-eksport-2026-12-03">Pobierz próbę z 55 kolumnami</a>, w tym z 12 przykładowymi polami własnymi.</p>
       <form id="file-form">
         <fieldset id="file-controls" aria-describedby="file-guide file-limits" disabled>
           <legend>Eksporty i plan cen</legend>
@@ -97,6 +98,7 @@
         </div>
       </div>
       <div class="actions">
+        <a id="report-html" class="button secondary" download="veyrelo-kontrola-importu.html">Pobierz raport do odczytu (HTML)</a>
         <a id="report" class="button secondary" download="veyrelo-kontrola-importu.json">Pobierz pełny raport JSON</a>
       </div>
     </section>
@@ -120,6 +122,11 @@
           <a href="./kontrola-importu-short.mp4">Pobierz film MP4</a>
         </video>
       </div>
+    </section>
+    <section class="panel" aria-labelledby="needs-review-title">
+      <h2 id="needs-review-title">Potrzebujesz sprawdzić różnice przed kolejnym importem?</h2>
+      <p>W diagnozie do 10 produktów sprawdzimy dwa pliki, dopasowanie SKU i rozbieżności do wyjaśnienia. W pierwszej wiadomości wystarczy opis platformy, plików i tego, co się rozjechało.</p>
+      <div class="actions"><a class="button secondary" href="../../cloudcode-pilots/#diagnoza-katalogu">Zobacz zakres diagnozy</a></div>
     </section>
   </main>
   <footer><p>Veyrelo</p></footer>
