@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>WooCommerce price updates with GTIN and store SKUs | Veyrelo</title>
+  <meta name="description" content="Reproduce a WooCommerce price update with three sample CSVs. See how a duplicate GTIN holds back a variation and why an empty mapped SKU can clear it.">
+  <link rel="canonical" href="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/aktualizacja-cen-po-ean/en/">
+  <link rel="alternate" hreflang="en" href="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/aktualizacja-cen-po-ean/en/">
+  <link rel="alternate" hreflang="pl" href="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/aktualizacja-cen-po-ean/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="WooCommerce price updates with GTIN and store SKUs">
+  <meta property="og:description" content="Three sample CSVs and a native WooCommerce test show when to hold a price change and how to preserve the store SKU.">
+  <meta property="og:url" content="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/aktualizacja-cen-po-ean/en/">
+  <meta property="og:image" content="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/assets/csv-price-share.png">
+  <meta property="og:image:alt" content="Example price comparison showing a WooCommerce SKU and its prices before and after the test.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="stylesheet" href="../../assets/toolkit.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the guide</a>
+  <header class="topbar">
+    <a class="brand" href="../../">Veyrelo</a>
+    <nav aria-label="Veyrelo tools">
+      <a href="../../porownanie-cen/en/">Price comparison</a>
+      <a href="../" lang="pl" hreflang="pl">Polski</a>
+    </nav>
+  </header>
+  <main class="container" id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <h1 id="page-title">Update WooCommerce prices when the supplier uses different SKUs</h1>
+      <p class="lead">Match the two lists by GTIN, resolve duplicates, then use the exact store SKU to prepare a test update.</p>
+      <div class="actions">
+        <a class="button primary" href="../../porownanie-cen/en/#match-key">Open the price comparison</a>
+        <a class="button secondary" href="#sample-files">Get the three sample files</a>
+      </div>
+    </section>
+    <section class="panel" id="sample-files" aria-labelledby="files-title">
+      <h2 id="files-title">Run the example</h2>
+      <ol>
+        <li>Download the store CSV and the original supplier price list. The example uses fictional SKUs and prices in PLN.</li>
+        <li>Open the comparison, choose GTIN / EAN and select the two files. You will see two prices to update and one item to review.</li>
+        <li>Switch to the confirmed price list. The supplier has confirmed the single-unit price for the item that previously appeared as both a unit and a box. The result now shows three changes and zero exceptions.</li>
+        <li>Review the report and download the WooCommerce CSV. It includes up to five changes and uses the store SKUs. Try it on a copy of the store with Update existing products enabled.</li>
+      </ol>
+      <div class="actions">
+        <a class="button secondary" href="../przyklady/eksport-woocommerce.csv" download>Download the store export</a>
+        <a class="button secondary" href="../przyklady/cennik-dostawcy.csv" download>Download the original supplier list</a>
+        <a href="../przyklady/cennik-po-potwierdzeniu.csv" download>Download the confirmed list</a>
+      </div>
+      <p>Keep SKU and GTIN columns as text when opening CSVs in a spreadsheet. In this example, a store SKU such as <code>000703</code> can lose its leading zeroes even when the GTIN still matches.</p>
+    </section>
+    <section class="panel" aria-labelledby="proof-title">
+      <h2 id="proof-title">What the WooCommerce 11.3.1 test showed</h2>
+      <div class="table-wrap" role="region" tabindex="0" aria-label="Results from the staging store">
+        <table>
+          <thead><tr><th scope="col">Input</th><th scope="col">Observed result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Original list with a duplicate GTIN</th><td>Two prices changed. Variation <code>000702</code> stayed at 22.90 PLN.</td></tr>
+            <tr><th scope="row">Supplier confirms the single-unit price</th><td>Variation <code>000702</code> changed to 24.90 PLN. Product and variation IDs, store SKUs, GTINs, stock counts and parent links were preserved in both imports.</td></tr>
+            <tr><th scope="row">Direct GTIN match with an empty mapped SKU cell</th><td>The price of the control product changed and its stored SKU was cleared.</td></tr>
+            <tr><th scope="row">Direct GTIN match with the SKU column omitted</th><td>After restoring the control SKU, the price changed again and the SKU stayed <code>000704</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Use a staging store and read the updated SKU and regular price after the import. <a href="https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-woo-sku-gtin-proba-2026-12-03">See the CSV inputs, importer receipts and product snapshots</a>.</p>
+    </section>
+    <section class="panel" aria-labelledby="review-title">
+      <h2 id="review-title">Ask about your own sample</h2>
+      <p>Describe the store platform, file formats and one point that needs to be checked. For example, a unit and a box share the same GTIN. <a href="../../porownanie-cen/en/#catalog-review">See the catalog review scope and draft a quote request</a>.</p>
+    </section>
+  </main>
+  <footer>Veyrelo · CloudCode Studio</footer>
+</body>
+</html>
