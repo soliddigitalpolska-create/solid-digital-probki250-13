@@ -35,6 +35,7 @@
       <div class="actions">
         <a class="button" href="../porownanie-cen/#gtin-example">Otwórz przykład EAN</a>
         <a class="button secondary" href="https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-ean-wariant-2026-12-03">Pobierz pliki i wynik importu</a>
+        <a href="#duplikat-ean">Sprawdź duplikat EAN na trzech plikach</a>
       </div>
     </section>
     <section class="panel" aria-labelledby="przygotowanie">
@@ -62,6 +63,21 @@
         </table>
       </div>
       <p>WooCommerce 11.3.1 zgłosił jedną aktualizację, zero nowych pozycji i zero błędów. Wariant kontrolny i dwa produkty proste zachowały ceny. <a href="https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-ean-wariant-2026-12-03">Zobacz odczyt przed importem i po nim</a>.</p>
+    </section>
+    <section class="panel" id="duplikat-ean" aria-labelledby="duplikat-tytul">
+      <h2 id="duplikat-tytul">Gdy sztuka i karton mają ten sam EAN</h2>
+      <p>W <a href="../porownanie-cen/#match-key">porównywarce</a> wybierz EAN / GTIN. Wczytaj fikcyjny eksport WooCommerce i surowy cennik. Otrzymasz dwie zmiany cen i jeden wiersz do wyjaśnienia.</p>
+      <div class="actions">
+        <a class="button secondary" href="przyklady/eksport-woocommerce.csv" download>Pobierz eksport WooCommerce</a>
+        <a class="button secondary" href="przyklady/cennik-dostawcy.csv" download>Pobierz surowy cennik</a>
+        <a href="przyklady/cennik-po-potwierdzeniu.csv" download>Pobierz cennik po wyjaśnieniu</a>
+      </div>
+      <ul>
+        <li><strong>Inny SKU dostawcy.</strong> Dostawca nazywa towar <code>SUP-R11</code>, ale zmiana z 19,90 zł na 24,90 zł trafia do SKU sklepu <code>000701</code>, bo wspólny jest GTIN.</li>
+        <li><strong>Powtórzony EAN.</strong> Raport wskazuje wiersze 3 i 4 cennika dla <code>000702</code>. Poproś dostawcę o potwierdzenie jednostki sprzedaży i właściwego kodu dla każdego opakowania. W przykładzie potwierdzono cenę pojedynczej sztuki.</li>
+        <li><strong>Zera na początku SKU.</strong> Gdy arkusz zamieni <code>000703</code> na <code>703</code>, nadal może wystąpić zgodność GTIN. Wróć do eksportu źródłowego i wczytuj identyfikatory jako tekst. Porównaj SKU w próbce z oryginalnym eksportem przed importem.</li>
+      </ul>
+      <p>Wczytaj drugi cennik z potwierdzoną pozycją. Wynik zmieni się na trzy ceny do aktualizacji i zero wyjątków. Pobierz raport HTML lub JSON i sprawdź, czy <code>000702</code> otrzymał cenę 24,90 zł.</p>
     </section>
     <section class="panel" aria-labelledby="diagnostyka">
       <h2 id="diagnostyka">Gdy katalog wymaga ręcznej diagnozy</h2>

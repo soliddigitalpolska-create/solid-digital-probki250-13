@@ -33,6 +33,8 @@ Skrócony kod UPC-E podaj w pełnym zapisie GTIN-12. Osiem cyfr może oznaczać 
 
 [Instrukcja aktualizacji cen WooCommerce po EAN](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/aktualizacja-cen-po-ean/) pokazuje przygotowanie obu plików oraz kroki próbnej aktualizacji.
 
+[Próba z duplikatem EAN](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/aktualizacja-cen-po-ean/#duplikat-ean) zawiera trzy pliki do pobrania. Po wyjaśnieniu, czy cena dotyczy sztuki czy kartonu, w próbce pojawia się trzecia zmiana. Pełny raport przeglądarkowy można pobrać w HTML lub JSON.
+
 ### Porównanie w terminalu
 
 [Pobierz samodzielny ZIP porównywarki](https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-cli-1.1-2026-12-03) z instrukcją, testami i dwoma fikcyjnymi plikami. Możesz także użyć polecenia z katalogu głównego repozytorium. Wymaga Node.js 22 lub nowszego.
