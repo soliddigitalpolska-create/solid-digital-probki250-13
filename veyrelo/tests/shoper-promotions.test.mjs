@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { comparePromotions } from '../proba-xml-ceny-shoper/logic.js';
+
+const start = '2026-12-03';
+const end = '2026-12-10';
+const price = (sku, amount = '199.00') => ({ sku, amount });
+const promotion = (sku, amount = '149.00', from = start, until = end) =>
+  ({ sku, amount, from, until });
+
+test('pierwszy i ostatni dzień promocji należą do okresu', () => {
+  const prices = [price('000101')];
+  const promotions = [promotion('000101')];
+
+  for (const [date, expected] of [['2026-12-02', 'future'], [start, 'ready'], [end, 'ready'], ['2026-12-11', 'expired']]) {
+    const [row] = comparePromotions(prices, promotions, date);
+    assert.equal(row.sku, '000101');
+    assert.equal(row.status, expected);
+  }
+});
+
+test('konflikt znika po końcu jednego promocji, a duplikat jest odrębnym problemem', () => {
+  const prices = [price('000106'), price('000105'), price('000108')];
+  const promotions = [promotion('000106'), promotion('000106', '139.00', start, '2026-12-08'),
+    promotion('000105'), promotion('000105')];
+  assert.deepEqual(comparePromotions(prices, promotions, start).map(row => [row.sku, row.status]), [
+    ['000105', 'duplicate'], ['000106', 'conflict'], ['000108', 'no-promotion'],
+  ]);
+  assert.deepEqual(comparePromotions(prices, promotions, '2026-12-09').map(row => row.status),
+    ['duplicate', 'ready', 'no-promotion']);
+});
+
+test('odróżnia brak ceny regularnej i zachowuje SKU obecne tylko w promocjach', () => {
+  const rows = comparePromotions([price('000107', '')], [promotion('000107'), promotion('000109')], start);
+  assert.deepEqual(rows.map(row => [row.sku, row.status]), [['000107', 'missing-regular'], ['000109', 'missing-regular']]);
+});
+
+test('cenę zero traktuje jako cenę, a odwrócone daty i brak daty blokują pozycję', () => {
+  const rows = comparePromotions([price('01'), price('02'), price('03')], [
+    promotion('01', '0.00'), promotion('02', '15.00', end, start), promotion('03', '15.00', '', end),
+  ], start);
+  assert.deepEqual(rows.map(row => row.status), ['ready', 'invalid-promotion', 'invalid-promotion']);
+  assert.throws(() => comparePromotions([], [], '2026-02-29'), /datę/);
+});

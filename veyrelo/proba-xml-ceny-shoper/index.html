@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Ceny regularne i promocje z XML do Shoper | Veyrelo</title>
   <meta name="description" content="Próba porównania dwóch XML hurtowni. Veyrelo dopasowuje ceny po SKU, sprawdza daty promocji i wykrywa duplikaty oraz konflikty przed zmianą w Shoper.">
   <link rel="canonical" href="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/proba-xml-ceny-shoper/">
   <link rel="stylesheet" href="../assets/toolkit.css">
+  <script type="module" src="./ui.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Przejdź do treści</a>
@@ -24,10 +25,18 @@
     <section class="panel" id="wynik" aria-labelledby="nazwa-wyniku">
       <h2 id="nazwa-wyniku">Dwie z ośmiu pozycji do akceptacji</h2>
       <p>Próba na fikcyjnych danych z 3 grudnia 2026. Ceny w PLN. Pierwszy i ostatni dzień promocji należą do okresu obowiązywania. Odczytaliśmy XML i porównaliśmy daty lokalnie. Zakres próby kończy się na tabeli do akceptacji przed wdrożeniem.</p>
+      <form id="data-proby" hidden>
+        <div class="field">
+          <label for="dzien-proby">Data porównania przykładowych cenników</label>
+          <input id="dzien-proby" type="date" value="2026-12-03" required>
+        </div>
+        <button class="button secondary" type="submit">Przelicz wynik na wybrany dzień</button>
+        <p id="status-proby" class="status" role="status"></p>
+      </form>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Wynik porównania cenników">
         <table>
           <thead><tr><th scope="col">SKU</th><th scope="col">Cena regularna</th><th scope="col">Cena i okres promocji</th><th scope="col">Decyzja</th></tr></thead>
-          <tbody>
+          <tbody id="porownanie-xml">
             <tr><th scope="row"><code>000101</code></th><td>199,00</td><td>149,00 · 03–10.12</td><td>Do akceptacji. Promocja zaczyna się w dniu kontroli.</td></tr>
             <tr><th scope="row"><code>000102</code></th><td>119,90</td><td>99,90 · 29.11–03.12</td><td>Do akceptacji. Promocja kończy się w dniu kontroli.</td></tr>
             <tr><th scope="row"><code>000103</code></th><td>89,00</td><td>69,00 · 26.11–02.12</td><td>Po terminie. Nie kwalifikuje się do publikacji w dniu kontroli.</td></tr>
@@ -45,7 +54,7 @@
       </div>
       <details>
         <summary>Pokaż przykładowy XML z ceną regularną</summary>
-        <pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+        <pre><code id="xml-regularny">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 &lt;cenyRegularne waluta="PLN"&gt;
   &lt;produkt sku="000101"&gt;&lt;cena&gt;199.00&lt;/cena&gt;&lt;/produkt&gt;
   &lt;produkt sku="000102"&gt;&lt;cena&gt;119.90&lt;/cena&gt;&lt;/produkt&gt;
@@ -59,7 +68,7 @@
       </details>
       <details>
         <summary>Pokaż przykładowy XML z promocjami</summary>
-        <pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+        <pre><code id="xml-promocyjny">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 &lt;cenyPromocyjne waluta="PLN"&gt;
   &lt;promocja sku="000101" od="2026-12-03" do="2026-12-10"&gt;&lt;cena&gt;149.00&lt;/cena&gt;&lt;/promocja&gt;
   &lt;promocja sku="000102" od="2026-11-29" do="2026-12-03"&gt;&lt;cena&gt;99.90&lt;/cena&gt;&lt;/promocja&gt;
@@ -75,6 +84,7 @@
     </section>
     <section class="panel" id="kontakt" aria-labelledby="nazwa-kontaktu">
       <h2 id="nazwa-kontaktu">Zapytaj o sprawdzenie własnych cenników</h2>
+      <p><a href="../../cloudcode-pilots/#diagnoza-katalogu">Zobacz zakres diagnozy za wstępnie 150 zł netto</a>. Porównanie dwóch plików na próbce do 10 produktów zajmuje jeden dzień roboczy od otrzymania próbki i uzgodnienia zakresu.</p>
       <p>Podaj liczbę SKU, używaną integrację i informację, czy XML zawiera daty promocji. W pierwszej wiadomości wystarczy opis. Próbki bez danych logowania można uzgodnić później. Otrzymasz wycenę diagnozy z zakresem i terminem.</p>
       <div class="actions">
         <a class="button" href="mailto:solid.digital.polska@gmail.com?subject=Ceny%20XML%20Shoper%20%7C%20CloudCode%20Studio&amp;body=Dzie%C5%84%20dobry%2C%0D%0A%0D%0Achc%C4%99%20zapyta%C4%87%20o%20diagnoz%C4%99%20cen%20XML%20dla%20Shoper.%0D%0ALiczba%20SKU%3A%0D%0AFormat%20pr%C3%B3bek%20i%20klucz%20dopasowania%20(SKU%2FEAN)%3A%0D%0AIntegracja%3A%0D%0AProblem%3A%0D%0ATermin%3A%0D%0A">Napisz e-mail</a>
