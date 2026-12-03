@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Próba Shoper na fikcyjnych danych. SKU 000106 ma konflikt cen 3 grudnia i jedną aktywną promocję 9 grudnia.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../assets/toolkit.css">
-  <script type="module" src="./ui.js?v=status-summary-1"></script>
+  <script type="module" src="./ui.js?v=entry-report-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Przejdź do treści</a>
@@ -35,7 +35,7 @@
     </section>
     <section class="panel" id="wynik" aria-labelledby="nazwa-wyniku">
       <h2 id="nazwa-wyniku">Fikcyjna próbka na 03.12.2026</h2>
-      <p>Pierwszy i ostatni dzień promocji należą do okresu obowiązywania. Porównanie XML działa lokalnie i daje raport do weryfikacji. Wdrożenie zmian w Shoper jest osobnym etapem.</p>
+      <p>W tym formacie oba dni graniczne wliczają się do okresu promocji. Porównanie XML działa lokalnie i daje raport do weryfikacji. Wdrożenie zmian w Shoper jest osobnym etapem.</p>
       <form id="data-proby" hidden>
         <fieldset id="pola-proby">
           <legend>Zakres porównania</legend>
@@ -84,7 +84,7 @@
             <input id="szukaj-sku" type="search" maxlength="100" spellcheck="false" autocomplete="off" aria-controls="tabela-proby" aria-describedby="opis-filtrow">
           </div>
         </div>
-        <p id="opis-filtrow" class="hint">Pełny raport obejmuje wszystkie pozycje.</p>
+        <p id="opis-filtrow" class="hint">Pełny raport obejmuje wszystkie pozycje. Numer wpisu wskazuje jego kolejność w pliku XML.</p>
         <p id="status-podgladu" class="status" role="status"></p>
       </div>
       <div class="table-wrap" id="tabela-proby" tabindex="0" role="region" aria-label="Wynik porównania cenników">
@@ -103,6 +103,7 @@
         </table>
       </div>
       <div class="actions">
+        <a id="raport-proby-html" class="button secondary" download="veyrelo-porownanie-xml.html" hidden>Pobierz raport do odczytu (HTML)</a>
         <a id="raport-proby" class="button secondary" download="veyrelo-porownanie-xml.json" hidden>Pobierz raport porównania (JSON)</a>
         <a class="button secondary" href="ceny-regularne.xml" download>Pobierz przykładowy cennik regularny (XML)</a>
         <a class="button secondary" href="ceny-promocyjne.xml" download>Pobierz przykładowy cennik promocyjny (XML)</a>
@@ -135,6 +136,11 @@
   &lt;promocja sku="000106" od="2026-12-02" do="2026-12-08"&gt;&lt;cena&gt;269.90&lt;/cena&gt;&lt;/promocja&gt;
   &lt;promocja sku="000107" od="2026-12-01" do="2026-12-09"&gt;&lt;cena&gt;59.90&lt;/cena&gt;&lt;/promocja&gt;
 &lt;/cenyPromocyjne&gt;</code></pre>
+      </details>
+      <details>
+        <summary>Co sprawdzić w sklepie Shoper?</summary>
+        <p>Próbka używa własnego formatu XML. Dla cennika hurtowni potwierdź wspólny kod w obu plikach, walutę, ceny netto lub brutto i znaczenie dat. W Shoper możesz porównać kody produktów i ceny bazowe przez eksport CSV. Harmonogram i cenę promocji sprawdź osobno w sklepie, także po zmianie ceny bazowej i zaokrągleniu.</p>
+        <p><a href="https://www.shoper.pl/learn/artykul/opis-import-eksport-csv">Zakres eksportu i importu CSV w dokumentacji Shoper</a></p>
       </details>
     </section>
     <section class="panel" id="kontakt" aria-labelledby="nazwa-kontaktu">

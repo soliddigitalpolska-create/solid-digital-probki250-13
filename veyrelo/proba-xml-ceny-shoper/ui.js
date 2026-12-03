@@ -1,5 +1,6 @@
-import { comparePromotions, getPromotionPreview, summarizePromotions } from './logic.js?v=status-summary-1';
+import { comparePromotions, getPromotionPreview, summarizePromotions } from './logic.js?v=entry-report-1';
 import { parsePriceFeed, readPriceFeed } from './feed.js';
+import { buildPromotionReport, formatDate, formatPrice, formatPromotion, statuses } from './report.js?v=entry-report-1';
 
 const form = document.querySelector('#data-proby');
 const formFields = document.querySelector('#pola-proby');
@@ -17,25 +18,13 @@ const previewFeedback = document.querySelector('#status-podgladu');
 const feedback = document.querySelector('#status-proby');
 const resultTitle = document.querySelector('#nazwa-wyniku');
 const report = document.querySelector('#raport-proby');
+const htmlReport = document.querySelector('#raport-proby-html');
+const downloads = [report, htmlReport];
 const contactMail = document.querySelector('#mail-xml');
 const contactInfo = document.querySelector('#mail-xml-info');
 const originalMail = contactMail.getAttribute('href');
 const periodLimit = 6;
-let reportUrl;
 let comparisonResults = [];
-const statuses = {
-  ready: 'Do akceptacji',
-  expired: 'Promocja po terminie',
-  future: 'Promocja jeszcze nie obowiązuje',
-  duplicate: 'Powtórzony wpis promocji',
-  conflict: 'Konflikt aktywnych cen promocyjnych',
-  overlap: 'Nakładające się okresy promocji',
-  'missing-regular': 'Brak prawidłowej ceny regularnej',
-  'duplicate-regular': 'Powtórzony SKU w cenach regularnych',
-  'invalid-promotion': 'Nieprawidłowa cena lub okres promocji',
-  'promotion-not-lower': 'Cena promocyjna jest równa cenie regularnej lub wyższa',
-  'no-promotion': 'Brak promocji w pliku',
-};
 
 function readSample(sourceId, kind) {
   return parsePriceFeed(document.getElementById(sourceId).textContent, kind);
@@ -43,28 +32,21 @@ function readSample(sourceId, kind) {
 
 function resetResult() {
   table.hidden = true;
-  report.hidden = true;
+  for (const link of downloads) {
+    link.hidden = true;
+    if (link.hasAttribute('href')) URL.revokeObjectURL(link.href);
+    link.removeAttribute('href');
+  }
   previewControls.hidden = true;
   previewFilter.value = 'all';
   if (previewSearch) previewSearch.value = '';
   previewFeedback.textContent = '';
   comparisonResults = [];
-  if (reportUrl) URL.revokeObjectURL(reportUrl);
-  reportUrl = undefined;
-  report.removeAttribute('href');
   contactMail.href = originalMail;
   contactInfo.hidden = true;
   feedback.classList.remove('error');
   feedback.textContent = '';
   resultTitle.textContent = 'Wynik porównania';
-}
-
-function formatPrice(value) {
-  return value ? value.replace('.', ',') + ' zł' : '—';
-}
-
-function formatDate(value) {
-  return value ? value.split('-').reverse().join('.') : '—';
 }
 
 function renderRows(results) {
@@ -76,8 +58,7 @@ function renderRows(results) {
     sku.textContent = result.sku;
     row.append(sku);
 
-    const periods = result.promotions.slice(0, periodLimit).map(({ amount, from, until }) =>
-      `${formatPrice(amount)} · ${formatDate(from)}–${formatDate(until)}`);
+    const periods = result.promotions.slice(0, periodLimit).map(formatPromotion);
     if (result.promotions.length > periodLimit) {
       periods.push(`+${result.promotions.length - periodLimit} w raporcie`);
     }
@@ -135,9 +116,10 @@ form.addEventListener('submit', async event => {
     const summaryText = `Sprawdzono ${results.length} pozycji. Do akceptacji ${ready}, do wyjaśnienia ${review}, bez aktywnej promocji ${inactive}.`;
     feedback.textContent = summaryText;
     const content = JSON.stringify({ currency: 'PLN', date: selectedDate, source: source.value, ready, results }, null, 2);
-    reportUrl = URL.createObjectURL(new Blob([content], { type: 'application/json' }));
-    report.href = reportUrl;
-    report.hidden = false;
+    const html = buildPromotionReport(results, selectedDate, source.value);
+    report.href = URL.createObjectURL(new Blob([content], { type: 'application/json' }));
+    htmlReport.href = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
+    for (const link of downloads) link.hidden = false;
     comparisonResults = results;
     previewControls.hidden = false;
     renderPreview();

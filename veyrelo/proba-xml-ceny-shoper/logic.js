@@ -11,9 +11,9 @@ function isDate(value) {
 
 function indexBySku(rows) {
   const index = new Map();
-  for (const row of rows) {
+  for (const [indexInFile, row] of rows.entries()) {
     const matches = index.get(row.sku) ?? [];
-    matches.push(row);
+    matches.push({ row, entry: indexInFile + 1 });
     index.set(row.sku, matches);
   }
   return index;
@@ -49,13 +49,17 @@ export function comparePromotions(regular, promotions, date) {
   const skus = new Set([...regularIndex.keys(), ...promotionIndex.keys()]);
 
   return [...skus].sort().map(sku => {
-    const pricesForSku = regularIndex.get(sku) ?? [];
-    const promotionsForSku = promotionIndex.get(sku) ?? [];
+    const regularEntries = regularIndex.get(sku) ?? [];
+    const promotionEntries = promotionIndex.get(sku) ?? [];
+    const pricesForSku = regularEntries.map(({ row }) => row);
+    const promotionsForSku = promotionEntries.map(({ row }) => row);
     return {
       sku,
       regularPrice: pricesForSku.length === 1 ? pricesForSku[0].amount : '',
       promotions: promotionsForSku,
       status: getStatus(pricesForSku, promotionsForSku, date),
+      regularEntries: regularEntries.map(({ row, entry }) => ({ amount: row.amount, entry })),
+      promotionEntries: promotionEntries.map(({ entry }) => entry),
     };
   });
 }

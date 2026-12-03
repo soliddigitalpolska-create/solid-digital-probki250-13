@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { comparePromotions, getPromotionPreview, summarizePromotions } from '../proba-xml-ceny-shoper/logic.js';
+import { buildPromotionReport } from '../proba-xml-ceny-shoper/report.js';
 
 const start = '2026-12-03';
 const end = '2026-12-10';
@@ -92,4 +93,30 @@ test('wyszukiwanie SKU działa przed limitem i łączy się z filtrem decyzji', 
   assert.deepEqual(getPromotionPreview(results, 'review', '000076'), { rows: [], count: 0 });
   assert.deepEqual(getPromotionPreview(results, 'all', 'missing'), { rows: [], count: 0 });
   assert.equal(results.length, 76);
+});
+
+test('keeps duplicate regular prices and XML entry positions for review', () => {
+  const regular = [price('000001'), price('000002', '99.90'), price('000002', '109.90')];
+  const promo = [promotion('000001'), promotion('000002', '85.00')];
+  const [, result] = comparePromotions(regular, promo, start);
+  assert.equal(result.status, 'duplicate-regular');
+  assert.deepEqual(result.regularEntries, [{ amount: '99.90', entry: 2 }, { amount: '109.90', entry: 3 }]);
+  assert.deepEqual(result.promotionEntries, [2]);
+  assert.equal(result.promotions[0].amount, '85.00');
+});
+
+test('prints every record, price and XML entry without exposing active markup or network resources', () => {
+  const regular = Array.from({ length: 76 }, (_, i) => price(String(i + 1).padStart(6, '0'), '99.00'));
+  regular.push(price('000076', '19.90'));
+  const promo = [promotion('000076', '29.90'), promotion('000076', '<obca-tresc>')];
+  const results = comparePromotions(regular, promo, start);
+  const report = buildPromotionReport(results, start, 'example');
+  assert.match(report, /Fikcyjna próbka/);
+  assert.match(report, /03\.12\.2026/);
+  assert.match(report, /000076/);
+  assert.match(report, /99,00 zł/);
+  assert.match(report, /19,90 zł/);
+  assert.match(report, /&lt;obca-tresc&gt;/);
+  assert.doesNotMatch(report, /<obca-tresc|<script|https?:\/\//i);
+  assert.equal((report.match(/<th scope="row">/g) ?? []).length, 76);
 });
