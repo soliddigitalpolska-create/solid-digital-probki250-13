@@ -4,6 +4,11 @@
   }
 }
 
+#issues td:nth-child(4),
+#issues td:nth-child(5) {
+  white-space: break-spaces;
+}
+
 #issue-preview .table-wrap:focus-visible {
   outline: 3px solid #b57500;
   outline-offset: 3px;

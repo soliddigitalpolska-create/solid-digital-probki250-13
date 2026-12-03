@@ -1,4 +1,4 @@
-import { detectDelimiter, getDeclaredDelimiter, parseCSV, parsePrice } from '../csv/logic.js';
+import { detectDelimiter, getDeclaredDelimiter, LIMITS, parseCSV, parsePrice } from '../csv/logic.js';
 
 const regularPrice = 'regular price';
 const exportColumns = ['id', 'sku', regularPrice];
@@ -24,7 +24,7 @@ function readTable(text, label, required) {
     return required.every(key => keys.includes(key));
   });
   if (matches.length !== 1) {
-    throw new Error(`${label}: sprawdź separator i wymagane kolumny (${required.join(', ')}).`);
+    throw new Error(`${label}: sprawdź separator i wymagane kolumny (${required.join(', ')}). Limit to ${LIMITS.columns} kolumn, ${LIMITS.records} wierszy danych i ${LIMITS.cells} komórek.`);
   }
 
   const { headers, records } = matches[0];
@@ -47,12 +47,14 @@ function readExport(text, label) {
   return { ...table, rows };
 }
 
-function priceKey(text) {
+function priceKey(text, fromNativeExport = false) {
   const value = text.trim();
   if (!value) return '';
-  if (!parsePrice(value).valid) return null;
+  const valid = fromNativeExport ? /^\d+(?:[.,]\d+)?$/.test(value) : parsePrice(value).valid;
+  if (!valid) return null;
   const [whole, fraction = ''] = value.replace(/[ \u00a0\u202f]/g, '').replace(',', '.').split('.');
-  return `${whole.replace(/^0+(?=\d)/, '')}.${fraction.padEnd(2, '0')}`;
+  const decimal = fraction.replace(/0+$/, '').padEnd(2, '0');
+  return `${whole.replace(/^0+(?=\d)/, '')}.${decimal}`;
 }
 
 function readPlan(text) {
@@ -128,8 +130,8 @@ export function verifyImport(beforeText, planText, afterText) {
 
     const originalPrice = original.values[beforePriceIndex];
     const updatedPrice = updated.values[afterPriceIndex];
-    const beforeKey = priceKey(originalPrice);
-    const afterKey = priceKey(updatedPrice);
+    const beforeKey = priceKey(originalPrice, true);
+    const afterKey = priceKey(updatedPrice, true);
     const priceCheck = { ...row, field: before.headers[beforePriceIndex], expected: target?.price ?? originalPrice, actual: updatedPrice };
     if (beforeKey === null || afterKey === null) {
       issues.push({ code: 'INVALID_REGULAR_PRICE', ...priceCheck });

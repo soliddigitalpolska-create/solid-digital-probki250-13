@@ -71,7 +71,7 @@ test('keeps a variable parent with blank fields and distinguishes blank regular 
 
 test('does not guess at ambiguous SKU case or an invalid price', () => {
   const before = 'ID,SKU,Regular price\n10,Oak/Board,1.90\n11,OAK/BOARD,2.90\n12,000803,3.90';
-  const after = 'ID,SKU,Regular price\n10,Oak/Board,1.90\n11,OAK/BOARD,2.90\n12,000803,"1,234"';
+  const after = 'ID,SKU,Regular price\n10,Oak/Board,1.90\n11,OAK/BOARD,2.90\n12,000803,"1,234.50"';
   const plan = 'SKU,Regular price\nOak/Board,2.50';
   const result = verifyImport(before, plan, after);
   assert.equal(result.matchedPrices, 0);
@@ -86,4 +86,24 @@ test('the built-in clean example passes and the drift example shows an issue', (
   assert.equal(clean.matchedPrices, clean.plannedRows);
   assert.deepEqual(clean.issues, []);
   assert.ok(drift.issues.some(({ code }) => code === 'PROTECTED_FIELD_CHANGE'));
+});
+
+test('treats a WooCommerce decimal with trailing zeros as the same amount in an unedited export', () => {
+  const before = 'ID;SKU;Regular price\n10;000801;19,990';
+  const plan = 'SKU,Regular price\n000801,24.90';
+  const after = 'ID;SKU;Regular price\n10;000801;24,900';
+  const result = verifyImport(before, plan, after);
+  assert.equal(result.matchedPrices, 1);
+  assert.equal(result.observedPriceChanges, 1);
+  assert.deepEqual(result.issues, []);
+  const later = verifyImport(before, plan, after.replace('24,900', '24,901'));
+  assert.equal(later.issues[0].code, 'SCOPED_PRICE_MISMATCH');
+});
+
+test('explains the column limit even when there is no declared separator', () => {
+  const columns = ['ID', 'SKU', 'Regular price', ...Array.from({ length: 48 }, (_, index) => `Column ${index}`)];
+  const values = ['10', '000801', '19.99', ...Array(48).fill('value')];
+  const data = `${columns.join(',')}\n${values.join(',')}`;
+  const plan = 'SKU,Regular price\n000801,24.90';
+  assert.throws(() => verifyImport(data, plan, data), /50 kolumn/);
 });

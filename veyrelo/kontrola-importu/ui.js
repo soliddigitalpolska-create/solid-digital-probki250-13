@@ -1,5 +1,5 @@
 import { decodeUTF8, LIMITS } from '../csv/logic.js';
-import { createImportCheckExample, verifyImport } from './logic.js';
+import { createImportCheckExample, verifyImport } from './logic.js?v=price-precision-1';
 
 const form = document.querySelector('#file-form');
 const fileControls = document.querySelector('#file-controls');
