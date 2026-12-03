@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { LIMITS } from '../csv/logic.js';
 import { checkCatalogIdentities } from '../kontrola-identyfikatorow/logic.js';
+import { buildCatalogReport } from '../kontrola-identyfikatorow/report.js';
 
 const first = '9521101530001';
 const second = '9521101530018';
@@ -10,6 +11,16 @@ const fourth = '9521101530032';
 const fifth = '9521101530049';
 const sixth = '9521101530056';
 const csv = (...rows) => ['SKU;EAN', ...rows].join('\n');
+
+test('raport do odczytu obejmuje cały arkusz i traktuje zawartość pól jako tekst', () => {
+  const input = csv(...Array.from({ length: 31 }, (_, i) => `<towar&${i}>;`));
+  const result = checkCatalogIdentities(csv(`0001;${first}`), input);
+  const html = buildCatalogReport(result, false);
+  assert.match(html, /Arkusz 31 wierszy.*do wyjaśnienia 31/);
+  assert.match(html, /&lt;towar&amp;30&gt;/);
+  assert.doesNotMatch(html, /<towar|<script|https?:\/\//i);
+  assert.equal((html.match(/<th scope="row">/g) ?? []).length, 31);
+});
 
 test('ogranicza ślad częstych duplikatów bez gubienia fizycznych linii ani decyzji', () => {
   const entries = Array.from({ length: 60 }, (_, i) =>

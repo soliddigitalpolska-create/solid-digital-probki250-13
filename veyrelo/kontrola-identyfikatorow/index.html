@@ -12,7 +12,7 @@
   <meta property="og:description" content="Porównaj dwa CSV i sprawdź, co już istnieje w katalogu przed nowym importem. Pliki są czytane w przeglądarce.">
   <meta property="og:url" content="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/kontrola-identyfikatorow/">
   <link rel="stylesheet" href="../assets/toolkit.css">
-  <script type="module" src="./ui.js"></script>
+  <script type="module" src="./ui.js?v=readable-report-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Przejdź do kontroli kodów</a>
@@ -61,6 +61,7 @@
         </table>
       </div>
       <div class="actions">
+        <a id="raport-html" class="button secondary" download="veyrelo-kontrola-identyfikatorow.html">Pobierz raport do odczytu (HTML)</a>
         <a id="raport" class="button secondary" download="veyrelo-kontrola-identyfikatorow.json">Pobierz pełny raport (JSON)</a>
         <a id="proba-katalog" download="przyklad-katalog.csv" hidden>Pobierz przykładowy katalog (CSV)</a>
         <a id="proba-arkusz" download="przyklad-arkusz.csv" hidden>Pobierz przykładowy arkusz (CSV)</a>
@@ -70,7 +71,10 @@
     <section class="panel" id="diagnoza" aria-labelledby="nazwa-diagnozy">
       <h2 id="nazwa-diagnozy">Potrzebujesz decyzji dla własnego katalogu?</h2>
       <p>W diagnozie do 10 produktów możesz przesłać dwa zanonimizowane pliki po uzgodnieniu zakresu. W pierwszej wiadomości podaj liczbę wierszy i sposób powiązania produktów. Szczegóły nadawania SKU lub obsługi GS1 ustal osobno.</p>
-      <div class="actions"><a class="button" href="../../cloudcode-pilots/#diagnoza-katalogu">Zobacz zakres diagnozy</a></div>
+      <div class="actions">
+        <a class="button" href="../../cloudcode-pilots/#diagnoza-katalogu">Zobacz zakres diagnozy</a>
+        <a class="button secondary" href="https://useme.com/pl/roles/contractor/cloudcode-studio,633782/">Zapytaj przez Useme</a>
+      </div>
       <p class="hint">Base pozwala wybrać pole powiązania przy imporcie, w tym SKU lub EAN. <a href="https://base.com/pl-PL/pomoc/wiedza/import-produktow-z-pliku-csv-lub-xml/">Import CSV w Base</a> · <a href="https://base.com/pl-PL/pomoc/wiedza/eksport-produktow/">Eksport katalogu w Base</a>.</p>
     </section>
   </main>

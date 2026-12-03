@@ -1,5 +1,6 @@
 import { decodeUTF8, LIMITS } from '../csv/logic.js';
 import { checkCatalogIdentities } from './logic.js';
+import { buildCatalogReport, formatRow, formatSummary } from './report.js';
 
 const fields = document.querySelector('#pliki');
 const form = document.querySelector('#formularz');
@@ -13,6 +14,8 @@ const summary = document.querySelector('#podsumowanie');
 const previewNote = document.querySelector('#limit-tabeli');
 const rows = document.querySelector('#pozycje');
 const report = document.querySelector('#raport');
+const htmlReport = document.querySelector('#raport-html');
+const reports = [report, htmlReport];
 const samples = [document.querySelector('#proba-katalog'), document.querySelector('#proba-arkusz')];
 
 const sampleFiles = [
@@ -20,32 +23,27 @@ const sampleFiles = [
   'SKU;EAN\n000801;9521101530018\nNEW-01;9521101530056\nBASE-03;9521101530025\nNEW-DUP;9521101530100\nNEW-DUP;9521101530117\nNO-CODE;\n',
 ];
 const previewLimit = 30;
-const labels = {
-  existing: 'Istniejący produkt',
-  'new-candidate': 'Kandydat do dodania',
-  'invalid-identity': 'Nieprawidłowy lub brakujący kod',
-  'incoming-duplicate': 'Powtórzony kod w arkuszu',
-  'catalog-conflict': 'Konflikt z katalogiem',
-};
 
 function resetResult() {
   resultPanel.hidden = true;
   status.textContent = '';
   status.classList.remove('error');
-  if (report.hasAttribute('href')) URL.revokeObjectURL(report.href);
-  report.removeAttribute('href');
+  for (const link of reports) {
+    if (link.hasAttribute('href')) URL.revokeObjectURL(link.href);
+    link.removeAttribute('href');
+  }
 }
 
 function renderResult(result, isExample) {
   const fragment = document.createDocumentFragment();
-  for (const { sku, ean, status: state, incomingLine, existingLines, existingLinesTruncated } of result.results.slice(0, previewLimit)) {
+  for (const resultRow of result.results.slice(0, previewLimit)) {
+    const [sku, ...fieldsToDisplay] = formatRow(resultRow);
     const row = document.createElement('tr');
     const key = document.createElement('th');
     key.scope = 'row';
-    key.textContent = sku || '—';
+    key.textContent = sku;
     row.append(key);
-    const catalogLines = existingLinesTruncated ? `${existingLines.join(', ')}, dalsze…` : existingLines.join(', ');
-    for (const value of [ean || '—', labels[state], incomingLine, catalogLines || '—']) {
+    for (const value of fieldsToDisplay) {
       const cell = document.createElement('td');
       cell.textContent = value;
       row.append(cell);
@@ -53,11 +51,11 @@ function renderResult(result, isExample) {
     fragment.append(row);
   }
   rows.replaceChildren(fragment);
-  const { existing, newCandidates, review } = result.summary;
   title.textContent = isExample ? 'Wynik fikcyjnej próby' : 'Wynik porównania plików';
-  summary.textContent = `Katalog ${result.existingRows} wierszy. Arkusz ${result.incomingRows} wierszy. Istniejące ${existing}, kandydaci do dodania ${newCandidates}, do wyjaśnienia ${review}.`;
+  summary.textContent = formatSummary(result);
   previewNote.hidden = result.results.length <= previewLimit;
   report.href = URL.createObjectURL(new Blob([JSON.stringify(result, null, 2)], { type: 'application/json' }));
+  htmlReport.href = URL.createObjectURL(new Blob([buildCatalogReport(result, isExample)], { type: 'text/html;charset=utf-8' }));
   for (const link of samples) link.hidden = !isExample;
   resultPanel.hidden = false;
   title.focus();
