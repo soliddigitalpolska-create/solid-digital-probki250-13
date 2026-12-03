@@ -78,6 +78,12 @@
         <li><strong>Zera na początku SKU.</strong> Gdy arkusz zamieni <code>000703</code> na <code>703</code>, nadal może wystąpić zgodność GTIN. Wróć do eksportu źródłowego i wczytuj identyfikatory jako tekst. Porównaj SKU w próbce z oryginalnym eksportem przed importem.</li>
       </ul>
       <p>Wczytaj drugi cennik z potwierdzoną pozycją. Wynik zmieni się na trzy ceny do aktualizacji i zero wyjątków. Pobierz raport HTML lub JSON i sprawdź, czy <code>000702</code> otrzymał cenę 24,90 zł.</p>
+      <p>Odtworzyliśmy oba pliki w testowym WooCommerce 11.3.1. Pierwszy import zachował cenę <code>000702</code> na poziomie 22,90 zł. Drugi zapisał 24,90 zł. Odczyty po obu importach potwierdziły zachowanie ID, SKU, GTIN, stanów magazynowych i powiązań wariantów. <a href="https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-woo-sku-gtin-proba-2026-12-03">Pobierz wyniki i pliki testowe</a>.</p>
+    </section>
+    <section class="panel" id="puste-sku" aria-labelledby="puste-sku-tytul">
+      <h2 id="puste-sku-tytul">Puste SKU w pliku może wyczyścić SKU w sklepie</h2>
+      <p>W osobnej próbie WooCommerce 11.3.1 zaktualizował cenę po poprawnie zmapowanym GTIN i zapisał puste SKU, kiedy pole SKU było zmapowane, a komórka pusta. Gdy w następnym teście pominięto całą kolumnę SKU, ten sam produkt zachował przywrócone SKU <code>000704</code>.</p>
+      <p>Jeśli chcesz aktualizować po GTIN bez zmiany SKU, sprawdź na kopii sklepu mapowanie i odczytaj cenę oraz SKU po imporcie. Próbka z porównywarki Veyrelo aktualizuje po dokładnym SKU odczytanym z eksportu sklepu.</p>
     </section>
     <section class="panel" aria-labelledby="diagnostyka">
       <h2 id="diagnostyka">Gdy katalog wymaga ręcznej diagnozy</h2>

@@ -28,8 +28,9 @@ Masz próbkę CSV lub XML do indywidualnego sprawdzenia? [Diagnoza do 10 produkt
 
 **03.12.2026** · Nowe paczki do sprawdzenia lokalnie
 
-- [Porównywarka cen SKU i EAN do terminala](https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-cli-1.1-2026-12-03)
-- [Kontrola checkoutu i eksportu](https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/cloudcode-checkout-qa-2026-12-03) z pięcioma fikcyjnymi scenariuszami i 20 testami
+- [Porównywarka cen SKU i EAN do terminala](https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-cli-1.2-2026-12-03) z raportem HTML i JSON
+- [Próba importu cen WooCommerce](https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-woo-sku-gtin-proba-2026-12-03) z dowodami obsługi duplikatu EAN i pustego SKU
+- [Kontrola checkoutu i eksportu](https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/cloudcode-checkout-qa-1.1-2026-12-03) z sześcioma fikcyjnymi scenariuszami i 24 testami
 - [Kalkulator trzech reguł promocji](https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/cloudcode-promocje-qa-2026-12-03) z instrukcją i 18 testami
 
 **22.11.2026 — trzy nowe, przetestowane demonstracje**
