@@ -1,8 +1,11 @@
 import { LIMITS, parseCSV, detectDelimiter, decodeUTF8, profileColumns, inferMapping, validateMapping, auditTable, tidyTable, buildCSVExport, buildJSONReport } from './logic.js';
+import { detectWooVariantColumns } from './woo-variants.js';
 
 const $ = id => document.getElementById(id);
 const fields = ['sku','name','price','gtin','url'];
 const source = $('csv-source');
+const wooVariantOptions = $('woo-variant-options');
+const wooVariants = $('woo-variants');
 const separators = {comma:',',semicolon:';',tab:'\t'};
 const separatorLabels = {',':'przecinek',';':'średnik','\t':'tabulator'};
 let parsed = null, current = null, revision = 0;
@@ -25,6 +28,8 @@ function invalidateSource(message = 'Dane zmienione. Wczytaj je ponownie, aby uz
   invalidateAudit();
   $('csv-parse').disabled = false;
   $('csv-mapping-panel').hidden = true;
+  wooVariantOptions.hidden = true;
+  wooVariants.checked = false;
   status(message);
 }
 
@@ -63,6 +68,10 @@ function renderTable(target, headers, rows, caption) {
 source.addEventListener('input', () => { $('csv-file').value = ''; invalidateSource(); });
 $('csv-delimiter').addEventListener('change', () => invalidateSource('Separator zmieniony. Wczytaj dane ponownie.'));
 fields.forEach(field => $(`map-${field}`).addEventListener('change', () => { invalidateAudit(); updateMappingStatus(); status('Mapowanie zmienione. Uruchom audyt ponownie.'); }));
+wooVariants.addEventListener('change', () => {
+  invalidateAudit();
+  status('Zakres kontroli zmieniony. Uruchom audyt ponownie.');
+});
 
 $('csv-file').addEventListener('change', async event => {
   const file = event.target.files[0];
@@ -101,6 +110,8 @@ $('csv-parse').addEventListener('click', () => {
       delimiter = detected.delimiter;
     }
     parsed = parseCSV(source.value, delimiter);
+    wooVariantOptions.hidden = !detectWooVariantColumns(parsed.headers);
+    wooVariants.checked = false;
     const suggestion = inferMapping(parsed.headers);
     fields.forEach(field => {
       const select = $(`map-${field}`);
@@ -124,12 +135,15 @@ $('csv-audit').addEventListener('click', () => {
   if (!parsed) return;
   try {
     const mapping = readMapping();
-    const audit = auditTable(parsed, mapping);
+    const audit = auditTable(parsed, mapping, { checkWooVariants: wooVariants.checked });
     const tidy = tidyTable(parsed);
     const exported = buildCSVExport(tidy.table, parsed);
     current = { table:parsed, mapping, audit, tidy, exported };
     const unchecked = ['gtin','url'].filter(field=>mapping[field]===-1).map(field=>field.toUpperCase());
     $('csv-summary').textContent = `${audit.records} rekordów danych · ${audit.issues.length} problemów · ${audit.affectedRecords} rekordów wymagających uwagi. ${unchecked.length ? 'Pominięte kontrole: '+unchecked.join(', ')+'.' : 'GTIN i URL: kontrole włączone dla niepustych wartości.'}`;
+    if (audit.wooVariants) {
+      $('csv-summary').textContent += ` Powiązania WooCommerce · sprawdzone warianty: ${audit.wooVariants.variants} · zgłoszenia: ${audit.wooVariants.issues}.`;
+    }
     $('issue-count').textContent = audit.issues.length ? `Pokazano ${Math.min(audit.issues.length,200)} z ${audit.issues.length} problemów. Pełna lista jest w JSON.` : 'Nie wykryto problemów w wybranych kontrolach. To nie gwarantuje poprawności wszystkich danych ani przyjęcia importu.';
     renderTable('csv-issues',['Rekord','Linia','Kolumna / pole','Problem'],audit.issues.slice(0,200).map(issue=>[issue.record,issue.line,`${issue.column} / ${issue.field.toUpperCase()}`,issue.message]));
     $('trim-count').textContent = `${tidy.changes.length} proponowanych zmian. Pokazano ${Math.min(tidy.changes.length,100)}; pełna lista jest w JSON.`;

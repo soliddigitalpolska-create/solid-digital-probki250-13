@@ -1,3 +1,5 @@
+import { auditWooVariantParents, detectWooVariantColumns, wooProductType } from './woo-variants.js';
+
 export const LIMITS = Object.freeze({ bytes: 2097152, records: 5000, columns: 50, cells: 100000, field: 10000 });
 const DELIMITERS = [',', ';', '\t'];
 const FIELDS = ['sku', 'name', 'price', 'gtin', 'url'];
@@ -155,13 +157,17 @@ export function validateHTTPURL(source) {
   } catch { return invalid; }
 }
 
-export function auditTable(table, mapping) {
+export function auditTable(table, mapping, { checkWooVariants = false } = {}) {
   const mappingErrors = validateMapping(mapping, table.headers.length);
   if (mappingErrors.length) throw new Error(`Nieprawidłowe mapowanie: ${mappingErrors.join(' ')}`);
+  const wooColumns = checkWooVariants ? detectWooVariantColumns(table.headers) : null;
+  if (checkWooVariants && !wooColumns) throw new Error('Sprawdź, czy plik ma po jednej kolumnie Type (Rodzaj) i Parent (Nadrzędny).');
   const issues = [], seenSKU = new Map();
   const add = (row, field, result) => issues.push({ record:row.number, line:row.line, column:mapping[field]+1, field, code:result.code, message:result.message });
   for (const row of table.records) {
+    const variable = wooColumns && wooProductType(row, wooColumns.type) === 'variable';
     for (const field of ['sku', 'name', 'price']) {
+      if (variable && field === 'price') continue;
       if (!row.values[mapping[field]].trim()) add(row, field, {code:'REQUIRED_EMPTY',message:`Brak wartości wymaganego pola ${LABELS[field]}.`});
     }
     const sku = row.values[mapping.sku].trim();
@@ -181,8 +187,17 @@ export function auditTable(table, mapping) {
   for (const rows of seenSKU.values()) if (rows.length > 1) {
     for (const row of rows) add(row, 'sku', {code:'DUPLICATE_SKU',message:`Powtórzony SKU w ${rows.length} rekordach; porównanie po przycięciu brzegów, z rozróżnieniem wielkości liter.`});
   }
+  let wooVariants;
+  if (wooColumns) {
+    const result = auditWooVariantParents(table.records, mapping.sku, wooColumns);
+    issues.push(...result.issues);
+    wooVariants = { variants: result.variants, issues: result.issues.length };
+  }
   issues.sort((a,b) => a.record-b.record || a.column-b.column);
-  return { records:table.records.length, issues, affectedRecords:new Set(issues.map(issue=>issue.record)).size };
+  return {
+    records: table.records.length, issues, affectedRecords: new Set(issues.map(issue => issue.record)).size,
+    ...(wooVariants && { wooVariants }),
+  };
 }
 
 export function tidyTable(table) {
@@ -228,6 +243,7 @@ export function buildJSONReport(table, mapping, audit = auditTable(table, mappin
     recordNumbering:'Nagłówek = rekord 1. Pole wielowierszowe pozostaje jednym rekordem. line = pierwsza linia rekordu.',
     delimiter:table.delimiter,
     mapping:Object.fromEntries(FIELDS.map(field=>[field,Number.isInteger(mapping[field]) && mapping[field]>=0 ? {column:mapping[field]+1,header:table.headers[mapping[field]]} : null])),
+    ...(audit.wooVariants && { wooVariants: audit.wooVariants }),
     summary:{issues:audit.issues.length,affectedRecords:audit.affectedRecords},
     issues:audit.issues, trimChanges:tidy.changes,
     csvExport:{blocked:exported.blocked,unsafeCells:exported.unsafe},

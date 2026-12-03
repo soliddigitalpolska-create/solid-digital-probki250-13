@@ -71,6 +71,58 @@ test('prefers the WooCommerce SKU over a preceding numeric product ID', () => {
   const headers = ['ID', 'Type', 'SKU', 'Name', 'Price', 'Regular price'];
   assert.deepEqual(inferMapping(headers), { sku: 2, name: 3, price: 5, gtin: -1, url: -1 });
 });
+
+test('audits variable parent links by SKU and explicit ID in the localized WooCommerce CSV', () => {
+  const contents = 'Identyfikator;Rodzaj;SKU;Nazwa;Cena;Nadrzędny\n'
+    + '10;variable;000700;Nadrzędny;;\n'
+    + '11;variation;000701;Zielony;19,90;000700\n'
+    + '12;variation, virtual;000702;Wirtualny;29,90;id:10';
+  const table = parseCSV(contents, ';');
+  const mappings = inferMapping(table.headers);
+  const generic = auditTable(table, mappings);
+  const result = auditTable(table, mappings, { checkWooVariants: true });
+
+  assert.ok(generic.issues.some(issue => issue.record === 2 && issue.field === 'price'));
+  assert.deepEqual(result.issues, []);
+  assert.equal(result.wooVariants.variants, 2);
+  assert.equal(JSON.parse(buildJSONReport(table, mappings, result)).wooVariants.variants, 2);
+});
+
+test('reports empty, missing, ambiguous and non-variable WooCommerce parents with source positions', () => {
+  const contents = 'ID;Type;SKU;Name;Regular price;Parent\n'
+    + '10;variable;P;Parent;;\n'
+    + '20;simple;S;Simple;10;\n'
+    + '30;variable;D;One duplicate;;\n'
+    + '31;variable;D;Other duplicate;;\n'
+    + '11;variation;A;Blank;10;\n'
+    + '12;variation;B;Missing;20;MISSING\n'
+    + '13;variation;C;Ambiguous;20;D\n'
+    + '14;variation;E;Wrong type;30;S\n'
+    + '15;variation;F;Self;30;F';
+  const table = parseCSV(contents, ';');
+  const result = auditTable(table, inferMapping(table.headers), { checkWooVariants: true });
+  const parentIssues = result.issues.filter(issue => issue.field === 'parent');
+
+  assert.deepEqual(parentIssues.map(({ record, line, column, code }) => [record, line, column, code]), [
+    [6, 6, 6, 'WOO_PARENT_EMPTY'], [7, 7, 6, 'WOO_PARENT_NOT_IN_FILE'],
+    [8, 8, 6, 'WOO_PARENT_AMBIGUOUS'], [9, 9, 6, 'WOO_PARENT_NOT_VARIABLE'],
+    [10, 10, 6, 'WOO_PARENT_SELF'],
+  ]);
+});
+
+test('requires a clear type and parent column before enabling the WooCommerce parent check', () => {
+  const table = parseCSV('Type;SKU;Name;Regular price;Parent;Nadrzędny\nvariation;000701;Demo;10;TEST;TEST', ';');
+  assert.throws(() => auditTable(table, inferMapping(table.headers), { checkWooVariants: true }), /Rodzaj.*Nadrzędny/);
+});
+
+test('requires an id prefix for bare numeric values if there is only an ID column', () => {
+  const contents = 'ID;Type;Name;Regular price;Parent\n10;variable;Parent;;\n11;variation;Bare ID;10;10\n12;variation;ID with prefix;20;id:10';
+  const table = parseCSV(contents, ';');
+  const result = auditTable(table, inferMapping(table.headers), { checkWooVariants: true });
+  const parentIssues = result.issues.filter(issue => issue.field === 'parent');
+
+  assert.deepEqual(parentIssues.map(({ record, code }) => [record, code]), [[3, 'WOO_PARENT_NOT_IN_FILE']]);
+});
 for (const gtin of ['96385074','036000291452','4006381333931','00012345600012']) {
   test(`accepts hand-checked GTIN ${gtin}`, () => assert.equal(validateGTIN(gtin).valid, true));
 }
