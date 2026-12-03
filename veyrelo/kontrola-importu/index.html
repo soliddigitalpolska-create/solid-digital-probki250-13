@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
   <title>Kontrola cen po imporcie do WooCommerce | Veyrelo</title>
   <meta name="description" content="Sprawdź, czy ceny regularne po próbnym imporcie WooCommerce zgadzają się z planem. Porównanie trzech plików CSV odbywa się lokalnie w przeglądarce.">
   <link rel="canonical" href="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/kontrola-importu/">
@@ -13,8 +13,10 @@
   <meta property="og:description" content="Porównaj eksport przed aktualizacją, plan zmian cen i eksport po imporcie. Pliki są czytane lokalnie.">
   <meta property="og:url" content="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/kontrola-importu/">
   <meta property="og:locale" content="pl_PL">
+  <meta property="og:image" content="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/kontrola-importu/kontrola-importu-okladka.jpg">
+  <meta property="og:image:alt" content="Import CSV zakończony. Czy ceny się zgadzają?">
   <link rel="stylesheet" href="../assets/toolkit.css">
-  <link rel="stylesheet" href="./check.css?v=price-precision-1">
+  <link rel="stylesheet" href="./check.css?v=post-import-video-1">
   <script type="module" src="./ui.js?v=price-precision-1"></script>
 </head>
 <body>
@@ -91,6 +93,27 @@
       </div>
       <div class="actions">
         <a id="report" class="button secondary" download="veyrelo-kontrola-importu.json">Pobierz pełny raport JSON</a>
+      </div>
+    </section>
+    <section class="panel" id="film" aria-labelledby="video-title">
+      <div class="two-col">
+        <div>
+          <h2 id="video-title">Kontrola cen w 22 sekundy</h2>
+          <p>Film pokazuje pięć fikcyjnych produktów w natywnych eksportach WooCommerce. Porównanie sprawdza eksporty po ID produktu. Plan zmian przypisuje po SKU.</p>
+          <p>Dwie ceny zgodziły się z planem. W sprawdzonych polach nie wykryto innych zmian. <a href="../aktualizacja-cen-po-ean/#kontrola-po-imporcie">Pobierz pliki z próby</a>.</p>
+          <details>
+            <summary>Treść filmu</summary>
+            <ol>
+              <li>Po zakończeniu importu przygotuj trzy pliki CSV. Potrzebujesz eksportu przed zmianą, pliku z planem i świeżego eksportu z WooCommerce.</li>
+              <li>W próbie <code>000802</code> zmienił cenę z 15,00 zł na 16,50 zł, a <code>BOARD/OAK</code> z 49,90 zł na 54,90 zł.</li>
+              <li>Wynik pokazuje dwie ceny zgodne z planem i zero innych zmian w sprawdzonych polach pięciu fikcyjnych produktów.</li>
+            </ol>
+          </details>
+        </div>
+        <video aria-label="Film z wynikiem próby na pięciu fikcyjnych produktach" controls playsinline preload="none" width="540" height="960" poster="./kontrola-importu-okladka.jpg">
+          <source src="./kontrola-importu-short.mp4" type="video/mp4">
+          <a href="./kontrola-importu-short.mp4">Pobierz film MP4</a>
+        </video>
       </div>
     </section>
   </main>
