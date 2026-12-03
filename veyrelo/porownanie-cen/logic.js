@@ -10,22 +10,41 @@ const gtinHeaders = new Set([
 ]);
 const validSku = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$/;
 
-function readTable(text, label, messages) {
-  let delimiter;
+function columnNames(headers) {
+  return headers.map(header => header.trim().toLowerCase());
+}
+
+function findColumns(names, accepted) {
+  return names.flatMap((name, index) => accepted.has(name) ? [index] : []);
+}
+
+function readTable(text, label, messages, matchByGtin = false, isStore = false) {
+  let detected;
   try {
-    ({ delimiter } = detectDelimiter(text));
+    detected = detectDelimiter(text);
   } catch (error) {
     throw new Error(`${label}: ${messages.separator}`, { cause: error });
   }
-  if (!delimiter) {
-    throw new Error(`${label}: ${messages.separator}`);
+  let table;
+  if (detected.delimiter) {
+    table = parseCSV(text, detected.delimiter);
+  } else if (detected.ambiguous) {
+    const matches = detected.candidates.map(candidate => parseCSV(text, candidate)).filter(({ headers }) => {
+      const names = columnNames(headers);
+      return new Set(names).size === names.length
+        && ((matchByGtin && !isStore) || names.includes('sku'))
+        && (!matchByGtin || findColumns(names, gtinHeaders).length === 1)
+        && findColumns(names, priceHeaders).length === 1;
+    });
+    if (matches.length === 1) table = matches[0];
   }
-  const { headers, records } = parseCSV(text, delimiter);
-  const names = headers.map(header => header.trim().toLowerCase());
+  if (!table) throw new Error(`${label}: ${messages.separator}`);
+  const { headers, records } = table;
+  const names = columnNames(headers);
   if (new Set(names).size !== names.length) {
     throw new Error(`${label}: ${messages.repeatedHeaders}`);
   }
-  const priceIndexes = names.flatMap((name, index) => priceHeaders.has(name) ? [index] : []);
+  const priceIndexes = findColumns(names, priceHeaders);
   return { names, records, priceIndexes };
 }
 
@@ -71,9 +90,9 @@ function readPriceRows(text, label, messages, isStore) {
 }
 
 function readGtinPriceRows(text, label, messages, isStore) {
-  const { names, records, priceIndexes } = readTable(text, label, messages);
+  const { names, records, priceIndexes } = readTable(text, label, messages, true, isStore);
   const skuIndex = names.indexOf('sku');
-  const gtinIndexes = names.flatMap((name, index) => gtinHeaders.has(name) ? [index] : []);
+  const gtinIndexes = findColumns(names, gtinHeaders);
   if (gtinIndexes.length !== 1 || priceIndexes.length !== 1 || (isStore && skuIndex === -1)) {
     throw new Error(`${label}: ${isStore ? messages.gtinShopColumns : messages.gtinSupplierColumns}`);
   }

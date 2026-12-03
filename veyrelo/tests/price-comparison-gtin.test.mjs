@@ -167,3 +167,18 @@ test('reads the native Polish WooCommerce GTIN and regular price column names', 
   ]);
   assert.deepEqual(result.exceptions, []);
 });
+
+test('chooses the separator that yields the expected columns when other cells contain commas', () => {
+  const result = compareByGtin(
+    'SKU;GTIN;Cena;Name, variant\n000101;9521101530001;19.90;Cup, small',
+    'EAN;Cena\n09521101530001;24,90',
+  );
+  assert.deepEqual(result.changes, [
+    { sku: '000101', gtin: '9521101530001', oldPrice: '19.90', newPrice: '24.90' },
+  ]);
+});
+
+test('rejects a separator ambiguity when both parses contain the required columns', () => {
+  const ambiguous = 'A;SKU;Regular price;B,SKU,Regular price,C\nx;000101;19.90;x,000102,18.90,x';
+  assert.throws(() => comparePrices(ambiguous, 'SKU,Regular price\n000101,24.90', 'en'), /delimiter/i);
+});
