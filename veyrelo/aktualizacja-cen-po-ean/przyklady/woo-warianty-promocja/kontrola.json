@@ -1,0 +1,44 @@
+{
+  "beforeRows": 4,
+  "afterRows": 4,
+  "plannedRows": 3,
+  "matchedPrices": 3,
+  "observedPriceChanges": 3,
+  "checkedFields": [
+    "ID",
+    "Type",
+    "SKU",
+    "GTIN, UPC, EAN, or ISBN",
+    "Date sale price starts",
+    "Date sale price ends",
+    "In stock?",
+    "Stock",
+    "Sale price",
+    "Regular price",
+    "Parent"
+  ],
+  "issues": [
+    {
+      "code": "PROTECTED_FIELD_CHANGE",
+      "id": "11",
+      "sku": "VAR-SALE-075",
+      "beforeLine": 3,
+      "planLine": 2,
+      "afterLine": 3,
+      "field": "Sale price",
+      "expected": "79.00",
+      "actual": ""
+    },
+    {
+      "code": "PROTECTED_FIELD_CHANGE",
+      "id": "12",
+      "sku": "VAR-SALE-079",
+      "beforeLine": 4,
+      "planLine": 3,
+      "afterLine": 4,
+      "field": "Sale price",
+      "expected": "79.00",
+      "actual": ""
+    }
+  ]
+}

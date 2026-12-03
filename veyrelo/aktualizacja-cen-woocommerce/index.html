@@ -80,6 +80,17 @@
         <a href="../aktualizacja-cen-po-ean/przyklady/woo-promocja-kontrola.json" download>Raport kontroli po imporcie (JSON)</a>
         <a href="https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-woo-kontrola-importu-2026-12-03">Pobierz obie próby w ZIP</a>
       </div>
+      <details>
+        <summary>Czy tak samo zachowują się warianty?</summary>
+        <p>Sprawdziliśmy trzy istniejące warianty produktu z aktywną promocją 79 zł. Import cen regularnych 75 zł i 79 zł wyczyścił cenę promocyjną. Przy cenie 120 zł promocja pozostała aktywna, a cena sprzedaży wynosiła 79 zł. W trzech odczytach zachowały się daty promocji, relacja do produktu głównego, GTIN i stany magazynowe.</p>
+        <p>Kontrola po imporcie pokazała 3/3 ceny zgodne z planem i dwie różnice w <code>Sale price</code>. Porównywarka przed importem dopuściła jedynie wariant z ceną 120 zł.</p>
+        <div class="actions">
+          <a href="../aktualizacja-cen-po-ean/przyklady/woo-warianty-promocja/przed.csv" download>Eksport wariantów przed próbą</a>
+          <a href="../aktualizacja-cen-po-ean/przyklady/woo-warianty-promocja/plan.csv" download>Plan cen trzech wariantów</a>
+          <a href="../aktualizacja-cen-po-ean/przyklady/woo-warianty-promocja/po.csv" download>Eksport wariantów po próbie</a>
+          <a href="../aktualizacja-cen-po-ean/przyklady/woo-warianty-promocja/kontrola.json" download>Raport kontroli JSON</a>
+        </div>
+      </details>
     </section>
     <section id="kontakt" class="panel" aria-labelledby="kontakt-tytul">
       <h2 id="kontakt-tytul">Zapytaj o wycenę</h2>
