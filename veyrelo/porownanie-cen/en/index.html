@@ -56,7 +56,7 @@
               <option value="sku">SKU</option>
               <option value="gtin">GTIN / EAN</option>
             </select>
-            <small id="match-key-guide">For SKU matching, include an <code>SKU</code> column in both files. For GTIN matching, include one <code>GTIN</code>, <code>EAN</code>, <code>UPC</code> or <code>GTIN, UPC, EAN, or ISBN</code> column in each file and an <code>SKU</code> column in the store export. Keep identifiers as text. GTIN validation covers length and check digit.</small>
+            <small id="match-key-guide">For SKU matching, include an <code>SKU</code> column in both files. For GTIN matching, use one code column per file, for example <code>GTIN</code>, <code>EAN</code> or <code>GTIN, UPC, EAN, or ISBN</code>, and include the store SKU in the export. Keep identifiers as text. Provide UPC-E as the full GTIN-12. Use <code>EAN-8</code> as a header for confirmed eight-digit EANs.</small>
           </div>
           <div class="two-col">
             <div class="field">
@@ -114,6 +114,7 @@
         <textarea id="inquiry-draft" rows="9"></textarea>
         <div class="actions">
           <button id="inquiry-copy" class="button secondary" type="button">Copy message</button>
+          <a id="inquiry-mail" href="mailto:solid.digital.polska@gmail.com">Open the draft in email</a>
           <a href="https://m.me/1105477275979475">Open CloudCode Studio on Messenger</a>
         </div>
         <p id="inquiry-status" class="status" role="status"></p>

@@ -13,6 +13,9 @@ const rows = document.querySelector('#porownanie-xml');
 const feedback = document.querySelector('#status-proby');
 const resultTitle = document.querySelector('#nazwa-wyniku');
 const report = document.querySelector('#raport-proby');
+const contactMail = document.querySelector('#mail-xml');
+const contactInfo = document.querySelector('#mail-xml-info');
+const originalMail = contactMail.getAttribute('href');
 const previewLimit = 75;
 const periodLimit = 6;
 let reportUrl;
@@ -40,6 +43,8 @@ function resetResult() {
   if (reportUrl) URL.revokeObjectURL(reportUrl);
   reportUrl = undefined;
   report.removeAttribute('href');
+  contactMail.href = originalMail;
+  contactInfo.hidden = true;
   feedback.classList.remove('error');
   feedback.textContent = '';
   resultTitle.textContent = 'Wynik porównania';
@@ -116,6 +121,17 @@ form.addEventListener('submit', async event => {
     report.href = reportUrl;
     report.hidden = false;
     table.hidden = false;
+    if (!useExample) {
+      const summary = [
+        '',
+        `Data porównania: ${formatDate(selectedDate)}`,
+        `Cennik regularny: ${regular.length} wpisów`,
+        `Cennik promocyjny: ${promotions.length} wpisów`,
+        `Do akceptacji: ${ready} z ${results.length} pozycji`,
+      ].join('\r\n');
+      contactMail.href = originalMail + encodeURIComponent(summary);
+      contactInfo.hidden = false;
+    }
   } catch (error) {
     feedback.classList.add('error');
     feedback.textContent = error.message;

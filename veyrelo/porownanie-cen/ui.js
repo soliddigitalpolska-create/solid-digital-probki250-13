@@ -25,10 +25,12 @@ const wooSamplePanel = document.querySelector('#woo-sample');
 const wooSampleDownload = document.querySelector('#woo-sample-download');
 const inquiry = document.querySelector('#inquiry-draft');
 const inquiryCopy = document.querySelector('#inquiry-copy');
+const inquiryMail = document.querySelector('#inquiry-mail');
 const inquiryStatus = document.querySelector('#inquiry-status');
 const previewLimit = 20;
 const language = document.documentElement.lang;
 const messages = getMessages(language);
+const emailAddress = inquiryMail.getAttribute('href');
 const number = new Intl.NumberFormat(language === 'en' ? 'en-GB' : 'pl-PL');
 let reportUrl;
 let wooSampleUrl;
@@ -45,6 +47,7 @@ function resetResult() {
   wooSampleDownload.removeAttribute('href');
   wooSamplePanel.hidden = true;
   inquiry.value = '';
+  inquiryMail.href = emailAddress;
   inquiryStatus.textContent = '';
 }
 
@@ -107,6 +110,7 @@ function showResult(result, label, example) {
     wooSamplePanel.hidden = false;
   }
   inquiry.value = createInquiry(example ? undefined : result, language);
+  updateInquiryMail();
   resultPanel.hidden = false;
   heading.focus();
 }
@@ -155,7 +159,14 @@ gtinExampleButton.addEventListener('click', () => {
 
 inquiry.addEventListener('input', () => {
   inquiryStatus.textContent = '';
+  updateInquiryMail();
 });
+
+function updateInquiryMail() {
+  const subject = encodeURIComponent(messages.inquirySubject);
+  const body = encodeURIComponent(inquiry.value.replace(/\r?\n/g, '\r\n'));
+  inquiryMail.href = `${emailAddress}?subject=${subject}&body=${body}`;
+}
 
 inquiryCopy.addEventListener('click', async () => {
   const draft = inquiry.value.trim();

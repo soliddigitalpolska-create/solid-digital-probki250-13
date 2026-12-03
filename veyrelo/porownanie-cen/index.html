@@ -57,7 +57,7 @@
               <option value="sku">SKU</option>
               <option value="gtin">EAN / GTIN</option>
             </select>
-            <small id="match-key-guide">W trybie SKU oba pliki wymagają kolumny <code>SKU</code>. W trybie EAN każdy plik wymaga jednej kolumny <code>EAN</code>, <code>GTIN</code>, <code>UPC</code> lub <code>GTIN, UPC, EAN, or ISBN</code>. Eksport sklepu musi także zawierać jego SKU. Zachowaj identyfikatory jako tekst. Kontrola EAN sprawdza długość i cyfrę kontrolną.</small>
+            <small id="match-key-guide">W trybie SKU oba pliki wymagają kolumny <code>SKU</code>. W trybie EAN każdy plik wymaga jednej kolumny kodu, np. <code>EAN</code>, <code>GTIN</code> lub <code>GTIN, UPC, EAN, or ISBN</code>, a eksport sklepu także jego SKU. Zachowaj identyfikatory jako tekst. Podaj pełne kody UPC-E jako GTIN-12. Dla potwierdzonych ośmiocyfrowych EAN możesz użyć nagłówka <code>EAN-8</code>.</small>
           </div>
           <div class="two-col">
             <div class="field">
@@ -115,6 +115,7 @@
         <textarea id="inquiry-draft" rows="9"></textarea>
         <div class="actions">
           <button id="inquiry-copy" class="button secondary" type="button">Skopiuj zapytanie</button>
+          <a id="inquiry-mail" href="mailto:solid.digital.polska@gmail.com">Otwórz szkic w e-mailu</a>
           <a href="https://m.me/1105477275979475">Otwórz Messenger CloudCode Studio</a>
         </div>
         <p id="inquiry-status" class="status" role="status"></p>
