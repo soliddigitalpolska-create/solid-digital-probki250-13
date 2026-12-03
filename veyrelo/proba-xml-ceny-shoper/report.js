@@ -14,6 +14,16 @@ export const statuses = {
   'no-promotion': 'Brak promocji w pliku',
 };
 
+const storeStatuses = {
+  same: 'Spójna cena bazowa',
+  different: 'Różnica ceny bazowej',
+  'missing-store': 'Brak kodu w eksporcie sklepu',
+  'duplicate-store': 'Powtórzony kod w eksporcie sklepu',
+  'unknown-currency': 'Waluta sklepu inna niż PLN lub nieznana',
+  'invalid-store-price': 'Nieprawidłowa cena w eksporcie sklepu',
+  'missing-regular': 'Brak jednej prawidłowej ceny regularnej w XML',
+};
+
 export function formatPrice(value) {
   return value ? value.replace('.', ',') + ' zł' : '—';
 }
@@ -33,7 +43,28 @@ function list(items) {
   return items.length ? `<ul>${items.map(item => `<li>${escapeText(item)}</li>`).join('')}</ul>` : '—';
 }
 
-export function buildPromotionReport(rows, date, source) {
+export function formatStoreSummary({ results, summary }) {
+  const { same, different, outsideScope } = summary;
+  const review = results.length - same - different;
+  return `Ceny bazowe w CSV sklepu. Zgodne ${same}, różne ${different}, do wyjaśnienia ${review}. Kody tylko w eksporcie sklepu ${outsideScope}.`;
+}
+
+function buildStoreSection(report) {
+  const body = report.results.map(({ sku, supplierPrice, storePrice, storeLines, status }) =>
+    `<tr><th scope="row">${escapeText(sku)}</th><td>${escapeText(formatPrice(supplierPrice))}</td><td>${escapeText(formatPrice(storePrice))}</td><td>${escapeText(storeLines.join(', ') || '—')}</td><td>${escapeText(storeStatuses[status])}</td></tr>`).join('\n');
+  return `<section aria-labelledby="porownanie-csv">
+    <h2 id="porownanie-csv">Ceny bazowe w eksporcie sklepu</h2>
+    <p>${escapeText(formatStoreSummary(report))}</p>
+    <p>Porównanie po kodzie produktu zakłada tę samą podstawę VAT w CSV i w XML.</p>
+    <div class="table-wrap" role="region" aria-label="Wszystkie pozycje porównania cen bazowych" tabindex="0">
+      <table><thead><tr><th scope="col">SKU</th><th scope="col">Cena w XML</th><th scope="col">Cena w CSV</th><th scope="col">Linie CSV</th><th scope="col">Decyzja</th></tr></thead><tbody>
+${body}
+      </tbody></table>
+    </div>
+  </section>`;
+}
+
+export function buildPromotionReport(rows, date, source, storeReport) {
   const { ready, review, inactive } = summarizePromotions(rows);
   const title = source === 'example' ? 'Fikcyjna próbka' : 'Własne pliki XML';
   const body = rows.map(({ sku, status, regularEntries, promotionEntries, promotions }) => {
@@ -67,6 +98,7 @@ export function buildPromotionReport(rows, date, source) {
 ${body}
     </tbody></table>
   </div>
+  ${storeReport ? buildStoreSection(storeReport) : ''}
 </main>
 </html>`;
 }

@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Próba Shoper na fikcyjnych danych. SKU 000106 ma konflikt cen 3 grudnia i jedną aktywną promocję 9 grudnia.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../assets/toolkit.css">
-  <script type="module" src="./ui.js?v=entry-report-1"></script>
+  <script type="module" src="./ui.js?v=store-export-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Przejdź do treści</a>
@@ -59,6 +59,11 @@
                 <input id="plik-promocyjny" type="file" accept=".xml,text/xml,application/xml" required>
               </div>
             </div>
+            <div class="field">
+              <label for="plik-sklepu">CSV z cenami bazowymi Shoper (opcjonalnie)</label>
+              <input id="plik-sklepu" type="file" accept=".csv,text/csv" aria-describedby="format-sklepu">
+              <p id="format-sklepu" class="hint">Użyj nagłówków <code>product_code</code>, <code>price</code> i <code>currency</code>. Wybierz eksport w UTF-8 z tą samą podstawą VAT co w cenniku hurtowni. Kod produktu musi odpowiadać SKU z XML. Limit CSV to 2 MiB i 5&nbsp;000 rekordów.</p>
+            </div>
           </fieldset>
           <div class="field">
             <label for="dzien-proby">Data porównania cenników</label>
@@ -68,6 +73,7 @@
         </fieldset>
       </form>
       <p id="status-proby" class="status" role="status">Sprawdzono 8 pozycji. Do akceptacji 2, do wyjaśnienia 3, bez aktywnej promocji 3.</p>
+      <p id="status-sklepu" class="status" role="status" hidden></p>
       <div id="filtry-podgladu" hidden>
         <div class="two-col">
           <div class="field">
@@ -107,6 +113,7 @@
         <a id="raport-proby" class="button secondary" download="veyrelo-porownanie-xml.json" hidden>Pobierz raport porównania (JSON)</a>
         <a class="button secondary" href="ceny-regularne.xml" download>Pobierz przykładowy cennik regularny (XML)</a>
         <a class="button secondary" href="ceny-promocyjne.xml" download>Pobierz przykładowy cennik promocyjny (XML)</a>
+        <a class="button secondary" href="ceny-sklepu-przyklad.csv" download>Pobierz przykładowe ceny sklepu (CSV)</a>
       </div>
       <details>
         <summary>Pokaż przykładowy XML z ceną regularną</summary>
@@ -138,9 +145,23 @@
 &lt;/cenyPromocyjne&gt;</code></pre>
       </details>
       <details>
+        <summary>Pokaż przykładowy CSV z cenami sklepu</summary>
+        <pre><code id="csv-sklep">product_code;price;currency
+000101;199.00;PLN
+000102;129.90;PLN
+000103;89.00;PLN
+000104;249.00;EUR
+000105;159.00;PLN
+000106;349.90;PLN
+000106;329.90;PLN
+000107;79.90;PLN
+000999;99.00;PLN</code></pre>
+        <p>To dane fikcyjne w formacie z nagłówkami opisanymi przez Shoper. Sprawdzenie CSV dotyczy cen bazowych.</p>
+      </details>
+      <details>
         <summary>Co sprawdzić w sklepie Shoper?</summary>
         <p>Próbka używa własnego formatu XML. Dla cennika hurtowni potwierdź wspólny kod w obu plikach, walutę, ceny netto lub brutto i znaczenie dat. W Shoper możesz porównać kody produktów i ceny bazowe przez eksport CSV. Harmonogram i cenę promocji sprawdź osobno w sklepie, także po zmianie ceny bazowej i zaokrągleniu.</p>
-        <p><a href="https://www.shoper.pl/learn/artykul/opis-import-eksport-csv">Zakres eksportu i importu CSV w dokumentacji Shoper</a></p>
+        <p><a href="https://www.shoper.pl/learn/artykul/opis-import-eksport-csv">Zakres eksportu i importu CSV</a> · <a href="https://www.shoper.pl/learn/artykul/pola-plik-csv-produkty">Nazwy pól i znaczenie w dokumentacji Shoper</a></p>
       </details>
     </section>
     <section class="panel" id="kontakt" aria-labelledby="nazwa-kontaktu">
