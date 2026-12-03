@@ -30,6 +30,11 @@ export function reconcile(input) {
       if(e.currency!==o.currency)errors.push('Waluta eksportu różni się od waluty zamówienia.');
       if(money(e.totalGross,'Suma eksportu')!==total)errors.push('Suma eksportu różni się od sumy zamówienia.');
       if(money(e.depositGross,'Kaucja eksportu')!==deposit)errors.push('Kaucja nie została poprawnie przeniesiona do eksportu.');
+      if (!Object.hasOwn(e, 'shippingGross')) {
+        warnings.push('Eksport nie zawiera osobnej kwoty dostawy. Sprawdzono tylko jej udział w sumie zamówienia.');
+      } else if (money(e.shippingGross, 'Dostawa eksportu') !== shipping) {
+        errors.push('Dostawa w eksporcie różni się od dostawy w zamówieniu.');
+      }
     }
     if(!o.payment||typeof o.payment.test!=='boolean'||!['pending','authorized','captured','refunded'].includes(o.payment.state))throw new Error('Wymagane jawne payment.test (true/false) i payment.state.');
     if(o.payment.test)warnings.push('Zamówienie testowe — nie traktuj go jako realnej wpłaty.');

@@ -9,6 +9,33 @@ test('Odrzuca ujemną kaucję',()=>assert.throws(()=>money('-20.00','a')));
 test('Poprawna suma z kaucją i dostawą',()=>{const r=reconcile(fixture());assert.equal(r.valid,true);assert.equal(r.calculatedGross,'163.00');assert.equal(r.evidence,'INPUT_ONLY');});
 test('Brak kaucji w eksporcie nie jest milczącym zerem',()=>assert.equal(reconcile(fixture('deposit')).valid,false));
 test('Błędna kaucja w eksporcie',()=>{const f=fixture();f.exports[0].depositGross='0.00';assert.equal(reconcile(f).valid,false);});
+test('Nieprawidłowa dostawa w eksporcie jest wykrywana mimo zgodnej sumy', () => {
+  const result = reconcile(fixture('shipping'));
+  assert.equal(result.valid, false);
+  assert.match(result.errors.join(' '), /Dostawa w eksporcie różni się/);
+});
+test('Brak osobnej kwoty dostawy w eksporcie ogranicza zakres porównania', () => {
+  const f = fixture();
+  delete f.exports[0].shippingGross;
+  const result = reconcile(f);
+  assert.equal(result.valid, true);
+  assert.match(result.warnings.join(' '), /Eksport nie zawiera osobnej kwoty dostawy/);
+});
+test('Pusta kwota dostawy w eksporcie jest błędem danych', () => {
+  const f = fixture();
+  f.exports[0].shippingGross = '';
+  const result = reconcile(f);
+  assert.equal(result.valid, false);
+  assert.match(result.errors.join(' '), /Dostawa eksportu/);
+});
+test('Jawne zero za dostawę w obu źródłach jest poprawną kwotą', () => {
+  const f = fixture();
+  f.order.shippingGross = f.exports[0].shippingGross = '0.00';
+  f.order.totalGross = f.exports[0].totalGross = '149.00';
+  const result = reconcile(f);
+  assert.equal(result.valid, true);
+  assert.doesNotMatch(result.warnings.join(' '), /Eksport nie zawiera osobnej kwoty dostawy/);
+});
 test('Inne ID nie dopasuje zamówienia',()=>{const f=fixture();f.exports[0].orderId='DEMO-999';assert.equal(reconcile(f).valid,false);});
 test('Duplikat eksportu wymaga wyjaśnienia',()=>assert.equal(reconcile(fixture('duplicate')).valid,false));
 test('Nie łączy PLN z EUR',()=>{const f=fixture();f.exports[0].currency='EUR';assert.equal(reconcile(f).valid,false);});
