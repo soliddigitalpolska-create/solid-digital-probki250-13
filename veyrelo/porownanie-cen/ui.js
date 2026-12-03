@@ -2,6 +2,7 @@ import { decodeUTF8, LIMITS } from '../csv/logic.js';
 import { buildWooPriceSample, comparePrices, createExample, createGtinExample } from './logic.js';
 import { createInquiry } from './inquiry.js';
 import { getMessages } from './messages.js';
+import { buildPriceReviewHtml } from './review-html.js';
 
 const exampleButton = document.querySelector('#example');
 const gtinExampleButton = document.querySelector('#gtin-example');
@@ -21,6 +22,7 @@ const exceptionRows = document.querySelector('#exceptions');
 const changeIdentifier = document.querySelector('#change-identifier');
 const exceptionIdentifier = document.querySelector('#exception-identifier');
 const report = document.querySelector('#report');
+const reviewReport = document.querySelector('#review-report');
 const wooSamplePanel = document.querySelector('#woo-sample');
 const wooSampleDownload = document.querySelector('#woo-sample-download');
 const inquiry = document.querySelector('#inquiry-draft');
@@ -33,6 +35,7 @@ const messages = getMessages(language);
 const emailAddress = inquiryMail.getAttribute('href');
 const number = new Intl.NumberFormat(language === 'en' ? 'en-GB' : 'pl-PL');
 let reportUrl;
+let reviewReportUrl;
 let wooSampleUrl;
 
 function resetResult() {
@@ -42,6 +45,9 @@ function resetResult() {
   if (reportUrl) URL.revokeObjectURL(reportUrl);
   reportUrl = undefined;
   report.removeAttribute('href');
+  if (reviewReportUrl) URL.revokeObjectURL(reviewReportUrl);
+  reviewReportUrl = undefined;
+  reviewReport.removeAttribute('href');
   if (wooSampleUrl) URL.revokeObjectURL(wooSampleUrl);
   wooSampleUrl = undefined;
   wooSampleDownload.removeAttribute('href');
@@ -102,6 +108,8 @@ function showResult(result, label, example) {
     .map(row => [identifierText(row), row.reason, previewLines(row.shopLines), previewLines(row.supplierLines)]));
   reportUrl = URL.createObjectURL(new Blob([JSON.stringify(result, null, 2)], { type: 'application/json' }));
   report.href = reportUrl;
+  reviewReportUrl = URL.createObjectURL(new Blob([buildPriceReviewHtml(result, language)], { type: 'text/html;charset=utf-8' }));
+  reviewReport.href = reviewReportUrl;
   const wooSample = buildWooPriceSample(result);
   if (wooSample) {
     wooSampleUrl = URL.createObjectURL(new Blob([wooSample], { type: 'text/csv;charset=utf-8' }));

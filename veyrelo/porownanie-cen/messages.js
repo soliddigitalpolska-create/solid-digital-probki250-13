@@ -45,7 +45,7 @@ const polish = {
   change: 'Do zmiany',
   unchanged: 'Bez zmiany',
   exceptions: 'Do wyjaśnienia',
-  previewLimit: limit => `Podgląd pokazuje do ${limit} pozycji z każdej listy. Raport JSON zawiera pełny wynik.`,
+  previewLimit: limit => `Podgląd pokazuje do ${limit} pozycji z każdej listy. Pobierz raport HTML lub JSON, żeby zobaczyć wszystkie zmiany i wyjątki.`,
   displayPrice: amount => `${amount.replace('.', ',')} zł`,
 };
 
@@ -96,7 +96,7 @@ const english = {
   change: 'Prices to update',
   unchanged: 'Unchanged',
   exceptions: 'Needs review',
-  previewLimit: limit => `The preview shows up to ${limit} rows in each table. Download the JSON report for the full results.`,
+  previewLimit: limit => `The preview shows up to ${limit} rows per table. Download the HTML or JSON report for all changes and exceptions.`,
   displayPrice: amount => `${amount} PLN`,
 };
 
