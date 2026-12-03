@@ -13,6 +13,7 @@ Veyrelo pomaga sprawdzić dane produktowe przed importem do sklepu. Tester CSV d
 | Znajdź duplikaty SKU, błędne ceny i braki przed importem | [Otwórz tester CSV](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/csv/) i wybierz **Wstaw fikcyjny przykład** |
 | Przygotuj pierwszy plik WooCommerce | [Zobacz próbę importu pięciu produktów](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/maly-import-woocommerce/) i pobierz ZIP z wynikiem |
 | Porównaj ceny dostawcy z cenami WooCommerce | [Uruchom przykład na 3 000 wierszy](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/porownanie-cen/) lub [zobacz wynik w WooCommerce](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/aktualizacja-cen-woocommerce/) |
+| Ustal SKU sklepu, gdy dostawca podaje EAN | [Pobierz pliki i wynik aktualizacji wariantu](https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-ean-wariant-2026-12-03) |
 | Rozstrzygnij duplikaty i konflikty promocji w XML dla Shopera | [Porównaj wynik i pobierz oba fikcyjne XML](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/proba-xml-ceny-shoper/) |
 
 [Dokumentacja i testy Veyrelo](veyrelo/README.md) · [Zapytania o dostosowanie lub wdrożenie przez CloudCode Studio](https://useme.com/pl/roles/contractor/cloudcode-studio,633782/)
@@ -24,6 +25,8 @@ Masz próbkę CSV lub XML do indywidualnego sprawdzenia? [Diagnoza do 10 produkt
 [Pobierz paczkę z testu cen WooCommerce](https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-ceny-przyklad-2026-12-03). Wydanie zawiera dwa przykładowe cenniki, raport i wynik importu w sklepie testowym.
 
 ## Najnowsze materiały
+
+**03.12.2026** · [Pakiet lokalny do kontroli checkoutu i eksportu](https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/cloudcode-checkout-qa-2026-12-03). Pięć fikcyjnych scenariuszy, raport JSON, instrukcja i 20 testów.
 
 **22.11.2026 — trzy nowe, przetestowane demonstracje**
 
