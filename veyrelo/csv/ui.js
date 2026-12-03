@@ -1,11 +1,14 @@
 import { LIMITS, parseCSV, detectDelimiter, decodeUTF8, profileColumns, inferMapping, validateMapping, auditTable, tidyTable, buildCSVExport, buildJSONReport } from './logic.js';
 import { detectWooVariantColumns } from './woo-variants.js';
+import { buildAuditInquiry } from './inquiry.js';
 
 const $ = id => document.getElementById(id);
 const fields = ['sku','name','price','gtin','url'];
 const source = $('csv-source');
 const wooVariantOptions = $('woo-variant-options');
 const wooVariants = $('woo-variants');
+const inquiry = $('csv-inquiry');
+const inquiryAddress = inquiry.getAttribute('href');
 const separators = {comma:',',semicolon:';',tab:'\t'};
 const separatorLabels = {',':'przecinek',';':'średnik','\t':'tabulator'};
 let parsed = null, current = null, revision = 0;
@@ -20,6 +23,7 @@ function invalidateAudit() {
   $('csv-download').disabled = true;
   $('json-download').disabled = true;
   $('csv-result-panel').hidden = true;
+  inquiry.href = inquiryAddress;
 }
 
 function invalidateSource(message = 'Dane zmienione. Wczytaj je ponownie, aby uzyskać aktualny wynik.') {
@@ -154,6 +158,9 @@ $('csv-audit').addEventListener('click', () => {
     if (!exported.blocked) $('csv-unsafe').replaceChildren();
     $('csv-download').disabled = exported.blocked;
     $('json-download').disabled = false;
+    const subject = encodeURIComponent('Audyt CSV przed importem | Veyrelo');
+    const body = encodeURIComponent(buildAuditInquiry(audit));
+    inquiry.href = `${inquiryAddress}?subject=${subject}&body=${body}`;
     $('csv-result-panel').hidden = false;
     status(`Audyt zakończony: ${audit.issues.length} problemów. ${exported.blocked ? 'Eksport CSV zablokowany; JSON dostępny.' : 'Sprawdź wynik i podgląd zmian przed pobraniem.'}`,audit.issues.length || exported.blocked ? '' : 'success');
   } catch (error) { status(error.message,'error'); }
