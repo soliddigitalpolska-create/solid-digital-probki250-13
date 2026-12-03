@@ -42,7 +42,7 @@ Dodaj do eksportu WooCommerce `Sale price` albo `Cena promocyjna`, żeby porówn
 
 ### Porównanie w terminalu
 
-[Pobierz samodzielny ZIP porównywarki](https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-cli-1.2.2-20261203) z instrukcją, testami i dwoma fikcyjnymi plikami. Możesz także użyć polecenia z katalogu głównego repozytorium. Wymaga Node.js 22 lub nowszego.
+[Pobierz samodzielny ZIP porównywarki](https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-cli-1.2.3-2026-12-03) z instrukcją, testami i fikcyjnymi plikami. Możesz także użyć polecenia z katalogu głównego repozytorium. Wymaga Node.js 22 lub nowszego.
 
 ```text
 node veyrelo/porownanie-cen/cli.mjs --match gtin eksport-sklepu.csv cennik-dostawcy.csv
