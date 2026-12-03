@@ -1,0 +1,76 @@
+import { open } from 'node:fs/promises';
+import { constants } from 'node:fs';
+import { parseArgs } from 'node:util';
+import { decodeUTF8, LIMITS } from '../csv/logic.js';
+import { buildWooPriceSample, comparePrices } from './logic.js';
+import { getMessages } from './messages.js';
+
+const usage = 'node veyrelo/porownanie-cen/cli.mjs [--match sku|gtin] [--lang pl|en] [--format json|woo-sample] SHOP.csv SUPPLIER.csv';
+
+async function readInput(path, label, messages) {
+  let file;
+  try {
+    file = await open(path, constants.O_RDONLY | constants.O_NONBLOCK);
+    const info = await file.stat();
+    if (!info.isFile()) throw new Error(messages.notRegularFile);
+    if (info.size > LIMITS.bytes) throw new Error(messages.fileTooLarge);
+    const buffer = Buffer.alloc(info.size + 1);
+    let bytesRead = 0;
+    while (bytesRead < buffer.length) {
+      const read = await file.read(buffer, bytesRead, buffer.length - bytesRead, bytesRead);
+      if (!read.bytesRead) break;
+      bytesRead += read.bytesRead;
+    }
+    if (bytesRead !== info.size || (await file.stat()).mtimeMs !== info.mtimeMs) {
+      throw new Error(messages.changedWhileReading);
+    }
+    try {
+      return decodeUTF8(buffer.subarray(0, bytesRead));
+    } catch (error) {
+      throw new Error(messages.decodeError, { cause: error });
+    }
+  } catch (error) {
+    throw new Error(`${label}: ${error.message}`, { cause: error });
+  } finally {
+    await file?.close();
+  }
+}
+
+async function main() {
+  const { values, positionals } = parseArgs({
+    allowPositionals: true,
+    options: {
+      help: { type: 'boolean', short: 'h' },
+      match: { type: 'string', default: 'sku' },
+      lang: { type: 'string', default: 'pl' },
+      format: { type: 'string', default: 'json' },
+    },
+  });
+  if (values.help) {
+    console.log(usage);
+    return;
+  }
+  if (!['sku', 'gtin'].includes(values.match)) throw new Error('--match: sku | gtin');
+  if (!['pl', 'en'].includes(values.lang)) throw new Error('--lang: pl | en');
+  if (!['json', 'woo-sample'].includes(values.format)) throw new Error('--format: json | woo-sample');
+  if (positionals.length !== 2) throw new Error(usage);
+
+  const messages = getMessages(values.lang);
+  const [shop, supplier] = await Promise.all([
+    readInput(positionals[0], messages.shop, messages),
+    readInput(positionals[1], messages.supplier, messages),
+  ]);
+  const result = comparePrices(shop, supplier, values.lang, values.match);
+  if (values.format === 'json') {
+    console.log(JSON.stringify(result, null, 2));
+    return;
+  }
+  const sample = buildWooPriceSample(result);
+  if (!sample) throw new Error(messages.noChangedPrices);
+  process.stdout.write(sample);
+}
+
+main().catch(error => {
+  console.error(error.message);
+  process.exitCode = 1;
+});

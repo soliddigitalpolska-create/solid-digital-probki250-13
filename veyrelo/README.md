@@ -33,6 +33,17 @@ Skrócony kod UPC-E podaj w pełnym zapisie GTIN-12. Osiem cyfr może oznaczać 
 
 [Instrukcja aktualizacji cen WooCommerce po EAN](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/aktualizacja-cen-po-ean/) pokazuje przygotowanie obu plików oraz kroki próbnej aktualizacji.
 
+### Porównanie w terminalu
+
+Z katalogu głównego repozytorium uruchom Node.js 22 lub nowszy. Użyj dwóch plików z paczki demonstracyjnej albo własnych.
+
+```text
+node veyrelo/porownanie-cen/cli.mjs --match gtin eksport-sklepu.csv cennik-dostawcy.csv
+node veyrelo/porownanie-cen/cli.mjs --match gtin --format woo-sample eksport-sklepu.csv cennik-dostawcy.csv
+```
+
+Wynik trafia na standardowe wyjście. `--match sku` jest trybem domyślnym, a `--lang en` włącza angielskie komunikaty. `--format woo-sample` zwraca maksymalnie pięć wierszy zmian. Gdy nie ma zmian, próbka jest pusta, a polecenie zwraca kod błędu. Raport JSON pozostaje dostępny również przy braku zmian.
+
 [Zapis identyfikatorów w GS1](https://ref.gs1.org/standards/genspecs/23.0.0/#page=30) · [Dopasowanie przy aktualizacji produktów w WooCommerce](https://woocommerce.com/document/product-csv-importer-exporter/#update-existing-products)
 
 ## Funkcje briefu, podstawowego audytu CSV i kalkulatora
