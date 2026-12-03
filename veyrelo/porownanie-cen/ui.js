@@ -1,5 +1,6 @@
 import { decodeUTF8, LIMITS } from '../csv/logic.js';
 import { comparePrices, createExample } from './logic.js';
+import { createInquiry } from './inquiry.js';
 
 const exampleButton = document.querySelector('#example');
 const form = document.querySelector('#file-form');
@@ -15,6 +16,9 @@ const exceptionPreview = document.querySelector('#exception-preview');
 const changeRows = document.querySelector('#changes');
 const exceptionRows = document.querySelector('#exceptions');
 const report = document.querySelector('#report');
+const inquiry = document.querySelector('#inquiry-draft');
+const inquiryCopy = document.querySelector('#inquiry-copy');
+const inquiryStatus = document.querySelector('#inquiry-status');
 const previewLimit = 20;
 const number = new Intl.NumberFormat('pl-PL');
 let reportUrl;
@@ -26,6 +30,8 @@ function resetResult() {
   if (reportUrl) URL.revokeObjectURL(reportUrl);
   reportUrl = undefined;
   report.removeAttribute('href');
+  inquiry.value = '';
+  inquiryStatus.textContent = '';
 }
 
 function fillRows(body, rows) {
@@ -52,7 +58,7 @@ function previewLines(lines) {
   return lines.length > 6 ? `${firstLines}…` : firstLines;
 }
 
-function showResult(result, label) {
+function showResult(result, label, example) {
   const { changes, exceptions, unchanged, shopRecords, supplierRecords } = result;
   heading.textContent = label;
   summary.textContent = `Eksport sklepu: ${number.format(shopRecords)}. Cennik dostawcy: ${number.format(supplierRecords)}. Do zmiany: ${number.format(changes.length)}. Bez zmiany: ${number.format(unchanged)}. Do wyjaśnienia: ${number.format(exceptions.length)}.`;
@@ -69,6 +75,7 @@ function showResult(result, label) {
         previewLines(shopLines), previewLines(supplierLines)]));
   reportUrl = URL.createObjectURL(new Blob([JSON.stringify(result, null, 2)], { type: 'application/json' }));
   report.href = reportUrl;
+  inquiry.value = createInquiry(example ? undefined : result);
   resultPanel.hidden = false;
   heading.focus();
 }
@@ -83,14 +90,14 @@ async function readFile(file, label) {
   }
 }
 
-async function runComparison(readInputs, label) {
+async function runComparison(readInputs, label, example = false) {
   resetResult();
   fileControls.disabled = true;
   exampleButton.disabled = true;
   progress.textContent = 'Porównuję ceny…';
   try {
     const { shop, supplier } = await readInputs();
-    showResult(comparePrices(shop, supplier), label);
+    showResult(comparePrices(shop, supplier), label, example);
     progress.textContent = 'Porównanie gotowe.';
   } catch (error) {
     progress.classList.add('error');
@@ -103,7 +110,25 @@ async function runComparison(readInputs, label) {
 
 exampleButton.addEventListener('click', () => {
   form.reset();
-  void runComparison(createExample, 'Wynik fikcyjnego przykładu');
+  void runComparison(createExample, 'Wynik fikcyjnego przykładu', true);
+});
+
+inquiry.addEventListener('input', () => {
+  inquiryStatus.textContent = '';
+});
+
+inquiryCopy.addEventListener('click', async () => {
+  const draft = inquiry.value.trim();
+  if (!draft) return;
+  try {
+    await navigator.clipboard.writeText(draft);
+    if (inquiry.value.trim() === draft) inquiryStatus.textContent = 'Skopiowano zapytanie.';
+  } catch {
+    if (inquiry.value.trim() !== draft) return;
+    inquiry.focus();
+    inquiry.select();
+    inquiryStatus.textContent = 'Tekst zaznaczono. Użyj polecenia Kopiuj.';
+  }
 });
 
 form.addEventListener('change', resetResult);
