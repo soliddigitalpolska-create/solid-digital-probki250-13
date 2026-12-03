@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Jak sprawdzić ceny po imporcie CSV do WooCommerce | Veyrelo</title>
+  <meta name="description" content="Film 22 s. Zobacz, jak porównać eksporty WooCommerce z planem aktualizacji cen. Dwa SKU, cena przed i po oraz wynik próby na kopii sklepu.">
+  <link rel="canonical" href="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/kontrola-importu/film/">
+  <meta property="og:type" content="video.other">
+  <meta property="og:title" content="Import CSV zakończony. Czy ceny się zgadzają?">
+  <meta property="og:description" content="Zobacz, jak w 22 sekundy porównać plan z eksportami i sprawdzić ceny po imporcie do WooCommerce.">
+  <meta property="og:url" content="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/kontrola-importu/film/">
+  <meta property="og:image" content="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/kontrola-importu/kontrola-importu-okladka.jpg">
+  <meta property="og:image:alt" content="Import CSV zakończony. Czy ceny się zgadzają?">
+  <meta property="og:video" content="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/kontrola-importu/kontrola-importu-short.mp4">
+  <meta property="og:video:type" content="video/mp4">
+  <link rel="stylesheet" href="../../assets/toolkit.css">
+</head>
+<body>
+  <a class="skip-link" href="#film">Przejdź do filmu</a>
+  <header class="topbar">
+    <a class="brand" href="../../">Veyrelo</a>
+    <nav aria-label="Narzędzia Veyrelo"><a href="../">Kontrola własnych eksportów</a></nav>
+  </header>
+  <main class="container">
+    <section class="hero" id="film" aria-labelledby="nazwa-filmu" itemscope itemtype="https://schema.org/VideoObject">
+      <meta itemprop="uploadDate" content="2026-12-03">
+      <meta itemprop="duration" content="PT22S">
+      <link itemprop="thumbnailUrl" href="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/kontrola-importu/kontrola-importu-okladka.jpg">
+      <link itemprop="contentUrl" href="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/kontrola-importu/kontrola-importu-short.mp4">
+      <h1 id="nazwa-filmu" itemprop="name">Czy WooCommerce zapisał ceny z planu?</h1>
+      <div class="two-col">
+        <video class="proof-video" controls playsinline preload="metadata" width="540" height="960" poster="../kontrola-importu-okladka.jpg" aria-label="Film bez dźwięku o porównaniu cen po imporcie WooCommerce">
+          <source src="../kontrola-importu-short.mp4" type="video/mp4">
+          <a href="../kontrola-importu-short.mp4">Otwórz film MP4</a>
+        </video>
+        <div>
+          <p class="lead" itemprop="description">W 22 sekundy porównujemy plan aktualizacji cen, eksport sprzed importu i eksport po imporcie. Próbę przeprowadziliśmy na pięciu fikcyjnych produktach w WooCommerce 11.3.1.</p>
+          <ol>
+            <li>Wczytaj dwa eksporty CSV i plik z planem. Porównanie sprawdza eksporty po ID produktu, a plan dopasowuje po SKU.</li>
+            <li>SKU <code>000802</code> zmienił cenę z 15,00 zł na 16,50 zł. <code>BOARD/OAK</code> zmienił cenę z 49,90 zł na 54,90 zł.</li>
+            <li>Obie ceny są zgodne z planem. W sprawdzonych polach pięciu produktów nie wykryto innych zmian.</li>
+          </ol>
+          <div class="actions">
+            <a class="button primary" href="../">Porównaj trzy pliki w przeglądarce</a>
+            <a class="button secondary" href="../../aktualizacja-cen-po-ean/#kontrola-po-imporcie">Pobierz pliki z próby</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>Veyrelo · CloudCode Studio</footer>
+</body>
+</html>

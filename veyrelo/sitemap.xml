@@ -40,6 +40,17 @@
     <lastmod>2026-12-03</lastmod>
   </url>
   <url>
+    <loc>https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/kontrola-importu/film/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <video:video xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+      <video:thumbnail_loc>https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/kontrola-importu/kontrola-importu-okladka.jpg</video:thumbnail_loc>
+      <video:title>Czy WooCommerce zapisał ceny z planu?</video:title>
+      <video:description>W 22 sekundy porównujemy plan aktualizacji cen, eksport sprzed importu i eksport po imporcie na pięciu fikcyjnych produktach.</video:description>
+      <video:content_loc>https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/kontrola-importu/kontrola-importu-short.mp4</video:content_loc>
+      <video:duration>22</video:duration>
+    </video:video>
+  </url>
+  <url>
     <loc>https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/kontrola-importu/en/</loc>
     <lastmod>2026-12-03</lastmod>
   </url>
