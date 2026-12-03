@@ -1,0 +1,62 @@
+{
+  "beforeRows": 5,
+  "afterRows": 5,
+  "plannedRows": 5,
+  "matchedPrices": 5,
+  "observedPriceChanges": 5,
+  "checkedFields": [
+    "ID",
+    "SKU",
+    "Date sale price starts",
+    "Date sale price ends",
+    "Stock",
+    "Sale price",
+    "Regular price"
+  ],
+  "issues": [
+    {
+      "code": "PROTECTED_FIELD_CHANGE",
+      "id": "11",
+      "sku": "SALE-079",
+      "beforeLine": 3,
+      "planLine": 3,
+      "afterLine": 3,
+      "field": "Sale price",
+      "expected": "79.00",
+      "actual": ""
+    },
+    {
+      "code": "PROTECTED_FIELD_CHANGE",
+      "id": "12",
+      "sku": "SALE-075",
+      "beforeLine": 4,
+      "planLine": 4,
+      "afterLine": 4,
+      "field": "Sale price",
+      "expected": "79.00",
+      "actual": ""
+    },
+    {
+      "code": "PROTECTED_FIELD_CHANGE",
+      "id": "13",
+      "sku": "FUTURE-075",
+      "beforeLine": 5,
+      "planLine": 5,
+      "afterLine": 5,
+      "field": "Sale price",
+      "expected": "79.00",
+      "actual": ""
+    },
+    {
+      "code": "PROTECTED_FIELD_CHANGE",
+      "id": "14",
+      "sku": "EXPIRED-075",
+      "beforeLine": 6,
+      "planLine": 6,
+      "afterLine": 6,
+      "field": "Sale price",
+      "expected": "79.00",
+      "actual": ""
+    }
+  ]
+}

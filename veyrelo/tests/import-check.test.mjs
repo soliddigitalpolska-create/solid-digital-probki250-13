@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { createImportCheckExample, verifyImport } from '../kontrola-importu/logic.js';
 
@@ -6,6 +7,19 @@ function checkExample(drift = false) {
   const { before, plan, after } = createImportCheckExample({ drift });
   return verifyImport(before, plan, after);
 }
+
+test('the published WooCommerce exports show five matching prices and four cleared sale prices', async () => {
+  const base = '../aktualizacja-cen-po-ean/przyklady/woo-promocja-';
+  const load = part => readFile(new URL(base + part, import.meta.url), 'utf8');
+  const [before, plan, after, report] = await Promise.all(['przed.csv', 'plan.csv', 'po.csv', 'kontrola.json'].map(load));
+  const result = verifyImport(before, plan, after);
+  assert.equal(result.matchedPrices, 5);
+  assert.deepEqual(result.issues.map(({ sku }) => sku), ['SALE-079', 'SALE-075', 'FUTURE-075', 'EXPIRED-075']);
+  for (const { code, field, expected, actual } of result.issues) {
+    assert.deepEqual([code, field, expected, actual], ['PROTECTED_FIELD_CHANGE', 'Sale price', '79.00', '']);
+  }
+  assert.deepEqual(result, JSON.parse(report));
+});
 
 test('checks prices and checked fields by product ID regardless of row and column order', () => {
   const before = 'sep=;\nID;Type;SKU;Regular price;Parent;Stock\n10;variable;PARENT;;;\n11;variation;000701;19,90;PARENT;4\n12;variation;000702;22.90;PARENT;5';
