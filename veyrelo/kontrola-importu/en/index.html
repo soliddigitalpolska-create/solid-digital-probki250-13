@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>Check WooCommerce prices after a CSV import | Veyrelo</title>
+  <meta name="description" content="Verify regular prices after a WooCommerce test import. Compare the before and after exports with the planned updates in your browser.">
+  <link rel="canonical" href="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/kontrola-importu/en/">
+  <link rel="alternate" hreflang="en" href="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/kontrola-importu/en/">
+  <link rel="alternate" hreflang="pl" href="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/kontrola-importu/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Veyrelo">
+  <meta property="og:title" content="Check WooCommerce prices after a CSV import">
+  <meta property="og:description" content="Compare the store exports and the planned prices in three CSV files. Your browser reads the files locally.">
+  <meta property="og:url" content="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/kontrola-importu/en/">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <link rel="stylesheet" href="../../assets/toolkit.css">
+  <link rel="stylesheet" href="../check.css?v=post-import-video-1">
+  <script type="module" src="../ui.js?v=import-check-en-1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the import check</a>
+  <header class="topbar">
+    <a class="brand" href="../../">Veyrelo</a>
+    <nav aria-label="Veyrelo tools">
+      <a href="../../porownanie-cen/en/">Price comparison</a>
+      <a href="../../aktualizacja-cen-po-ean/en/">WooCommerce test import guide</a>
+      <a href="../" lang="pl" hreflang="pl">Polski</a>
+    </nav>
+  </header>
+  <main class="container" id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <h1 id="page-title">Check prices after a WooCommerce import</h1>
+      <p class="lead">Compare the store’s export before import, the planned prices and a fresh export after import. See whether regular prices match the plan and which other fields changed in the exported rows.</p>
+      <div class="actions">
+        <button id="example-ok" class="button secondary" type="button" disabled>Try an example that matches the plan</button>
+        <button id="example-drift" class="button secondary" type="button" disabled>Try an example with issues</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="file-title">
+      <h2 id="file-title">Check your CSV files</h2>
+      <p id="file-guide">Use the built-in exporter on the same WooCommerce test store before and after import. Select the same products and columns both times. For variations, select their parent products and check that each target variation has its own row in the exports.</p>
+      <p>Choose <code>ID</code>, <code>Type</code>, <code>SKU</code> and <code>Regular price</code>. Add <code>GTIN, UPC, EAN, or ISBN</code>, <code>Parent</code>, <code>Stock</code> and <code>In stock?</code> to check those fields too. Keep the export column names and the leading zeros in identifiers.</p>
+      <p id="file-limits" class="muted">Each UTF-8 CSV can contain up to 2 MiB, 5,000 data rows, 50 columns, 100,000 cells and 10,000 characters per cell. Keep prices as exported, without thousands separators. This tab reads the files locally. The downloaded report includes details of the differences.</p>
+      <p>Reproduce the check with the <a href="../../aktualizacja-cen-po-ean/en/#post-import-check">three CSVs from the WooCommerce test</a>.</p>
+      <form id="file-form">
+        <fieldset id="file-controls" aria-describedby="file-guide file-limits" disabled>
+          <legend>Exports and planned prices</legend>
+          <div class="field">
+            <label for="before-file">Export before import</label>
+            <input id="before-file" type="file" accept=".csv,text/csv" required>
+          </div>
+          <div class="field">
+            <label for="plan-file">Price update plan</label>
+            <input id="plan-file" type="file" accept=".csv,text/csv" aria-describedby="plan-format" required>
+            <small id="plan-format">Use the price update file with two columns, <code>SKU</code> and <code>Regular price</code>.</small>
+          </div>
+          <div class="field">
+            <label for="after-file">Export after import</label>
+            <input id="after-file" type="file" accept=".csv,text/csv" required>
+          </div>
+          <button type="submit" class="button primary">Check import results</button>
+        </fieldset>
+      </form>
+      <noscript>Enable JavaScript to compare files locally in your browser.</noscript>
+      <p id="progress" class="status" role="status" aria-atomic="true"></p>
+    </section>
+
+    <section id="result" class="panel result" aria-labelledby="result-title" hidden>
+      <h2 id="result-title" tabindex="-1">Import check results</h2>
+      <p id="verdict" class="notice"></p>
+      <p id="summary"></p>
+      <p>The check covered <span id="checked-fields"></span>. The result applies to the rows and columns in the supplied exports.</p>
+      <div id="issue-preview" hidden>
+        <h3 id="issues-title">Differences and items to review</h3>
+        <p id="preview-limit" class="muted" hidden></p>
+        <div class="table-wrap" role="region" aria-labelledby="issues-title" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Product</th>
+                <th scope="col">Issue</th>
+                <th scope="col">Field</th>
+                <th scope="col">Expected</th>
+                <th scope="col">Actual</th>
+                <th scope="col">File lines</th>
+              </tr>
+            </thead>
+            <tbody id="issues"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="actions">
+        <a id="report" class="button secondary" download="veyrelo-import-check.json">Download the full JSON report</a>
+      </div>
+    </section>
+  </main>
+  <footer><p>Veyrelo</p></footer>
+</body>
+</html>

@@ -21,6 +21,7 @@ Kalkulator: wartość uwolnionego czasu nie jest wpływem gotówki ani gwarancj�
 [Diagnoza katalogu](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/cloudcode-pilots/#diagnoza-katalogu) obejmuje dwa pliki CSV lub XML i próbkę do 10 produktów. Wstępna cena to **150 zł netto**, a termin to **jeden dzień roboczy** od otrzymania próbki i uzgodnienia zakresu. Do pierwszego zapytania wystarczą platforma, format plików i opis problemu.
 
 **English** · [Compare prices by SKU or GTIN](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/porownanie-cen/en/) in two UTF-8 CSV files. The comparison works in your browser and supports Polish zloty (PLN). Try the built-in examples, then download the differences and exceptions as HTML or JSON.
+After a test import, [verify the price changes and other exported fields](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/kontrola-importu/en/) with two store exports and your price plan. [Download the two documented WooCommerce trials](https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-woo-kontrola-importu-2026-12-03).
 
 ### Dopasowanie po EAN
 

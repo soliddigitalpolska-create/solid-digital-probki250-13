@@ -3,20 +3,56 @@ import { detectDelimiter, getDeclaredDelimiter, LIMITS, parseCSV, parsePrice } f
 const regularPrice = 'regular price';
 const exportColumns = ['id', 'sku', regularPrice];
 const planColumns = ['sku', regularPrice];
+const messagesByLanguage = {
+  pl: {
+    before: 'Eksport przed importem',
+    after: 'Eksport po imporcie',
+    plan: 'Plan zmian',
+    malformedCsv: error => error.message,
+    requiredColumns: columns => `sprawdź separator i wymagane kolumny (${columns}). Limit to ${LIMITS.columns} kolumn, ${LIMITS.records} wierszy danych i ${LIMITS.cells} komórek.`,
+    invalidHeaders: 'nagłówki muszą być niepuste i jednoznaczne.',
+    invalidId: line => `nieprawidłowe ID (linia ${line}).`,
+    duplicateId: (id, line) => `powtórzone ID ${id} (linia ${line}).`,
+    planColumns: 'użyj tylko kolumny SKU oraz kolumny ceny regularnej.',
+    invalidSku: line => `sprawdź zapis SKU (linia ${line}).`,
+    invalidPrice: line => `podaj prawidłową cenę regularną (linia ${line}).`,
+    duplicateSku: (sku, line) => `powtórzone SKU ${sku} (linia ${line}).`,
+    emptyBefore: 'dodaj co najmniej jeden rekord.',
+    differentColumns: 'Eksporty przed i po imporcie muszą mieć te same kolumny.',
+  },
+  en: {
+    before: 'Export before import',
+    after: 'Export after import',
+    plan: 'Price update plan',
+    malformedCsv: ({ line }) => Number.isInteger(line)
+      ? `could not read line ${line}. Check the separator, quoted fields and CSV limits.`
+      : 'could not read the CSV. Use a non-empty UTF-8 CSV within the file size limit.',
+    requiredColumns: columns => `check the separator and required columns (${columns}). The limits are ${LIMITS.columns} columns, ${LIMITS.records} data rows and ${LIMITS.cells} cells.`,
+    invalidHeaders: 'use a unique, non-empty name for each column.',
+    invalidId: line => `invalid product ID (line ${line}).`,
+    duplicateId: (id, line) => `duplicate product ID ${id} (line ${line}).`,
+    planColumns: 'include only the SKU and regular price columns.',
+    invalidSku: line => `enter a non-empty SKU without leading or trailing spaces (line ${line}).`,
+    invalidPrice: line => `enter a valid regular price (line ${line}).`,
+    duplicateSku: (sku, line) => `duplicate SKU ${sku} (line ${line}).`,
+    emptyBefore: 'include at least one product row.',
+    differentColumns: 'The before and after exports must have the same columns.',
+  },
+};
 
 function columnKey(header) {
   const trimmed = header.trim().toLowerCase();
   return trimmed === 'cena regularna' ? regularPrice : trimmed;
 }
 
-function readTable(text, label, required) {
+function readTable(text, label, required, messages) {
   let candidates;
   try {
     const declared = getDeclaredDelimiter(text);
     const separators = declared ? [declared] : detectDelimiter(text).candidates;
     candidates = separators.map(separator => parseCSV(text, separator));
   } catch (error) {
-    throw new Error(`${label}: ${error.message}`, { cause: error });
+    throw new Error(`${label}: ${messages.malformedCsv(error)}`, { cause: error });
   }
 
   const matches = candidates.filter(({ headers }) => {
@@ -24,24 +60,24 @@ function readTable(text, label, required) {
     return required.every(key => keys.includes(key));
   });
   if (matches.length !== 1) {
-    throw new Error(`${label}: sprawdź separator i wymagane kolumny (${required.join(', ')}). Limit to ${LIMITS.columns} kolumn, ${LIMITS.records} wierszy danych i ${LIMITS.cells} komórek.`);
+    throw new Error(`${label}: ${messages.requiredColumns(required.join(', '))}`);
   }
 
   const { headers, records } = matches[0];
   const columns = new Map(headers.map((header, index) => [columnKey(header), index]));
   if (columns.has('') || columns.size !== headers.length) {
-    throw new Error(`${label}: nagłówki muszą być niepuste i jednoznaczne.`);
+    throw new Error(`${label}: ${messages.invalidHeaders}`);
   }
   return { headers, records, columns };
 }
 
-function readExport(text, label) {
-  const table = readTable(text, label, exportColumns);
+function readExport(text, label, messages) {
+  const table = readTable(text, label, exportColumns, messages);
   const rows = new Map();
   for (const { line, values } of table.records) {
     const id = values[table.columns.get('id')];
-    if (!/^[1-9]\d*$/.test(id)) throw new Error(`${label}: nieprawidłowe ID (linia ${line}).`);
-    if (rows.has(id)) throw new Error(`${label}: powtórzone ID ${id} (linia ${line}).`);
+    if (!/^[1-9]\d*$/.test(id)) throw new Error(`${label}: ${messages.invalidId(line)}`);
+    if (rows.has(id)) throw new Error(`${label}: ${messages.duplicateId(id, line)}`);
     rows.set(id, { line, values, sku: values[table.columns.get('sku')] });
   }
   return { ...table, rows };
@@ -57,20 +93,20 @@ function priceKey(text, fromNativeExport = false) {
   return `${whole.replace(/^0+(?=\d)/, '')}.${decimal}`;
 }
 
-function readPlan(text) {
-  const label = 'Plan zmian';
-  const table = readTable(text, label, planColumns);
+function readPlan(text, messages) {
+  const label = messages.plan;
+  const table = readTable(text, label, planColumns, messages);
   if (table.columns.size !== planColumns.length) {
-    throw new Error(`${label}: użyj tylko kolumny SKU oraz kolumny ceny regularnej.`);
+    throw new Error(`${label}: ${messages.planColumns}`);
   }
   const planned = new Map();
   for (const { line, values } of table.records) {
     const sku = values[table.columns.get('sku')];
     const price = priceKey(values[table.columns.get(regularPrice)]);
-    if (!sku.trim() || sku !== sku.trim()) throw new Error(`${label}: sprawdź zapis SKU (linia ${line}).`);
-    if (!price) throw new Error(`${label}: podaj prawidłową cenę regularną (linia ${line}).`);
+    if (!sku.trim() || sku !== sku.trim()) throw new Error(`${label}: ${messages.invalidSku(line)}`);
+    if (!price) throw new Error(`${label}: ${messages.invalidPrice(line)}`);
     const key = sku.toLowerCase();
-    if (planned.has(key)) throw new Error(`${label}: powtórzone SKU ${sku} (linia ${line}).`);
+    if (planned.has(key)) throw new Error(`${label}: ${messages.duplicateSku(sku, line)}`);
     planned.set(key, { line, sku, price });
   }
   return planned;
@@ -101,13 +137,14 @@ function associatePlan(beforeRows, planned, issues) {
   return targets;
 }
 
-export function verifyImport(beforeText, planText, afterText) {
-  const before = readExport(beforeText, 'Eksport przed importem');
-  const after = readExport(afterText, 'Eksport po imporcie');
-  const planned = readPlan(planText);
-  if (!before.rows.size) throw new Error('Eksport przed importem: dodaj co najmniej jeden rekord.');
+export function verifyImport(beforeText, planText, afterText, language = 'pl') {
+  const messages = language === 'en' ? messagesByLanguage.en : messagesByLanguage.pl;
+  const before = readExport(beforeText, messages.before, messages);
+  const after = readExport(afterText, messages.after, messages);
+  const planned = readPlan(planText, messages);
+  if (!before.rows.size) throw new Error(`${messages.before}: ${messages.emptyBefore}`);
   if (before.columns.size !== after.columns.size || [...before.columns.keys()].some(key => !after.columns.has(key))) {
-    throw new Error('Eksporty przed i po imporcie muszą mieć te same kolumny.');
+    throw new Error(messages.differentColumns);
   }
 
   const issues = [];

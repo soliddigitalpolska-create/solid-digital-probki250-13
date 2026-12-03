@@ -107,3 +107,13 @@ test('explains the column limit even when there is no declared separator', () =>
   const plan = 'SKU,Regular price\n000801,24.90';
   assert.throws(() => verifyImport(data, plan, data), /50 kolumn/);
 });
+
+test('English verification preserves the JSON report and localizes input errors', () => {
+  const { before, plan, after } = createImportCheckExample({ drift: true });
+  assert.deepEqual(verifyImport(before, plan, after, 'en'), verifyImport(before, plan, after));
+
+  assert.throws(() => verifyImport('wrong;headers\nA;B', plan, after, 'en'), /Export before import.*required columns/);
+  assert.throws(() => verifyImport('sep=,\nID,SKU,Regular price\n10,"SKU,4.99', plan, after, 'en'), /Export before import.*line 3/);
+  assert.throws(() => verifyImport(before, 'SKU,Regular price\n000802,invalid', after, 'en'), /Price update plan.*valid regular price.*line 2/);
+  assert.throws(() => verifyImport(before, plan, 'ID,SKU,Regular price\n10,000802,16.50', 'en'), /same columns/);
+});
