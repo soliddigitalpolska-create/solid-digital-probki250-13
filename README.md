@@ -17,6 +17,8 @@ Veyrelo pomaga sprawdzić dane produktowe przed importem do sklepu. Tester CSV d
 
 [Dokumentacja i testy Veyrelo](veyrelo/README.md) · [Zapytania o dostosowanie lub wdrożenie przez CloudCode Studio](https://useme.com/pl/roles/contractor/cloudcode-studio,633782/)
 
+Masz próbkę CSV lub XML do indywidualnego sprawdzenia? [Diagnoza do 10 produktów](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/cloudcode-pilots/#diagnoza-katalogu) obejmuje dopasowanie SKU i listę rozbieżności. Wstępna cena to 150 zł netto.
+
 ## Najnowsze materiały
 
 **22.11.2026 — trzy nowe, przetestowane demonstracje**
