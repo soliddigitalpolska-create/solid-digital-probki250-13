@@ -19,6 +19,8 @@ Veyrelo pomaga sprawdzić dane produktowe przed importem do sklepu. Tester CSV d
 
 Masz próbkę CSV lub XML do indywidualnego sprawdzenia? [Diagnoza do 10 produktów](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/cloudcode-pilots/#diagnoza-katalogu) obejmuje dopasowanie SKU i listę rozbieżności. Wstępna cena to 150 zł netto.
 
+[Pobierz paczkę z testu cen WooCommerce](https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-ceny-przyklad-2026-12-03). Wydanie zawiera dwa przykładowe cenniki, raport i wynik importu w sklepie testowym.
+
 ## Najnowsze materiały
 
 **22.11.2026 — trzy nowe, przetestowane demonstracje**
