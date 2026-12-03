@@ -8,6 +8,14 @@ CSV: wybrane reguły kontroli danych; to nie jest certyfikacja ani pełna walida
 
 Kalkulator: wartość uwolnionego czasu nie jest wpływem gotówki ani gwarancją oszczędności. Wyniki zależą od podanych założeń.
 
+## Zacznij od próbki
+
+1. Otwórz [tester CSV](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/csv/) i kliknij **Wstaw fikcyjny przykład**.
+2. Przejrzyj mapowanie kolumn i wynik audytu. Raport JSON wskazuje regułę oraz numer rekordu do sprawdzenia.
+3. Porównaj wynik z [próbą importu pięciu produktów do WooCommerce](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/maly-import-woocommerce/). ZIP zawiera próbkę, CSV przygotowany do importu i wynik kontroli na kopii testowej.
+
+Masz dwa cenniki XML? [Przykład Shoper](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/proba-xml-ceny-shoper/) pokazuje, jak sprawdzić okresy promocji i rozpoznać konflikt cen dla tego samego SKU. Możesz pobrać oba pliki i powtórzyć porównanie we własnym narzędziu.
+
 ## 25 funkcji
 
 - **B01** Scenariusze briefu: ceny, integracje i raporty
