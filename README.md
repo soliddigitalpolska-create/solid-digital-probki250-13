@@ -16,6 +16,7 @@ Veyrelo pomaga sprawdzić dane produktowe przed importem do sklepu. Tester CSV d
 | Wykryj zmiany po próbnym imporcie WooCommerce | [Porównaj eksporty przed i po](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/kontrola-importu/) lub [otwórz wersję angielską](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/kontrola-importu/en/) |
 | Ustal SKU sklepu, gdy dostawca podaje EAN | [Pobierz pliki i wynik aktualizacji wariantu](https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-ean-wariant-2026-12-03) |
 | Sprawdź promocje i ceny bazowe Shopera | [Porównaj dwa XML i opcjonalny eksport CSV sklepu](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/proba-xml-ceny-shoper/) |
+| Wykryj zduplikowane kody przed importem do Base | [Porównaj SKU i EAN z arkusza oraz eksportu katalogu](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/kontrola-identyfikatorow/) |
 
 [Dokumentacja i testy Veyrelo](veyrelo/README.md) · [Zapytania o dostosowanie lub wdrożenie przez CloudCode Studio](https://useme.com/pl/roles/contractor/cloudcode-studio,633782/)
 
