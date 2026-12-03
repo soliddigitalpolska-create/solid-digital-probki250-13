@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cenyPromocyjne waluta="PLN">
+  <promocja sku="000101" od="2026-12-03" do="2026-12-10"><cena>149.00</cena></promocja>
+  <promocja sku="000102" od="2026-11-29" do="2026-12-03"><cena>99.90</cena></promocja>
+  <promocja sku="000103" od="2026-11-26" do="2026-12-02"><cena>69.00</cena></promocja>
+  <promocja sku="000104" od="2026-12-04" do="2026-12-09"><cena>199.00</cena></promocja>
+  <promocja sku="000105" od="2026-12-01" do="2026-12-09"><cena>129.00</cena></promocja>
+  <promocja sku="000105" od="2026-12-01" do="2026-12-09"><cena>129.00</cena></promocja>
+  <promocja sku="000106" od="2026-12-01" do="2026-12-10"><cena>289.90</cena></promocja>
+  <promocja sku="000106" od="2026-12-02" do="2026-12-08"><cena>269.90</cena></promocja>
+  <promocja sku="000107" od="2026-12-01" do="2026-12-09"><cena>59.90</cena></promocja>
+</cenyPromocyjne>

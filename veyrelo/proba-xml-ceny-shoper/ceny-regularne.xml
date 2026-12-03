@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cenyRegularne waluta="PLN">
+  <produkt sku="000101"><cena>199.00</cena></produkt>
+  <produkt sku="000102"><cena>119.90</cena></produkt>
+  <produkt sku="000103"><cena>89.00</cena></produkt>
+  <produkt sku="000104"><cena>249.00</cena></produkt>
+  <produkt sku="000105"><cena>159.00</cena></produkt>
+  <produkt sku="000106"><cena>349.90</cena></produkt>
+  <produkt sku="000107"><cena/></produkt>
+  <produkt sku="000108"><cena>75.00</cena></produkt>
+</cenyRegularne>
