@@ -98,9 +98,20 @@ export function profileColumns(table) {
 }
 
 export function inferMapping(headers) {
-  const aliases = {sku:['sku','id','kod','identyfikator'],name:['name','nazwa','nazwa produktu','title'],price:['price','cena'],gtin:['gtin','ean','upc'],url:['url','link','adres','product url']};
+  const aliases = {
+    sku: ['sku', 'id', 'kod', 'identyfikator'],
+    name: ['name', 'nazwa', 'nazwa produktu', 'title'],
+    price: ['price', 'cena'],
+    gtin: ['gtin', 'ean', 'upc', 'gtin, upc, ean, or isbn', 'gtin, upc, ean lub isbn'],
+    url: ['url', 'link', 'adres', 'product url'],
+  };
   const normalized = headers.map(value => value.trim().toLowerCase());
-  return Object.fromEntries(FIELDS.map(field => [field, normalized.findIndex(value => aliases[field].includes(value))]));
+  const mapping = Object.fromEntries(FIELDS.map(field => [field, normalized.findIndex(value => aliases[field].includes(value))]));
+  const sku = normalized.indexOf('sku');
+  if (sku !== -1) mapping.sku = sku;
+  const regularPrice = normalized.findIndex(value => value === 'regular price' || value === 'cena regularna');
+  if (regularPrice !== -1) mapping.price = regularPrice;
+  return mapping;
 }
 
 export function validateMapping(mapping, columns) {

@@ -55,6 +55,22 @@ test('suggests familiar headers but requires unique mapped required columns', ()
   assert.ok(validateMapping({sku:0,name:0,price:-1}, 3).length >= 2);
   assert.ok(validateMapping({sku:0,name:1,price:99}, 3).length > 0);
 });
+test('maps selected columns from the native English WooCommerce export', () => {
+  const table = parseCSV('SKU,Name,Sale price,Regular price,"GTIN, UPC, EAN, or ISBN"\n000701,Demo,9.90,19.90,9521101530002', ',');
+  const wooMapping = inferMapping(table.headers);
+  assert.deepEqual(wooMapping, { sku: 0, name: 1, price: 3, gtin: 4, url: -1 });
+  assert.ok(auditTable(table, wooMapping).issues.some(issue => issue.code === 'GTIN_CHECKSUM'));
+});
+
+test('maps the localized WooCommerce title of the combined GTIN column', () => {
+  const table = parseCSV('SKU,Nazwa,Cena,"GTIN, UPC, EAN lub ISBN"\n000701,Demo,19.90,9521101530001', ',');
+  assert.deepEqual(inferMapping(table.headers), { sku: 0, name: 1, price: 2, gtin: 3, url: -1 });
+});
+
+test('prefers the WooCommerce SKU over a preceding numeric product ID', () => {
+  const headers = ['ID', 'Type', 'SKU', 'Name', 'Price', 'Regular price'];
+  assert.deepEqual(inferMapping(headers), { sku: 2, name: 3, price: 5, gtin: -1, url: -1 });
+});
 for (const gtin of ['96385074','036000291452','4006381333931','00012345600012']) {
   test(`accepts hand-checked GTIN ${gtin}`, () => assert.equal(validateGTIN(gtin).valid, true));
 }
