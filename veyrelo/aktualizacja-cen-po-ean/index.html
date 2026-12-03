@@ -38,6 +38,7 @@
         <a class="button" href="../porownanie-cen/#gtin-example">Przejdź do porównywarki i przykładu EAN</a>
         <a class="button secondary" href="https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-ean-wariant-2026-12-03">Pobierz pliki i wynik importu</a>
         <a href="#duplikat-ean">Sprawdź duplikat EAN na trzech plikach</a>
+        <a href="#konflikt-sku">Zobacz konflikt sztuki i kartonu po SKU</a>
         <a href="#film-proby">Zobacz krótką próbę</a>
       </div>
     </section>
@@ -82,6 +83,16 @@
       </ul>
       <p>Wczytaj drugi cennik z potwierdzoną pozycją. Wynik zmieni się na trzy ceny do aktualizacji i zero wyjątków. Pobierz raport HTML lub JSON i sprawdź, czy <code>000702</code> otrzymał cenę 24,90 zł.</p>
       <p>Odtworzyliśmy oba pliki w testowym WooCommerce 11.3.1. Pierwszy import zachował cenę <code>000702</code> na poziomie 22,90 zł. Drugi zapisał 24,90 zł. Odczyty po obu importach potwierdziły zachowanie ID, SKU, GTIN, stanów magazynowych i powiązań wariantów. <a href="https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-woo-sku-gtin-proba-2026-12-03">Pobierz wyniki i pliki testowe</a>.</p>
+    </section>
+    <section class="panel" id="konflikt-sku" aria-labelledby="konflikt-sku-tytul">
+      <h2 id="konflikt-sku-tytul">To samo SKU, inne opakowanie</h2>
+      <p>W dwóch fikcyjnych plikach <code>000801</code> w sklepie oznacza jedną deskę za 49,90 zł, a u dostawcy karton za 649,90 zł. Różne GTIN pozwalają wyłapać tę pomyłkę jeszcze przed zapisaniem próbki importu. Raport wskazuje pozycję i linię w każdym pliku.</p>
+      <p>W <a href="../porownanie-cen/#match-key">porównywarce</a> wybierz SKU i wczytaj oba pliki. Wynik zawiera dwie zmiany cen, dwa wyjątki i jedną cenę bez zmiany. Drugi wyjątek dotyczy ceny w EUR. W próbce dla WooCommerce zostają wyłącznie <code>000802</code> i <code>BOARD/OAK</code>.</p>
+      <div class="actions">
+        <a class="button secondary" href="przyklady/proba-sku-eksport.csv" download>Pobierz eksport sklepu</a>
+        <a class="button secondary" href="przyklady/proba-sku-cennik.csv" download>Pobierz cennik dostawcy</a>
+        <a href="przyklady/proba-sku-raport.html">Otwórz przykładowy raport HTML</a>
+      </div>
     </section>
     <section class="panel" id="puste-sku" aria-labelledby="puste-sku-tytul">
       <h2 id="puste-sku-tytul">Puste SKU w pliku może wyczyścić SKU w sklepie</h2>

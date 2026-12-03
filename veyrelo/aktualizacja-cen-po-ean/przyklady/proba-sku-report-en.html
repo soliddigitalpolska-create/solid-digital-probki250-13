@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Price comparison report · Veyrelo</title>
+<style>
+  body { max-width: 64rem; margin: auto; padding: 1.5rem; color: #172528; background: #fff; font: 1rem/1.5 system-ui, sans-serif; }
+  ul { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; list-style: none; padding: 0; }
+  .table-wrap { margin-block: 1.5rem; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; table-layout: auto; }
+  caption { text-align: left; font-weight: 700; font-size: 1.25rem; padding-bottom: .5rem; }
+  th, td { padding: .5rem; border: 1px solid #b1bdbb; text-align: left; overflow-wrap: anywhere; }
+  thead { background: #edf4f2; }
+  @media print { body { padding: 0; } .table-wrap { overflow: visible; } tr { break-inside: avoid; } }
+</style>
+<main>
+  <h1>Price comparison report · Veyrelo</h1>
+  <p>Matched by SKU. Use this report to review the results. For a test import, download the separate CSV sample from the comparison page.</p>
+  <ul><li>Store export: <strong>5</strong></li>
+<li>Supplier price list: <strong>5</strong></li>
+<li>Prices to update: <strong>2</strong></li>
+<li>Unchanged: <strong>1</strong></li>
+<li>Needs review: <strong>2</strong></li></ul>
+  <div class="table-wrap" role="region" aria-label="Price changes" tabindex="0">
+  <table><caption>Price changes</caption><thead><tr><th scope="col">SKU</th><th scope="col">Store price</th><th scope="col">Supplier price</th></tr></thead><tbody>
+<tr><th scope="row">000802</th><td>15.00 PLN</td><td>16.50 PLN</td></tr>
+<tr><th scope="row">BOARD/OAK</th><td>49.90 PLN</td><td>54.90 PLN</td></tr>
+  </tbody></table>
+</div>
+  <div class="table-wrap" role="region" aria-label="Items to review" tabindex="0">
+  <table><caption>Items to review</caption><thead><tr><th scope="col">SKU</th><th scope="col">Reason</th><th scope="col">Store export lines</th><th scope="col">Price list lines</th></tr></thead><tbody>
+<tr><th scope="row">000801</th><td>The same SKU has different GTINs in the two files</td><td>2</td><td>2</td></tr>
+<tr><th scope="row">000804</th><td>The supplier currency is not PLN</td><td>5</td><td>5</td></tr>
+  </tbody></table>
+</div>
+  
+</main>
+</html>

@@ -54,6 +54,16 @@
       </div>
       <p>Keep SKU and GTIN columns as text when opening CSVs in a spreadsheet. In this example, a store SKU such as <code>000703</code> can lose its leading zeroes even when the GTIN still matches.</p>
     </section>
+    <section class="panel" id="sku-conflict" aria-labelledby="sku-conflict-title">
+      <h2 id="sku-conflict-title">One SKU for a single item and a box</h2>
+      <p>In these fictional files, <code>000801</code> is a single board priced at 49.90 PLN in the store and a box priced at 649.90 PLN in the supplier list. The GTIN check flags the mismatch and shows where to look in both files.</p>
+      <p>Choose SKU in the <a href="../../porownanie-cen/en/#match-key">price comparison</a> and select both CSVs. The report shows two price changes, two exceptions and one unchanged price. The other exception is a price declared in EUR. The WooCommerce sample contains only <code>000802</code> and <code>BOARD/OAK</code>.</p>
+      <div class="actions">
+        <a class="button secondary" href="../przyklady/proba-sku-eksport.csv" download>Download the store export</a>
+        <a class="button secondary" href="../przyklady/proba-sku-cennik.csv" download>Download the supplier list</a>
+        <a href="../przyklady/proba-sku-report-en.html">Open the sample HTML report</a>
+      </div>
+    </section>
     <section class="panel" aria-labelledby="proof-title">
       <h2 id="proof-title">What the WooCommerce 11.3.1 test showed</h2>
       <div class="table-wrap" role="region" tabindex="0" aria-label="Results from the staging store">

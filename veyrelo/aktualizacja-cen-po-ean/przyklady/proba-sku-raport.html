@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Raport porównania cen · Veyrelo</title>
+<style>
+  body { max-width: 64rem; margin: auto; padding: 1.5rem; color: #172528; background: #fff; font: 1rem/1.5 system-ui, sans-serif; }
+  ul { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; list-style: none; padding: 0; }
+  .table-wrap { margin-block: 1.5rem; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; table-layout: auto; }
+  caption { text-align: left; font-weight: 700; font-size: 1.25rem; padding-bottom: .5rem; }
+  th, td { padding: .5rem; border: 1px solid #b1bdbb; text-align: left; overflow-wrap: anywhere; }
+  thead { background: #edf4f2; }
+  @media print { body { padding: 0; } .table-wrap { overflow: visible; } tr { break-inside: avoid; } }
+</style>
+<main>
+  <h1>Raport porównania cen · Veyrelo</h1>
+  <p>Dopasowanie po SKU. Raport służy do sprawdzenia wyniku. Do próbnego importu użyj osobnej próbki CSV z porównywarki.</p>
+  <ul><li>Eksport sklepu: <strong>5</strong></li>
+<li>Cennik dostawcy: <strong>5</strong></li>
+<li>Do zmiany: <strong>2</strong></li>
+<li>Bez zmiany: <strong>1</strong></li>
+<li>Do wyjaśnienia: <strong>2</strong></li></ul>
+  <div class="table-wrap" role="region" aria-label="Ceny do zmiany" tabindex="0">
+  <table><caption>Ceny do zmiany</caption><thead><tr><th scope="col">SKU</th><th scope="col">Cena sklepu</th><th scope="col">Cena dostawcy</th></tr></thead><tbody>
+<tr><th scope="row">000802</th><td>15,00 zł</td><td>16,50 zł</td></tr>
+<tr><th scope="row">BOARD/OAK</th><td>49,90 zł</td><td>54,90 zł</td></tr>
+  </tbody></table>
+</div>
+  <div class="table-wrap" role="region" aria-label="Pozycje do wyjaśnienia" tabindex="0">
+  <table><caption>Pozycje do wyjaśnienia</caption><thead><tr><th scope="col">SKU</th><th scope="col">Powód</th><th scope="col">Wiersze eksportu</th><th scope="col">Wiersze cennika</th></tr></thead><tbody>
+<tr><th scope="row">000801</th><td>Wspólny SKU ma różne EAN / GTIN w obu plikach</td><td>2</td><td>2</td></tr>
+<tr><th scope="row">000804</th><td>Podana waluta dostawcy jest inna niż PLN</td><td>5</td><td>5</td></tr>
+  </tbody></table>
+</div>
+  
+</main>
+</html>
