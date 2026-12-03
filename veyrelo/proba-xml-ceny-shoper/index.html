@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Ceny regularne i promocje z XML do Shoper | Veyrelo</title>
+  <meta name="description" content="Próba porównania dwóch XML hurtowni. Veyrelo dopasowuje ceny po SKU, sprawdza daty promocji i wykrywa duplikaty oraz konflikty przed zmianą w Shoper.">
+  <link rel="canonical" href="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/proba-xml-ceny-shoper/">
+  <link rel="stylesheet" href="../assets/toolkit.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+  <header class="container topbar">
+    <a class="brand" href="../">Veyrelo</a>
+    <nav aria-label="Na tej stronie"><a href="#wynik">Wynik próby</a><a href="#kontakt">Wycena diagnozy</a></nav>
+  </header>
+  <main class="container" id="main">
+    <section class="panel" aria-labelledby="nazwa-proby">
+      <h1 id="nazwa-proby">Które ceny z XML przenieść do sklepu?</h1>
+      <p>Hurtownia przesyła jeden cennik regularny i drugi z promocjami. Przed aktualizacją dopasuj wiersze po SKU, sprawdź okres promocji i odłóż pozycje, które mają dwa różne rabaty.</p>
+      <div class="actions"><a class="button" href="#kontakt">Zapytaj o diagnozę cenników</a></div>
+    </section>
+    <section class="panel" id="wynik" aria-labelledby="nazwa-wyniku">
+      <h2 id="nazwa-wyniku">Dwie z ośmiu pozycji do akceptacji</h2>
+      <p>Próba na fikcyjnych danych z 3 grudnia 2026. Ceny w PLN. Pierwszy i ostatni dzień promocji należą do okresu obowiązywania. Odczytaliśmy XML i porównaliśmy daty lokalnie. Zakres próby kończy się na tabeli do akceptacji przed wdrożeniem.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Wynik porównania cenników">
+        <table>
+          <thead><tr><th scope="col">SKU</th><th scope="col">Cena regularna</th><th scope="col">Cena i okres promocji</th><th scope="col">Decyzja</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>000101</code></th><td>199,00</td><td>149,00 · 03–10.12</td><td>Do akceptacji. Promocja zaczyna się w dniu kontroli.</td></tr>
+            <tr><th scope="row"><code>000102</code></th><td>119,90</td><td>99,90 · 29.11–03.12</td><td>Do akceptacji. Promocja kończy się w dniu kontroli.</td></tr>
+            <tr><th scope="row"><code>000103</code></th><td>89,00</td><td>69,00 · 26.11–02.12</td><td>Po terminie. Nie kwalifikuje się do publikacji w dniu kontroli.</td></tr>
+            <tr><th scope="row"><code>000104</code></th><td>249,00</td><td>199,00 · 04–09.12</td><td>Przyszła. Na dzień kontroli promocja jeszcze nie obowiązuje.</td></tr>
+            <tr><th scope="row"><code>000105</code></th><td>159,00</td><td>129,00 · 01–09.12, dwa identyczne wpisy</td><td>Duplikat. Do potwierdzenia przed użyciem pojedynczego wpisu.</td></tr>
+            <tr><th scope="row"><code>000106</code></th><td>349,90</td><td>289,90 · 01–10.12 oraz 269,90 · 02–08.12</td><td>Konflikt. W dniu kontroli obowiązują dwa różne warianty ceny. Hurtownia musi wskazać właściwy.</td></tr>
+            <tr><th scope="row"><code>000107</code></th><td>—</td><td>59,90 · 01–09.12</td><td>Brak ceny regularnej. Wiersz do uzupełnienia.</td></tr>
+            <tr><th scope="row"><code>000108</code></th><td>75,00</td><td>—</td><td>Brak promocji w pliku. W próbie pozostaje cena regularna.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details>
+        <summary>Pokaż przykładowy XML z ceną regularną</summary>
+        <pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;cenyRegularne waluta="PLN"&gt;
+  &lt;produkt sku="000101"&gt;&lt;cena&gt;199.00&lt;/cena&gt;&lt;/produkt&gt;
+  &lt;produkt sku="000102"&gt;&lt;cena&gt;119.90&lt;/cena&gt;&lt;/produkt&gt;
+  &lt;produkt sku="000103"&gt;&lt;cena&gt;89.00&lt;/cena&gt;&lt;/produkt&gt;
+  &lt;produkt sku="000104"&gt;&lt;cena&gt;249.00&lt;/cena&gt;&lt;/produkt&gt;
+  &lt;produkt sku="000105"&gt;&lt;cena&gt;159.00&lt;/cena&gt;&lt;/produkt&gt;
+  &lt;produkt sku="000106"&gt;&lt;cena&gt;349.90&lt;/cena&gt;&lt;/produkt&gt;
+  &lt;produkt sku="000107"&gt;&lt;cena/&gt;&lt;/produkt&gt;
+  &lt;produkt sku="000108"&gt;&lt;cena&gt;75.00&lt;/cena&gt;&lt;/produkt&gt;
+&lt;/cenyRegularne&gt;</code></pre>
+      </details>
+      <details>
+        <summary>Pokaż przykładowy XML z promocjami</summary>
+        <pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;cenyPromocyjne waluta="PLN"&gt;
+  &lt;promocja sku="000101" od="2026-12-03" do="2026-12-10"&gt;&lt;cena&gt;149.00&lt;/cena&gt;&lt;/promocja&gt;
+  &lt;promocja sku="000102" od="2026-11-29" do="2026-12-03"&gt;&lt;cena&gt;99.90&lt;/cena&gt;&lt;/promocja&gt;
+  &lt;promocja sku="000103" od="2026-11-26" do="2026-12-02"&gt;&lt;cena&gt;69.00&lt;/cena&gt;&lt;/promocja&gt;
+  &lt;promocja sku="000104" od="2026-12-04" do="2026-12-09"&gt;&lt;cena&gt;199.00&lt;/cena&gt;&lt;/promocja&gt;
+  &lt;promocja sku="000105" od="2026-12-01" do="2026-12-09"&gt;&lt;cena&gt;129.00&lt;/cena&gt;&lt;/promocja&gt;
+  &lt;promocja sku="000105" od="2026-12-01" do="2026-12-09"&gt;&lt;cena&gt;129.00&lt;/cena&gt;&lt;/promocja&gt;
+  &lt;promocja sku="000106" od="2026-12-01" do="2026-12-10"&gt;&lt;cena&gt;289.90&lt;/cena&gt;&lt;/promocja&gt;
+  &lt;promocja sku="000106" od="2026-12-02" do="2026-12-08"&gt;&lt;cena&gt;269.90&lt;/cena&gt;&lt;/promocja&gt;
+  &lt;promocja sku="000107" od="2026-12-01" do="2026-12-09"&gt;&lt;cena&gt;59.90&lt;/cena&gt;&lt;/promocja&gt;
+&lt;/cenyPromocyjne&gt;</code></pre>
+      </details>
+    </section>
+    <section class="panel" id="kontakt" aria-labelledby="nazwa-kontaktu">
+      <h2 id="nazwa-kontaktu">Zapytaj o sprawdzenie własnych cenników</h2>
+      <p>Podaj liczbę SKU, używaną integrację i informację, czy XML zawiera daty promocji. W pierwszej wiadomości wystarczy opis. Próbki bez danych logowania można uzgodnić później. Otrzymasz wycenę diagnozy z zakresem i terminem.</p>
+      <div class="actions">
+        <a class="button" href="mailto:solid.digital.polska@gmail.com?subject=Ceny%20XML%20Shoper%20%7C%20CloudCode%20Studio&amp;body=Dzie%C5%84%20dobry%2C%0D%0A%0D%0Achc%C4%99%20zapyta%C4%87%20o%20diagnoz%C4%99%20cen%20XML%20dla%20Shoper.%0D%0ALiczba%20SKU%3A%0D%0AFormat%20pr%C3%B3bek%20i%20klucz%20dopasowania%20(SKU%2FEAN)%3A%0D%0AIntegracja%3A%0D%0AProblem%3A%0D%0ATermin%3A%0D%0A">Napisz e-mail</a>
+        <a class="button secondary" href="https://useme.com/pl/roles/contractor/cloudcode-studio,633782/">Zapytaj przez Useme</a>
+        <a class="button secondary" href="https://m.me/1105477275979475">Napisz na Messengerze</a>
+      </div>
+    </section>
+  </main>
+  <footer class="container">Veyrelo · CloudCode Studio</footer>
+</body>
+</html>
