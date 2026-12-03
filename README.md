@@ -1,12 +1,6 @@
 # Solid Digital — autorskie próbki portfolio
 
-> **Rola repozytorium — stan 03.11.2026:** publiczne portfolio i statyczne makiety. Gałąź publikacji: `main`. To repozytorium nie uruchamia backendu, kolejek ani usług VPS.
->
-> Zweryfikowane drzewo zawiera **841 plików HTML**; katalog aplikacji odwołuje się do **764 różnych próbek**. Są to różne miary, nie liczby repozytoriów. Strona główna Pages pokazuje starszy podzbiór — pozostałe zestawy są dostępne przez poniższy indeks i katalogi.
->
-> Zachowujemy istniejące nazwy i adresy plików. Materiały są demonstracjami, a nie potwierdzonymi wdrożeniami klientów. Prywatny kod usług, klucze, dane i rejestry operacyjne pozostają poza tym repozytorium.
-
-Publiczny katalog demonstracji: strony, interfejsy, grafika, animacja, teksty oraz przykładowe procesy. Materiały pokazują warsztat i proponowane rozwiązania; nie są listą zrealizowanych zleceń ani dowodem wyników klientów.
+Publiczne narzędzia Veyrelo oraz demonstracje CloudCode Studio. Zobacz, jak przygotowujemy dane przed importem do sklepu. W przykładach znajdziesz fikcyjne pliki wejściowe, raporty i wyniki prób na środowisku testowym.
 
 **[Otwórz portfolio w GitHub Pages](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/)**
 
@@ -289,6 +283,8 @@ Nazwy z liczbami są historycznymi nazwami zestawów. Nie oznaczają liczby repo
 | [probki250-13/](probki250-13/) | Pierwotne cztery przykłady: branding, grafiki, player i front szkoły |
 
 ## Jak utrzymujemy repozytorium
+
+Gałąź publikacji to `main`. 3 grudnia 2026 r. jej drzewo zawierało **929 plików HTML**. Migawka z 3 listopada zawierała 841 plików HTML, a odrębny katalog aplikacji odwoływał się wówczas do 764 różnych próbek. Strona główna Pages pokazuje wybór materiałów. Pełniejsze zestawy są dostępne przez powyższy indeks i katalogi. Nazwy i adresy istniejących plików zachowujemy, a backend i rejestry operacyjne prowadzimy w osobnym repozytorium.
 
 - Bieżąca gałąź publikacji: **`main`**.
 - Kolejne próbki dodajemy do opisanego katalogu i uzupełniamy ten indeks.
