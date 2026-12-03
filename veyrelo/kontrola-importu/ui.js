@@ -1,5 +1,5 @@
 import { decodeUTF8, LIMITS } from '../csv/logic.js';
-import { createImportCheckExample, verifyImport } from './logic.js?v=import-check-en-1';
+import { createImportCheckExample, verifyImport } from './logic.js?v=wide-export-1';
 
 const form = document.querySelector('#file-form');
 const fileControls = document.querySelector('#file-controls');

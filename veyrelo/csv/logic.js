@@ -1,6 +1,7 @@
 import { auditWooVariantParents, detectWooVariantColumns, wooProductType } from './woo-variants.js';
 
 export const LIMITS = Object.freeze({ bytes: 2097152, records: 5000, columns: 50, cells: 100000, field: 10000 });
+const MAX_COLUMNS = 100;
 const DELIMITERS = [',', ';', '\t'];
 const separatorHintPattern = /^\uFEFF?sep=([,;\t])(?:\r\n|[\r\n])/i;
 const FIELDS = ['sku', 'name', 'price', 'gtin', 'url'];
@@ -16,10 +17,18 @@ export function decodeUTF8(bytes) {
   catch { throw new Error('Plik nie jest poprawnym UTF-8. Zapisz go ponownie jako CSV UTF-8.'); }
 }
 
-export function parseCSV(source, delimiter) {
+function columnLimit({ maxColumns = LIMITS.columns } = {}) {
+  if (!Number.isInteger(maxColumns) || maxColumns < 1 || maxColumns > MAX_COLUMNS) {
+    throw new Error(`Limit kolumn musi być liczbą całkowitą od 1 do ${MAX_COLUMNS}.`);
+  }
+  return maxColumns;
+}
+
+export function parseCSV(source, delimiter, options) {
   if (typeof source !== 'string') throw new Error('CSV musi być tekstem.');
   checkSize(source);
   if (!DELIMITERS.includes(delimiter)) throw new Error('Nieobsługiwany separator CSV.');
+  const maxColumns = columnLimit(options);
   const separatorHint = source.match(separatorHintPattern);
   if (separatorHint && separatorHint[1] !== delimiter) throw new Error('Wskazany separator nie zgadza się z pierwszym wierszem sep=.');
   const text = separatorHint ? source.slice(separatorHint[0].length) : source.replace(/^\uFEFF/, '');
@@ -36,7 +45,7 @@ export function parseCSV(source, delimiter) {
   };
   const pushField = () => {
     values.push(field);
-    if (values.length > LIMITS.columns) fail('Przekroczono limit 50 kolumn');
+    if (values.length > maxColumns) fail(`Przekroczono limit ${maxColumns} kolumn`);
     if (++cells > LIMITS.cells) fail('Przekroczono limit 100000 komórek (łącznie z nagłówkiem)');
     field = ''; state = 'start';
   };
@@ -86,12 +95,13 @@ export function getDeclaredDelimiter(text) {
   return text.match(separatorHintPattern)?.[1];
 }
 
-export function detectDelimiter(text) {
+export function detectDelimiter(text, options) {
   checkSize(text);
+  columnLimit(options);
   const candidates = [];
   for (const delimiter of DELIMITERS) {
     try {
-      const parsed = parseCSV(text, delimiter);
+      const parsed = parseCSV(text, delimiter, options);
       if (parsed.headers.length > 1) candidates.push(delimiter);
     } catch { /* A malformed candidate cannot establish a separator. Manual selection exposes the exact error. */ }
   }

@@ -114,12 +114,32 @@ test('treats a WooCommerce decimal with trailing zeros as the same amount in an 
   assert.equal(later.issues[0].code, 'SCOPED_PRICE_MISMATCH');
 });
 
-test('explains the column limit even when there is no declared separator', () => {
-  const columns = ['ID', 'SKU', 'Regular price', ...Array.from({ length: 48 }, (_, index) => `Column ${index}`)];
-  const values = ['10', '000801', '19.99', ...Array(48).fill('value')];
-  const data = `${columns.join(',')}\n${values.join(',')}`;
+function wideExport(columns, price = '19.99') {
+  const headers = ['ID', 'SKU', 'Regular price', ...Array.from({ length: columns - 3 }, (_, index) => `Column ${index}`)];
+  const values = ['10', '000801', price, ...Array(columns - 3).fill('value')];
+  return `${headers.join(',')}\n${values.join(',')}`;
+}
+
+test('checks native exports with 51 to 100 columns and catches changes in wide fields', () => {
   const plan = 'SKU,Regular price\n000801,24.90';
-  assert.throws(() => verifyImport(data, plan, data), /50 kolumn/);
+  for (const columns of [51, 100]) {
+    const report = verifyImport(wideExport(columns), plan, wideExport(columns, '24.90'));
+    assert.equal(report.checkedFields.length, columns);
+    assert.equal(report.matchedPrices, 1);
+    assert.deepEqual(report.issues, []);
+  }
+  const drift = verifyImport(wideExport(100), plan, wideExport(100, '24.90').replace(/value$/, 'changed'));
+  assert.deepEqual(drift.issues.map(({ code, field }) => [code, field]), [['PROTECTED_FIELD_CHANGE', 'Column 96']]);
+});
+
+test('explains the 100-column export limit in either language and keeps the lower plan limit', () => {
+  const data = wideExport(101);
+  const plan = 'SKU,Regular price\n000801,24.90';
+  assert.throws(() => verifyImport(data, plan, data), /Eksport przed importem.*100 kolumn/);
+  assert.throws(() => verifyImport(wideExport(51), plan, data, 'en'), /Export after import.*100 columns/);
+  assert.throws(() => verifyImport(`sep=,\n${data}`, plan, data, 'en'), /Export before import.*100 columns/);
+  const widePlan = wideExport(52).replace(/^ID,/, '').replace(/\n10,/, '\n');
+  assert.throws(() => verifyImport(wideExport(51), widePlan, wideExport(51)), /Plan zmian.*50 kolumn/);
 });
 
 test('English verification preserves the JSON report and localizes input errors', () => {

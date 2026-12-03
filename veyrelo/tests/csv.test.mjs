@@ -46,6 +46,20 @@ test('enforces row, column, cell and field bounds', () => {
   const wide = Array(50).fill('x').join(';');
   assert.throws(() => parseCSV((wide + '\n').repeat(2002), ';'), /100000/);
 });
+test('explicit column headroom keeps default delimiter detection and all other parser limits', () => {
+  const options = { maxColumns: 100 };
+  const wide = Array(100).fill('column').join(';');
+  const data = `${wide}\n${wide}`;
+  assert.equal(detectDelimiter(data).delimiter, null);
+  assert.throws(() => parseCSV(data, ';'), /50 kolumn/);
+  assert.equal(detectDelimiter(data, options).delimiter, ';');
+  assert.equal(parseCSV(data, ';', options).records[0].values.length, 100);
+  assert.throws(() => parseCSV(`${data};extra`, ';', options), /100 kolumn/);
+  assert.throws(() => parseCSV((wide + '\n').repeat(1001), ';', options), /100000/);
+  assert.throws(() => parseCSV('a\n' + 'b\n'.repeat(5001), ';', options), /5000/);
+  assert.throws(() => parseCSV('a\n' + 'x'.repeat(10001), ';', options), /10000/);
+  assert.throws(() => parseCSV('ą'.repeat(1048577), ';', options), /2 MiB/);
+});
 test('decodes UTF-8 BOM and rejects malformed bytes', () => {
   assert.equal(decodeUTF8(new Uint8Array([239,187,191,197,130])), 'ł');
   assert.throws(() => decodeUTF8(new Uint8Array([195,40])), /UTF-8/);

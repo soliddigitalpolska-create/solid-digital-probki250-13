@@ -1,15 +1,16 @@
-import { detectDelimiter, getDeclaredDelimiter, LIMITS, parseCSV, parsePrice } from '../csv/logic.js';
+import { detectDelimiter, getDeclaredDelimiter, LIMITS, parseCSV, parsePrice } from '../csv/logic.js?v=import-columns-100';
 
 const regularPrice = 'regular price';
 const exportColumns = ['id', 'sku', regularPrice];
 const planColumns = ['sku', regularPrice];
+const exportColumnLimit = 100;
 const messagesByLanguage = {
   pl: {
     before: 'Eksport przed importem',
     after: 'Eksport po imporcie',
     plan: 'Plan zmian',
     malformedCsv: error => error.message,
-    requiredColumns: columns => `sprawdź separator i wymagane kolumny (${columns}). Limit to ${LIMITS.columns} kolumn, ${LIMITS.records} wierszy danych i ${LIMITS.cells} komórek.`,
+    requiredColumns: (columns, maxColumns) => `sprawdź separator i wymagane kolumny (${columns}). Limit to ${maxColumns} kolumn, ${LIMITS.records} wierszy danych i ${LIMITS.cells} komórek.`,
     invalidHeaders: 'nagłówki muszą być niepuste i jednoznaczne.',
     invalidId: line => `nieprawidłowe ID (linia ${line}).`,
     duplicateId: (id, line) => `powtórzone ID ${id} (linia ${line}).`,
@@ -24,10 +25,10 @@ const messagesByLanguage = {
     before: 'Export before import',
     after: 'Export after import',
     plan: 'Price update plan',
-    malformedCsv: ({ line }) => Number.isInteger(line)
-      ? `could not read line ${line}. Check the separator, quoted fields and CSV limits.`
+    malformedCsv: ({ line }, maxColumns) => Number.isInteger(line)
+      ? `could not read line ${line}. Check the separator, quoted fields and CSV limits (${maxColumns} columns, ${LIMITS.records} data rows and ${LIMITS.cells} cells).`
       : 'could not read the CSV. Use a non-empty UTF-8 CSV within the file size limit.',
-    requiredColumns: columns => `check the separator and required columns (${columns}). The limits are ${LIMITS.columns} columns, ${LIMITS.records} data rows and ${LIMITS.cells} cells.`,
+    requiredColumns: (columns, maxColumns) => `check the separator and required columns (${columns}). The limits are ${maxColumns} columns, ${LIMITS.records} data rows and ${LIMITS.cells} cells.`,
     invalidHeaders: 'use a unique, non-empty name for each column.',
     invalidId: line => `invalid product ID (line ${line}).`,
     duplicateId: (id, line) => `duplicate product ID ${id} (line ${line}).`,
@@ -45,14 +46,15 @@ function columnKey(header) {
   return trimmed === 'cena regularna' ? regularPrice : trimmed;
 }
 
-function readTable(text, label, required, messages) {
+function readTable(text, label, required, messages, maxColumns = LIMITS.columns) {
+  const options = { maxColumns };
   let candidates;
   try {
     const declared = getDeclaredDelimiter(text);
-    const separators = declared ? [declared] : detectDelimiter(text).candidates;
-    candidates = separators.map(separator => parseCSV(text, separator));
+    const separators = declared ? [declared] : detectDelimiter(text, options).candidates;
+    candidates = separators.map(separator => parseCSV(text, separator, options));
   } catch (error) {
-    throw new Error(`${label}: ${messages.malformedCsv(error)}`, { cause: error });
+    throw new Error(`${label}: ${messages.malformedCsv(error, maxColumns)}`, { cause: error });
   }
 
   const matches = candidates.filter(({ headers }) => {
@@ -60,7 +62,7 @@ function readTable(text, label, required, messages) {
     return required.every(key => keys.includes(key));
   });
   if (matches.length !== 1) {
-    throw new Error(`${label}: ${messages.requiredColumns(required.join(', '))}`);
+    throw new Error(`${label}: ${messages.requiredColumns(required.join(', '), maxColumns)}`);
   }
 
   const { headers, records } = matches[0];
@@ -72,7 +74,7 @@ function readTable(text, label, required, messages) {
 }
 
 function readExport(text, label, messages) {
-  const table = readTable(text, label, exportColumns, messages);
+  const table = readTable(text, label, exportColumns, messages, exportColumnLimit);
   const rows = new Map();
   for (const { line, values } of table.records) {
     const id = values[table.columns.get('id')];
