@@ -31,6 +31,8 @@ Skrócony kod UPC-E podaj w pełnym zapisie GTIN-12. Osiem cyfr może oznaczać 
 
 [Pobierz dwa fikcyjne cenniki, próbkę CSV i wynik importu w WooCommerce](https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-ean-wariant-2026-12-03). Test zaktualizował wariant `000101` i potwierdził jego ID, relację z produktem głównym oraz stan magazynowy.
 
+[Instrukcja aktualizacji cen WooCommerce po EAN](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/aktualizacja-cen-po-ean/) pokazuje przygotowanie obu plików oraz kroki próbnej aktualizacji.
+
 [Zapis identyfikatorów w GS1](https://ref.gs1.org/standards/genspecs/23.0.0/#page=30) · [Dopasowanie przy aktualizacji produktów w WooCommerce](https://woocommerce.com/document/product-csv-importer-exporter/#update-existing-products)
 
 ## Funkcje briefu, podstawowego audytu CSV i kalkulatora

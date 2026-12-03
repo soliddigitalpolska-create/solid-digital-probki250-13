@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Aktualizacja cen po EAN w WooCommerce | Veyrelo</title>
+  <meta name="description" content="Dostawca podaje EAN i nie zna SKU sklepu? Porównaj cenniki, sprawdź duplikaty i odtwórz aktualizację ceny istniejącego wariantu WooCommerce.">
+  <link rel="canonical" href="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/aktualizacja-cen-po-ean/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Veyrelo">
+  <meta property="og:url" content="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/aktualizacja-cen-po-ean/">
+  <meta property="og:title" content="Aktualizacja cen po EAN w WooCommerce">
+  <meta property="og:description" content="Sprawdź dopasowanie EAN do SKU sklepu i odtwórz aktualizację ceny istniejącego wariantu.">
+  <meta property="og:image" content="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/assets/csv-price-share-pl.png">
+  <meta property="og:image:alt" content="Przykład zmiany ceny regularnej w pliku WooCommerce z 19,90 zł na 24,90 zł.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pl_PL">
+  <link rel="stylesheet" href="../assets/toolkit.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do instrukcji</a>
+  <header class="topbar">
+    <a class="brand" href="../">Veyrelo</a>
+    <nav aria-label="Narzędzia Veyrelo">
+      <a href="../porownanie-cen/">Porównywarka cen</a>
+      <a href="../porownanie-cen/en/" lang="en">English tool</a>
+    </nav>
+  </header>
+  <main class="container" id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <h1 id="page-title">Aktualizacja cen po EAN w WooCommerce</h1>
+      <p class="lead">Jeśli dostawca używa innych SKU niż sklep, porównaj pliki według wspólnego EAN. Do próbnej aktualizacji użyj SKU z eksportu własnego sklepu.</p>
+      <div class="actions">
+        <a class="button" href="../porownanie-cen/#gtin-example">Otwórz przykład EAN</a>
+        <a class="button secondary" href="https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-ean-wariant-2026-12-03">Pobierz pliki i wynik importu</a>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="przygotowanie">
+      <h2 id="przygotowanie">Zacznij od dwóch plików</h2>
+      <ol>
+        <li>Z WooCommerce wyeksportuj istniejące produkty i warianty. Do porównania zachowaj SKU sklepu, cenę regularną i EAN lub GTIN.</li>
+        <li>W cenniku dostawcy zachowaj EAN oraz docelową cenę regularną sprzedaży w PLN, zgodną z ustawieniami podatku w sklepie. Użyj identyfikatorów jako tekstu, żeby zachować zera początkowe.</li>
+        <li>Wybierz dopasowanie <strong>EAN / GTIN</strong>. Przejrzyj duplikaty, niejednoznaczne wartości i kody, których brakuje po jednej stronie. Wyjaśnij je u źródła przed importem.</li>
+        <li>Pobierz próbkę do pięciu zmian. Na kopii testowej WooCommerce zaznacz <strong>Zaktualizuj istniejące produkty</strong> i sprawdź mapowanie kolumn <code>SKU</code> oraz <code>Regular price</code>.</li>
+      </ol>
+      <p>Od WooCommerce 11.2 importer może użyć zmapowanego GTIN, kiedy pola ID i SKU są puste. Jeżeli podasz ID albo SKU, ma ono pierwszeństwo, także wtedy, gdy jest błędne. <a href="https://woocommerce.com/document/product-csv-importer-exporter/#update-existing-products">Dokumentacja WooCommerce</a>.</p>
+    </section>
+    <section class="panel" aria-labelledby="wynik-ean">
+      <h2 id="wynik-ean">Co potwierdził test wariantu</h2>
+      <p>W dwóch fikcyjnych plikach Veyrelo zakwalifikowało jedną cenę do zmiany i skierowało trzy pozycje do wyjaśnienia. Przykładowy numer <code>9521101530001</code> z eksportu sklepu odpowiadał <code>09521101530001</code> u dostawcy.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Wynik testu WooCommerce">
+        <table>
+          <thead><tr><th scope="col">Pole wariantu 000101</th><th scope="col">Przed</th><th scope="col">Po</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Cena regularna</th><td>19,90 zł</td><td>24,90 zł</td></tr>
+            <tr><th scope="row">ID wariantu</th><td>11</td><td>11</td></tr>
+            <tr><th scope="row">ID produktu głównego</th><td>10</td><td>10</td></tr>
+            <tr><th scope="row">Stan magazynowy</th><td>11</td><td>11</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>WooCommerce 11.3.1 zgłosił jedną aktualizację, zero nowych pozycji i zero błędów. Wariant kontrolny i dwa produkty proste zachowały ceny. <a href="https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-ean-wariant-2026-12-03">Zobacz odczyt przed importem i po nim</a>.</p>
+    </section>
+    <section class="panel" aria-labelledby="diagnostyka">
+      <h2 id="diagnostyka">Gdy katalog wymaga ręcznej diagnozy</h2>
+      <p>Opisz platformę, format plików i przykład problemu, np. duplikat EAN obejmujący dwie wielkości opakowania. <a href="../../cloudcode-pilots/#diagnoza-katalogu">Zobacz zakres indywidualnej diagnozy do 10 produktów</a>.</p>
+    </section>
+  </main>
+  <footer>Veyrelo · CloudCode Studio</footer>
+</body>
+</html>
