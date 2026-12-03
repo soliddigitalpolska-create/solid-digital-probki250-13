@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
   <title>Sprawdź duplikaty SKU i EAN przed importem do Base | Veyrelo</title>
   <meta name="description" content="Porównaj SKU i EAN z arkusza oraz eksportu katalogu. Zobacz, które produkty już istnieją, gdzie kody się rozchodzą i które wiersze wymagają wyjaśnienia.">
   <link rel="canonical" href="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/kontrola-identyfikatorow/">
@@ -25,6 +25,7 @@
     <a class="brand" href="../">Veyrelo</a>
     <nav aria-label="Narzędzia Veyrelo">
       <a href="../csv/">Audyt pojedynczego CSV</a>
+      <a href="#film">Przykład w 21 sekund</a>
       <a href="#diagnoza">Zapytaj o diagnozę</a>
     </nav>
   </header>
@@ -72,6 +73,27 @@
         <a id="proba-arkusz" download="przyklad-arkusz.csv" hidden>Pobierz przykładowy arkusz (CSV)</a>
       </div>
       <p class="hint">Przy wielu dopasowaniach raport wskazuje pierwszych 20 linii w katalogu. Jeśli oba kody są nowe, porównanie wskaże kandydata do dodania. Przed importem potwierdź przypisanie kodów i sposób powiązania w magazynie. Poprawna cyfra kontrolna EAN nie potwierdza przydzielenia numeru.</p>
+    </section>
+    <section class="panel" id="film" aria-labelledby="nazwa-filmu">
+      <h2 id="nazwa-filmu">Skąd wiadomo, że kody wskazują różne produkty?</h2>
+      <div class="two-col">
+        <div>
+          <p>W fikcyjnym arkuszu wiersz 4 łączy SKU z jednego produktu z EAN drugiego. Wynik pokazuje obie linie katalogu, żeby można było ustalić właściwe przypisanie.</p>
+          <details>
+            <summary>Transkrypcja filmu bez dźwięku</summary>
+            <ol>
+              <li>W linii 4 arkusza znajdują się SKU <code>BASE-03</code> i EAN <code>9521101530025</code>.</li>
+              <li>EAN prowadzi do produktu <code>BOARD/OAK</code> w linii 3 katalogu. Z kolei SKU prowadzi do linii 4, w której widnieje inny EAN, <code>9521101530032</code>.</li>
+              <li>Próba sześciu wierszy rozpoznaje jeden istniejący produkt, jednego kandydata i cztery wiersze do wyjaśnienia.</li>
+              <li>Porównaj eksport katalogu i arkusz CSV w Veyrelo. Zapisuj kody jako tekst, aby zachować zera początkowe, takie jak w <code>000801</code>.</li>
+            </ol>
+          </details>
+        </div>
+        <video class="proof-video" controls playsinline preload="none" width="1080" height="1920" poster="./base-sku-ean-film-okladka.png" aria-label="Film bez dźwięku o konflikcie identyfikatorów w fikcyjnym katalogu">
+          <source src="./base-sku-ean-film.mp4" type="video/mp4">
+          <a href="./base-sku-ean-film.mp4">Otwórz film MP4</a>
+        </video>
+      </div>
     </section>
     <section class="panel" id="diagnoza" aria-labelledby="nazwa-diagnozy">
       <h2 id="nazwa-diagnozy">Potrzebujesz decyzji dla własnego katalogu?</h2>
