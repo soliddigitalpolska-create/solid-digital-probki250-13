@@ -4,4 +4,5 @@
 @media(max-width:760px){.two-col{grid-template-columns:1fr}.topbar{padding-inline:20px}.container{width:calc(100% - 32px)}.panel,.card{padding:22px}.hero{padding-top:32px}.topbar nav{gap:16px}}
 @media(max-width:420px){.actions{align-items:stretch}.actions>*{flex:1 1 100%}.panel,.card{padding:18px}fieldset{padding:14px}.topbar{gap:12px}.table-wrap{font-size:.8rem}th,td{padding:10px}.hero h1{font-size:2.35rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.proof-video{display:block;width:min(100%,300px);height:auto;justify-self:center;border:1px solid var(--line);border-radius:12px;background:var(--ink)}
 @media print{.topbar,.actions,footer,.skip-link{display:none!important}body{background:#fff}.container{width:100%}.panel,.card{break-inside:avoid}.table-wrap{overflow:visible}a{color:#000}}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Aktualizacja cen po EAN w WooCommerce | Veyrelo</title>
   <meta name="description" content="Dostawca podaje EAN i nie zna SKU sklepu? Porównaj cenniki, sprawdź duplikaty i odtwórz aktualizację ceny istniejącego wariantu WooCommerce.">
   <link rel="canonical" href="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/aktualizacja-cen-po-ean/">
@@ -38,6 +38,7 @@
         <a class="button" href="../porownanie-cen/#gtin-example">Otwórz przykład EAN</a>
         <a class="button secondary" href="https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-ean-wariant-2026-12-03">Pobierz pliki i wynik importu</a>
         <a href="#duplikat-ean">Sprawdź duplikat EAN na trzech plikach</a>
+        <a href="#film-proby">Zobacz krótką próbę</a>
       </div>
     </section>
     <section class="panel" aria-labelledby="przygotowanie">
@@ -86,6 +87,19 @@
       <h2 id="puste-sku-tytul">Puste SKU w pliku może wyczyścić SKU w sklepie</h2>
       <p>W osobnej próbie WooCommerce 11.3.1 zaktualizował cenę po poprawnie zmapowanym GTIN i zapisał puste SKU, kiedy pole SKU było zmapowane, a komórka pusta. Gdy w następnym teście pominięto całą kolumnę SKU, ten sam produkt zachował przywrócone SKU <code>000704</code>.</p>
       <p>Jeśli chcesz aktualizować po GTIN bez zmiany SKU, sprawdź na kopii sklepu mapowanie i odczytaj cenę oraz SKU po imporcie. Próbka z porównywarki Veyrelo aktualizuje po dokładnym SKU odczytanym z eksportu sklepu.</p>
+    </section>
+    <section class="panel" id="film-proby" aria-labelledby="film-proby-tytul">
+      <div class="two-col">
+        <div>
+          <h2 id="film-proby-tytul">Próba importu w 22 sekundy</h2>
+          <p>Wariant <code>000702</code> miał dwie ceny pod wspólnym EAN. Po potwierdzeniu ceny sztuki CSV użył SKU sklepu. Wbudowany importer zmienił cenę z 22,90 zł na 24,90 zł i zachował ID wariantu oraz powiązanie z rodzicem.</p>
+          <a href="#duplikat-ean">Odtwórz tę próbę na trzech plikach</a>
+        </div>
+        <video class="proof-video" controls playsinline preload="none" width="720" height="1280" poster="./woo-gtin-pl-poster.png" aria-label="Próba importu ceny wariantu WooCommerce">
+          <source src="./woo-gtin-pl.mp4" type="video/mp4">
+          <a href="./woo-gtin-pl.mp4">Otwórz film MP4</a>
+        </video>
+      </div>
     </section>
     <section class="panel" aria-labelledby="diagnostyka">
       <h2 id="diagnostyka">Gdy katalog wymaga ręcznej diagnozy</h2>

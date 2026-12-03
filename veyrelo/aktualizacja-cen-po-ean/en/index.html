@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
   <title>WooCommerce price updates with GTIN and store SKUs | Veyrelo</title>
   <meta name="description" content="Reproduce a WooCommerce price update with three sample CSVs. See how a duplicate GTIN holds back a variation and why an empty mapped SKU can clear it.">
   <link rel="canonical" href="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/aktualizacja-cen-po-ean/en/">
@@ -36,6 +36,7 @@
       <div class="actions">
         <a class="button primary" href="../../porownanie-cen/en/#match-key">Open the price comparison</a>
         <a class="button secondary" href="#sample-files">Get the three sample files</a>
+        <a href="#test-video">Watch the test</a>
       </div>
     </section>
     <section class="panel" id="sample-files" aria-labelledby="files-title">
@@ -67,6 +68,19 @@
         </table>
       </div>
       <p>Use a staging store and read the updated SKU and regular price after the import. <a href="https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-woo-sku-gtin-proba-2026-12-03">See the CSV inputs, importer receipts and product snapshots</a>.</p>
+    </section>
+    <section class="panel" id="test-video" aria-labelledby="test-video-title">
+      <div class="two-col">
+        <div>
+          <h2 id="test-video-title">The import test in 22 seconds</h2>
+          <p>Two prices shared a GTIN. Once the supplier confirmed the single-unit price, the update CSV used store SKU <code>000702</code>. WooCommerce changed its price from 22.90 PLN to 24.90 PLN and kept its variation ID and parent link.</p>
+          <a href="#sample-files">Try the same three files</a>
+        </div>
+        <video class="proof-video" controls playsinline preload="none" width="720" height="1280" poster="../woo-gtin-en-poster.png" aria-label="WooCommerce variation price import test">
+          <source src="../woo-gtin-en.mp4" type="video/mp4">
+          <a href="../woo-gtin-en.mp4">Open the MP4 video</a>
+        </video>
+      </div>
     </section>
     <section class="panel" aria-labelledby="review-title">
       <h2 id="review-title">Ask about your own sample</h2>
