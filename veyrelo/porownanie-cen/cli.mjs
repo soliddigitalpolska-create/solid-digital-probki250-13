@@ -1,11 +1,11 @@
-import { open } from 'node:fs/promises';
+import { open, unlink } from 'node:fs/promises';
 import { constants } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { decodeUTF8, LIMITS } from '../csv/logic.js';
 import { buildWooPriceSample, comparePrices } from './logic.js';
 import { getMessages } from './messages.js';
 
-const usage = 'node veyrelo/porownanie-cen/cli.mjs [--match sku|gtin] [--lang pl|en] [--format json|woo-sample] SHOP.csv SUPPLIER.csv';
+const usage = 'node veyrelo/porownanie-cen/cli.mjs [--match sku|gtin] [--lang pl|en] [--format json|woo-sample] [--output FILE] SHOP.csv SUPPLIER.csv';
 
 async function readInput(path, label, messages) {
   let file;
@@ -44,6 +44,7 @@ async function main() {
       match: { type: 'string', default: 'sku' },
       lang: { type: 'string', default: 'pl' },
       format: { type: 'string', default: 'json' },
+      output: { type: 'string' },
     },
   });
   if (values.help) {
@@ -61,13 +62,26 @@ async function main() {
     readInput(positionals[1], messages.supplier, messages),
   ]);
   const result = comparePrices(shop, supplier, values.lang, values.match);
-  if (values.format === 'json') {
-    console.log(JSON.stringify(result, null, 2));
+  const content = values.format === 'json'
+    ? JSON.stringify(result, null, 2) + '\n' : buildWooPriceSample(result);
+  if (!content) throw new Error(messages.noChangedPrices);
+  if (!values.output) {
+    process.stdout.write(content);
     return;
   }
-  const sample = buildWooPriceSample(result);
-  if (!sample) throw new Error(messages.noChangedPrices);
-  process.stdout.write(sample);
+  await writeNewFile(values.output, content);
+}
+
+async function writeNewFile(path, content) {
+  const file = await open(path, 'wx');
+  try {
+    await file.writeFile(content, 'utf8');
+  } catch (error) {
+    await file.close();
+    await unlink(path);
+    throw error;
+  }
+  await file.close();
 }
 
 main().catch(error => {

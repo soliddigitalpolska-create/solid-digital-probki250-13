@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtemp, rmdir, unlink, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rmdir, unlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { createGtinExample } from '../porownanie-cen/logic.js';
@@ -15,12 +15,17 @@ function run(...args) {
   return result;
 }
 
-async function fixture(t, store, supplier) {
+async function fixture(t, store, supplier, extraPath) {
   const directory = await mkdtemp(join(tmpdir(), 'veyrelo-cli-test-'));
   const storePath = join(directory, 'store sample.csv');
   const supplierPath = join(directory, 'supplier sample.csv');
   await Promise.all([writeFile(storePath, store), writeFile(supplierPath, supplier)]);
   t.after(async () => {
+    if (extraPath) {
+      await unlink(join(directory, extraPath)).catch(error => {
+        if (error.code !== 'ENOENT') throw error;
+      });
+    }
     await Promise.all([unlink(storePath), unlink(supplierPath)]);
     await rmdir(directory);
   });
@@ -66,4 +71,19 @@ test('does not output a WooCommerce sample when there are no changes', async t =
   assert.notEqual(result.status, 0);
   assert.equal(result.stdout, '');
   assert.match(result.stderr, /no changed prices/i);
+});
+
+test('writes a new UTF-8 output file safely and never replaces an existing file', async t => {
+  const { shop, supplier } = createGtinExample();
+  const outputName = 'output sample.csv';
+  const paths = await fixture(t, shop, supplier, outputName);
+  const output = join(dirname(paths[0]), outputName);
+  const result = run('--match=gtin', '--format=woo-sample', '--output', output, ...paths);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout, '');
+  assert.equal(await readFile(output, 'utf8'), 'SKU,Regular price\r\n000101,24.90\r\n');
+
+  const repeated = run('--output', output, ...paths);
+  assert.notEqual(repeated.status, 0);
+  assert.equal(await readFile(output, 'utf8'), 'SKU,Regular price\r\n000101,24.90\r\n');
 });

@@ -39,10 +39,10 @@ Z katalogu głównego repozytorium uruchom Node.js 22 lub nowszy. Użyj dwóch p
 
 ```text
 node veyrelo/porownanie-cen/cli.mjs --match gtin eksport-sklepu.csv cennik-dostawcy.csv
-node veyrelo/porownanie-cen/cli.mjs --match gtin --format woo-sample eksport-sklepu.csv cennik-dostawcy.csv
+node veyrelo/porownanie-cen/cli.mjs --match gtin --format woo-sample --output proba-woo.csv eksport-sklepu.csv cennik-dostawcy.csv
 ```
 
-Wynik trafia na standardowe wyjście. `--match sku` jest trybem domyślnym, a `--lang en` włącza angielskie komunikaty. `--format woo-sample` zwraca maksymalnie pięć wierszy zmian. Gdy nie ma zmian, próbka jest pusta, a polecenie zwraca kod błędu. Raport JSON pozostaje dostępny również przy braku zmian.
+Wynik trafia na standardowe wyjście. Opcja `--output` zapisuje nowy plik UTF-8 i chroni istniejące pliki przed nadpisaniem. `--match sku` jest trybem domyślnym, a `--lang en` włącza angielskie komunikaty. `--format woo-sample` zwraca maksymalnie pięć wierszy zmian. Przy braku zmian polecenie kończy się błędem bez pliku próbki. Raport JSON pozostaje dostępny również przy braku zmian.
 
 [Zapis identyfikatorów w GS1](https://ref.gs1.org/standards/genspecs/23.0.0/#page=30) · [Dopasowanie przy aktualizacji produktów w WooCommerce](https://woocommerce.com/document/product-csv-importer-exporter/#update-existing-products)
 
