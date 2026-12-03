@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { comparePrices, createExample } from '../porownanie-cen/logic.js';
+
+const shop = (...rows) => ['SKU,Regular price', ...rows].join('\n');
+const supplier = (...rows) => ['SKU;Target regular price PLN', ...rows].join('\n');
+
+test('powtarza udokumentowany wynik porównania dwóch plików po 3000 wierszy', () => {
+  const example = createExample();
+  const result = comparePrices(example.shop, example.supplier);
+
+  assert.equal(result.shopRecords, 3000);
+  assert.equal(result.supplierRecords, 3000);
+  assert.equal(result.unchanged, 2993);
+  assert.deepEqual(result.changes, [
+    { sku: '000001', oldPrice: '19.90', newPrice: '24.90' },
+    { sku: '000007', oldPrice: '19.90', newPrice: '0.01' },
+  ]);
+  assert.deepEqual(result.exceptions.map(item => item.sku), [
+    '000002', '000003', '000004', '002999', '003000', '099999',
+  ]);
+});
+
+test('nie skleja SKU z zerami i odróżnia cenę zero od pustego pola', () => {
+  const result = comparePrices(shop('007,1.00', '7,1.00', '003,1.00'),
+    supplier('007;0', '7;', '003;1,0'));
+
+  assert.deepEqual(result.changes, [{ sku: '007', oldPrice: '1.00', newPrice: '0.00' }]);
+  assert.equal(result.unchanged, 1);
+  assert.deepEqual(result.exceptions[0], {
+    sku: '7', reason: 'Brak ceny w cenniku dostawcy', shopLines: [3], supplierLines: [3],
+  });
+});
+
+test('wstrzymuje duplikaty, inny zapis SKU, spacje i niejednoznaczne ceny', () => {
+  const result = comparePrices(shop('AB-1,10.00', 'AB-2,10.00', 'AB-3,10.00', 'AB-4,10.00'),
+    supplier('AB-1;12.00', 'ab-1;12.00', 'ab-2;12.00', ' AB-3;12.00', 'AB-4;1,234'));
+
+  assert.deepEqual(result.changes, []);
+  assert.deepEqual(result.exceptions.map(item => item.reason), [
+    'Powtórzony SKU u dostawcy', 'Różny zapis SKU w obu plikach',
+    'Spacje na brzegu SKU', 'Niejednoznaczna cena dostawcy',
+  ]);
+  assert.deepEqual(result.exceptions[0].supplierLines, [2, 3]);
+});
+
+test('rozpoznaje polskie nazwy kolumn i oznacza wiersze z niedozwolonym SKU', () => {
+  const result = comparePrices('SKU;Cena regularna\nBA-1;32,00\n=BA;10,00',
+    'sku\tCena\nBA-1\t30,00');
+
+  assert.deepEqual(result.changes, [{ sku: 'BA-1', oldPrice: '32.00', newPrice: '30.00' }]);
+  assert.deepEqual(result.exceptions[0], {
+    sku: '=BA', reason: 'Niedozwolony lub pusty SKU w eksporcie sklepu',
+    shopLines: [3], supplierLines: [],
+  });
+});
+
+test('odrzuca niekompletny plik, powtórzony nagłówek i przekroczony limit', () => {
+  const valid = supplier('001;20');
+  assert.throws(() => comparePrices('SKU,Nazwa\n001,Przykład', valid),
+    /Eksport sklepu.*kolumny/);
+  assert.throws(() => comparePrices('SKU,Regular price,sku\n001,20,001', valid),
+    /Eksport sklepu.*powtórzone nagłówki/);
+  assert.throws(() => comparePrices(shop(), valid), /Eksport sklepu.*Brak wierszy/);
+
+  const manyRows = Array.from({ length: 3001 }, (_, index) => `${index},20`);
+  assert.throws(() => comparePrices(shop(...manyRows), valid), /Eksport sklepu.*3000/);
+});

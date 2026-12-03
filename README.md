@@ -18,7 +18,7 @@ Veyrelo pomaga sprawdzić dane produktowe przed importem do sklepu. Tester CSV d
 | --- | --- |
 | Znajdź duplikaty SKU, błędne ceny i braki przed importem | [Otwórz tester CSV](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/csv/) i wybierz **Wstaw fikcyjny przykład** |
 | Przygotuj pierwszy plik WooCommerce | [Zobacz próbę importu pięciu produktów](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/maly-import-woocommerce/) i pobierz ZIP z wynikiem |
-| Porównaj ceny dostawcy z cenami WooCommerce | [Obejrzyj próbę na 3 000 SKU](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/aktualizacja-cen-woocommerce/) |
+| Porównaj ceny dostawcy z cenami WooCommerce | [Uruchom przykład na 3 000 wierszy](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/porownanie-cen/) lub [zobacz wynik w WooCommerce](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/aktualizacja-cen-woocommerce/) |
 | Rozstrzygnij duplikaty i konflikty promocji w XML dla Shopera | [Porównaj wynik i pobierz oba fikcyjne XML](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/proba-xml-ceny-shoper/) |
 
 [Dokumentacja i testy Veyrelo](veyrelo/README.md) · [Zapytania o dostosowanie lub wdrożenie przez CloudCode Studio](https://useme.com/pl/roles/contractor/cloudcode-studio,633782/)

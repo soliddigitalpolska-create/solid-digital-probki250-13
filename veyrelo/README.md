@@ -1,6 +1,6 @@
 # Veyrelo — narzędzia w przeglądarce
 
-Trzy statyczne narzędzia: brief projektowy, analiza CSV i kalkulator nakładu pracy. Dane wejściowe są przetwarzane lokalnie. Brak API, zapisu do serwera i analityki. Eksport i ponowne otwarcie plików są ręczne.
+Cztery lokalne narzędzia: brief projektowy, analiza CSV, porównanie cen CSV i kalkulator nakładu pracy. Dane wejściowe są przetwarzane lokalnie. Eksport i ponowne otwarcie plików są ręczne.
 
 Uruchomienie testów: Node.js 22+; z tego katalogu `npm test`. Brak zależności npm. Strony są publikowane przez GitHub Pages.
 
@@ -16,7 +16,9 @@ Kalkulator: wartość uwolnionego czasu nie jest wpływem gotówki ani gwarancj�
 
 Masz dwa cenniki XML? [Przykład Shoper](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/proba-xml-ceny-shoper/) pokazuje, jak sprawdzić okresy promocji i rozpoznać konflikt cen dla tego samego SKU. Możesz pobrać oba pliki i powtórzyć porównanie we własnym narzędziu.
 
-## 25 funkcji
+[Porównanie cen CSV](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/porownanie-cen/) odtwarza próbę dwóch plików po 3 000 wierszy. Analizuje też własne CSV UTF-8 z kolumnami SKU i ceny regularnej. Raport JSON zawiera ceny różniące się między plikami oraz wyjątki z numerami linii. Próba importu WooCommerce jest oddzielnym krokiem.
+
+## Funkcje briefu, podstawowego audytu CSV i kalkulatora
 
 - **B01** Scenariusze briefu: ceny, integracje i raporty
 - **B02** Mierzalne kryteria odbioru
