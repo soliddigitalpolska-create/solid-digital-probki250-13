@@ -68,6 +68,18 @@
         </fieldset>
         <p id="status-proby" class="status" role="status"></p>
       </form>
+      <div id="filtry-podgladu" hidden>
+        <div class="field">
+          <label for="filtr-wynikow">Pokaż w podglądzie</label>
+          <select id="filtr-wynikow" aria-controls="tabela-proby" aria-describedby="opis-filtrow">
+            <option value="all">Wszystkie pozycje</option>
+            <option value="ready">Do akceptacji</option>
+            <option value="review">Do wyjaśnienia</option>
+          </select>
+        </div>
+        <p id="opis-filtrow" class="hint">Pełny raport obejmuje wszystkie pozycje.</p>
+        <p id="status-podgladu" class="status" role="status"></p>
+      </div>
       <div class="table-wrap" id="tabela-proby" tabindex="0" role="region" aria-label="Wynik porównania cenników">
         <table>
           <thead><tr><th scope="col">SKU</th><th scope="col">Cena regularna</th><th scope="col">Cena i okres promocji</th><th scope="col">Decyzja</th></tr></thead>

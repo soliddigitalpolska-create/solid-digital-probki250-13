@@ -1,5 +1,8 @@
 import { parsePrice } from '../csv/logic.js';
 
+const previewLimit = 75;
+const nonReviewStatuses = new Set(['ready', 'expired', 'future', 'no-promotion']);
+
 function isDate(value) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const parsed = new Date(`${value}T00:00:00.000Z`);
@@ -55,4 +58,14 @@ export function comparePromotions(regular, promotions, date) {
       status: getStatus(pricesForSku, promotionsForSku, date),
     };
   });
+}
+
+export function getPromotionPreview(results, filter) {
+  let matches = results;
+  if (filter === 'ready') {
+    matches = results.filter(({ status }) => status === 'ready');
+  } else if (filter === 'review') {
+    matches = results.filter(({ status }) => !nonReviewStatuses.has(status));
+  }
+  return { rows: matches.slice(0, previewLimit), count: matches.length };
 }

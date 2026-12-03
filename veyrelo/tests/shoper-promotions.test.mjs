@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { comparePromotions } from '../proba-xml-ceny-shoper/logic.js';
+import { comparePromotions, getPromotionPreview } from '../proba-xml-ceny-shoper/logic.js';
 
 const start = '2026-12-03';
 const end = '2026-12-10';
@@ -61,4 +61,21 @@ test('cenę zero traktuje jako cenę, a odwrócone daty i brak daty blokują poz
   ], start);
   assert.deepEqual(rows.map(row => row.status), ['ready', 'invalid-promotion', 'invalid-promotion']);
   assert.throws(() => comparePromotions([], [], '2026-02-29'), /datę/);
+});
+
+test('filtry pokazują aktywne decyzje nawet poza pierwszymi 75 pozycjami', () => {
+  const prices = Array.from({ length: 77 }, (_, i) => price(String(i + 1).padStart(6, '0')));
+  const promotions = [
+    promotion('000001', '149.00', '2026-12-01', '2026-12-02'),
+    promotion('000002', '149.00', '2026-12-04', end),
+    promotion('000076'),
+    promotion('000077'),
+    promotion('000077', '139.00'),
+  ];
+  const results = comparePromotions(prices, promotions, start);
+  assert.equal(getPromotionPreview(results, 'all').rows.length, 75);
+  assert.equal(getPromotionPreview(results, 'all').count, 77);
+  assert.deepEqual(getPromotionPreview(results, 'ready'), { rows: [results[75]], count: 1 });
+  assert.deepEqual(getPromotionPreview(results, 'review'), { rows: [results[76]], count: 1 });
+  assert.equal(results.length, 77);
 });

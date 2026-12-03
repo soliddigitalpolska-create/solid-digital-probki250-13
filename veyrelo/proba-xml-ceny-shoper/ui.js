@@ -1,4 +1,4 @@
-import { comparePromotions } from './logic.js';
+import { comparePromotions, getPromotionPreview } from './logic.js';
 import { parsePriceFeed, readPriceFeed } from './feed.js';
 
 const form = document.querySelector('#data-proby');
@@ -10,15 +10,18 @@ const promoFile = document.querySelector('#plik-promocyjny');
 const date = document.querySelector('#dzien-proby');
 const table = document.querySelector('#tabela-proby');
 const rows = document.querySelector('#porownanie-xml');
+const previewControls = document.querySelector('#filtry-podgladu');
+const previewFilter = document.querySelector('#filtr-wynikow');
+const previewFeedback = document.querySelector('#status-podgladu');
 const feedback = document.querySelector('#status-proby');
 const resultTitle = document.querySelector('#nazwa-wyniku');
 const report = document.querySelector('#raport-proby');
 const contactMail = document.querySelector('#mail-xml');
 const contactInfo = document.querySelector('#mail-xml-info');
 const originalMail = contactMail.getAttribute('href');
-const previewLimit = 75;
 const periodLimit = 6;
 let reportUrl;
+let comparisonResults = [];
 const statuses = {
   ready: 'Do akceptacji',
   expired: 'Promocja po terminie',
@@ -40,6 +43,10 @@ function readSample(sourceId, kind) {
 function resetResult() {
   table.hidden = true;
   report.hidden = true;
+  previewControls.hidden = true;
+  previewFilter.value = 'all';
+  previewFeedback.textContent = '';
+  comparisonResults = [];
   if (reportUrl) URL.revokeObjectURL(reportUrl);
   reportUrl = undefined;
   report.removeAttribute('href');
@@ -60,7 +67,7 @@ function formatDate(value) {
 
 function renderRows(results) {
   const fragment = document.createDocumentFragment();
-  for (const result of results.slice(0, previewLimit)) {
+  for (const result of results) {
     const row = document.createElement('tr');
     const sku = document.createElement('th');
     sku.scope = 'row';
@@ -86,6 +93,17 @@ function renderRows(results) {
   rows.replaceChildren(fragment);
 }
 
+function renderPreview() {
+  const { rows: visibleRows, count } = getPromotionPreview(comparisonResults, previewFilter.value);
+  renderRows(visibleRows);
+  table.hidden = visibleRows.length === 0;
+  previewFeedback.textContent = count
+    ? `Pokazano ${visibleRows.length} z ${count} pozycji w wybranym widoku.`
+    : 'Brak pozycji w wybranym widoku.';
+}
+
+previewFilter.addEventListener('change', renderPreview);
+
 form.addEventListener('change', event => {
   resetResult();
   if (event.target === source) {
@@ -109,18 +127,16 @@ form.addEventListener('submit', async event => {
     const promotions = useExample ? readSample('xml-promocyjny', 'promo')
       : await readPriceFeed(promoFile.files[0], 'promo');
     const results = comparePromotions(regular, promotions, selectedDate);
-    renderRows(results);
     resultTitle.textContent = `${useExample ? 'Fikcyjna próbka' : 'Własne pliki'} na ${formatDate(selectedDate)}`;
     const ready = results.filter(({ status }) => status === 'ready').length;
     feedback.textContent = `Do akceptacji: ${ready} z ${results.length} pozycji.`;
-    if (results.length > previewLimit) {
-      feedback.textContent += ` Podgląd pokazuje ${previewLimit} pozycji. Raport zawiera pełną listę.`;
-    }
     const content = JSON.stringify({ currency: 'PLN', date: selectedDate, source: source.value, ready, results }, null, 2);
     reportUrl = URL.createObjectURL(new Blob([content], { type: 'application/json' }));
     report.href = reportUrl;
     report.hidden = false;
-    table.hidden = false;
+    comparisonResults = results;
+    previewControls.hidden = false;
+    renderPreview();
     if (!useExample) {
       const summary = [
         '',
