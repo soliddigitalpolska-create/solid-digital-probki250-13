@@ -1,0 +1,2 @@
+# Preserve the exact bytes recorded by the native importer proof.
+woo-proba-*.csv -text whitespace=cr-at-eol

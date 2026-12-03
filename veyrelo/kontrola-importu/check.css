@@ -1,0 +1,10 @@
+@media (max-width: 700px) {
+  #issue-preview table {
+    min-width: 40rem;
+  }
+}
+
+#issue-preview .table-wrap:focus-visible {
+  outline: 3px solid #b57500;
+  outline-offset: 3px;
+}

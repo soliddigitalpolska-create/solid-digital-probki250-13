@@ -1,6 +1,6 @@
 # Veyrelo — narzędzia w przeglądarce
 
-Cztery lokalne narzędzia: brief projektowy, analiza CSV, porównanie cen CSV i kalkulator nakładu pracy. Dane wejściowe są przetwarzane lokalnie. Eksport i ponowne otwarcie plików są ręczne.
+Narzędzia lokalne Veyrelo obejmują brief projektowy, analizę CSV, porównanie cen CSV, kontrolę cen po imporcie i kalkulator nakładu pracy. Dane wejściowe są przetwarzane lokalnie. Eksport i ponowne otwarcie plików są ręczne.
 
 Uruchomienie testów: Node.js 22+; z tego katalogu `npm test`. Brak zależności npm. Strony są publikowane przez GitHub Pages.
 
@@ -14,6 +14,7 @@ Kalkulator: wartość uwolnionego czasu nie jest wpływem gotówki ani gwarancj�
 - **Po imporcie znikają warianty WooCommerce.** W [raporcie próby importu wariantów](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/przyklad-csv/raport/#wynik-importu) sprawdź relację między polem `Parent` a SKU produktu nadrzędnego. Powtórz próbę na kopii testowej sklepu.
 - **Trzeba porównać cennik dostawcy z cenami sklepu.** W [porównywarce cen](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/porownanie-cen/) wczytaj dwa pliki CSV UTF-8 z cenami regularnymi w PLN. Jeśli dostawca używa własnych SKU, spróbuj po EAN. Narzędzie pokazuje SKU sklepu, zmiany cen i wyjątki z numerami wierszy.
 - **Dostawca daje osobne XML z ceną regularną i promocją.** W [próbie dla Shopera](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/proba-xml-ceny-shoper/#wynik) zmień datę i sprawdź, kiedy sprzeczne promocje wymagają ręcznej decyzji. Możesz wczytać dwa pliki XML UTF-8 w PLN o strukturze jak w pobieranych przykładach i zapisać raport JSON.
+- **Próbny import zakończony.** W [kontroli po imporcie](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/kontrola-importu/) porównaj eksport przed próbą, plik zmian (SKU i cena regularna) oraz nowy eksport z tej samej kopii sklepu. Własne pliki możesz też zastąpić [trzema plikami z próby na pięciu produktach](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/aktualizacja-cen-po-ean/#kontrola-po-imporcie).
 
 [Próba importu pięciu produktów do WooCommerce](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/maly-import-woocommerce/) zawiera ZIP z plikiem wejściowym, plikiem przygotowanym do importu i wynikiem z kopii testowej.
 

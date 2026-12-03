@@ -94,6 +94,17 @@
         <a href="przyklady/proba-sku-raport.html">Otwórz przykładowy raport HTML</a>
       </div>
     </section>
+    <section class="panel" id="kontrola-po-imporcie" aria-labelledby="kontrola-po-imporcie-tytul">
+      <h2 id="kontrola-po-imporcie-tytul">Sprawdź, co faktycznie zmieniło się po imporcie</h2>
+      <p>Wczytaliśmy próbkę z sekcji powyżej do WooCommerce 11.3.1 z zaznaczoną aktualizacją istniejących produktów. Importer zapisał dwie ceny i nie dodał żadnego produktu. Świeży eksport potwierdził 16,50 zł dla <code>000802</code> i 54,90 zł dla <code>BOARD/OAK</code>. Pozostałe trzy ceny się nie zmieniły. ID, typ, SKU, GTIN i pola stanu magazynowego zachowały wartości we wszystkich pięciu wierszach.</p>
+      <p>Pobierz oba natywne eksporty oraz użyty plik zmian. Porównaj je w <a href="../kontrola-importu/">kontroli po imporcie</a>. Dla sprawdzonych kolumn zobaczysz dwie ceny zgodne z planem i zero różnic poza planem.</p>
+      <div class="actions">
+        <a href="przyklady/woo-proba-przed.csv" download>Eksport przed importem</a>
+        <a href="przyklady/woo-proba-plan.csv" download>Plik zmian cen</a>
+        <a href="przyklady/woo-proba-po.csv" download>Eksport po imporcie</a>
+        <a href="przyklady/woo-proba-import.json" download>Wynik natywnego importera</a>
+      </div>
+    </section>
     <section class="panel" id="puste-sku" aria-labelledby="puste-sku-tytul">
       <h2 id="puste-sku-tytul">Puste SKU w pliku może wyczyścić SKU w sklepie</h2>
       <p>W osobnej próbie WooCommerce 11.3.1 zaktualizował cenę po poprawnie zmapowanym GTIN i zapisał puste SKU, kiedy pole SKU było zmapowane, a komórka pusta. Gdy w następnym teście pominięto całą kolumnę SKU, ten sam produkt zachował przywrócone SKU <code>000704</code>.</p>

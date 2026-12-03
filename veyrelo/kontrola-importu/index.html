@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>Kontrola cen po imporcie do WooCommerce | Veyrelo</title>
+  <meta name="description" content="Sprawdź, czy ceny regularne po próbnym imporcie WooCommerce zgadzają się z planem. Porównanie trzech plików CSV odbywa się lokalnie w przeglądarce.">
+  <link rel="canonical" href="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/kontrola-importu/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Veyrelo">
+  <meta property="og:title" content="Kontrola cen po imporcie do WooCommerce">
+  <meta property="og:description" content="Porównaj eksport przed aktualizacją, plan zmian cen i eksport po imporcie. Pliki są czytane lokalnie.">
+  <meta property="og:url" content="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/kontrola-importu/">
+  <meta property="og:locale" content="pl_PL">
+  <link rel="stylesheet" href="../assets/toolkit.css">
+  <link rel="stylesheet" href="./check.css">
+  <script type="module" src="./ui.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do kontroli importu</a>
+  <header class="topbar">
+    <a class="brand" href="../">Veyrelo</a>
+    <nav aria-label="Narzędzia Veyrelo">
+      <a href="../porownanie-cen/">Porównanie cen</a>
+      <a href="../aktualizacja-cen-po-ean/">Instrukcja próby w WooCommerce</a>
+    </nav>
+  </header>
+  <main class="container" id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <h1 id="page-title">Sprawdź ceny po imporcie do WooCommerce</h1>
+      <p class="lead">Porównaj eksport sprzed próby, plan aktualizacji cen i świeży eksport po imporcie. Sprawdzisz, czy ceny zgadzają się z planem oraz czy zmieniły się inne pola w tych plikach.</p>
+      <div class="actions">
+        <button id="example-ok" class="button secondary" type="button" disabled>Pokaż zgodny przykład</button>
+        <button id="example-drift" class="button secondary" type="button" disabled>Pokaż przykład z różnicami</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="file-title">
+      <h2 id="file-title">Sprawdź własne pliki CSV</h2>
+      <p id="file-guide">Przed i po imporcie użyj natywnego eksportera na tej samej kopii sklepu. W obu eksportach wybierz te same produkty i kolumny. Dla wariantów wybierz produkty nadrzędne i upewnij się, że plik zawiera docelowe wiersze wariantów.</p>
+      <p>Wybierz <code>ID</code>, <code>Type</code>, <code>SKU</code> i <code>Regular price</code>. Dodaj <code>GTIN, UPC, EAN, or ISBN</code>, <code>Parent</code>, <code>Stock</code> i <code>In stock?</code>, jeśli chcesz sprawdzić te pola. Użyj nazw kolumn z eksportera i zachowaj zera na początku identyfikatorów.</p>
+      <p id="file-limits" class="muted">Pliki CSV w UTF-8, maksymalnie 2 MiB każdy. Pliki są odczytywane w tej karcie. Pobierany raport zawiera szczegóły różnic z plików.</p>
+      <p>Możesz odtworzyć wynik na <a href="../aktualizacja-cen-po-ean/#kontrola-po-imporcie">trzech plikach z naszej próby WooCommerce</a>.</p>
+      <form id="file-form">
+        <fieldset id="file-controls" aria-describedby="file-guide file-limits" disabled>
+          <legend>Eksporty i plan cen</legend>
+          <div class="field">
+            <label for="before-file">Eksport przed importem</label>
+            <input id="before-file" type="file" accept=".csv,text/csv" required>
+          </div>
+          <div class="field">
+            <label for="plan-file">Plan aktualizacji cen</label>
+            <input id="plan-file" type="file" accept=".csv,text/csv" aria-describedby="plan-format" required>
+            <small id="plan-format">Użyj pliku aktualizacji z dwiema kolumnami <code>SKU</code> i <code>Regular price</code>.</small>
+          </div>
+          <div class="field">
+            <label for="after-file">Eksport po imporcie</label>
+            <input id="after-file" type="file" accept=".csv,text/csv" required>
+          </div>
+          <button type="submit" class="button primary">Sprawdź wynik importu</button>
+        </fieldset>
+      </form>
+      <noscript>Włącz JavaScript, aby porównać pliki lokalnie w przeglądarce.</noscript>
+      <p id="progress" class="status" role="status" aria-atomic="true"></p>
+    </section>
+
+    <section id="result" class="panel result" aria-labelledby="result-title" hidden>
+      <h2 id="result-title" tabindex="-1">Wynik kontroli</h2>
+      <p id="verdict" class="notice"></p>
+      <p id="summary"></p>
+      <p>Sprawdzone kolumny to <span id="checked-fields"></span>. Wynik obejmuje wiersze i kolumny z odczytanych eksportów.</p>
+      <div id="issue-preview" hidden>
+        <h3 id="issues-title">Różnice i pozycje do wyjaśnienia</h3>
+        <p id="preview-limit" class="muted" hidden></p>
+        <div class="table-wrap" role="region" aria-labelledby="issues-title" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Produkt</th>
+                <th scope="col">Różnica</th>
+                <th scope="col">Pole</th>
+                <th scope="col">Oczekiwano</th>
+                <th scope="col">Odczytano</th>
+                <th scope="col">Linie plików</th>
+              </tr>
+            </thead>
+            <tbody id="issues"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="actions">
+        <a id="report" class="button secondary" download="veyrelo-kontrola-importu.json">Pobierz pełny raport JSON</a>
+      </div>
+    </section>
+  </main>
+  <footer><p>Veyrelo</p></footer>
+</body>
+</html>
