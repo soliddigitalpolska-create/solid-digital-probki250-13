@@ -1,4 +1,4 @@
-import { comparePromotions, getPromotionPreview } from './logic.js';
+import { comparePromotions, getPromotionPreview } from './logic.js?v=sku-preview-1';
 import { parsePriceFeed, readPriceFeed } from './feed.js';
 
 const form = document.querySelector('#data-proby');
@@ -46,7 +46,7 @@ function resetResult() {
   report.hidden = true;
   previewControls.hidden = true;
   previewFilter.value = 'all';
-  previewSearch.value = '';
+  if (previewSearch) previewSearch.value = '';
   previewFeedback.textContent = '';
   comparisonResults = [];
   if (reportUrl) URL.revokeObjectURL(reportUrl);
@@ -96,7 +96,7 @@ function renderRows(results) {
 }
 
 function renderPreview() {
-  const { rows: visibleRows, count } = getPromotionPreview(comparisonResults, previewFilter.value, previewSearch.value);
+  const { rows: visibleRows, count } = getPromotionPreview(comparisonResults, previewFilter.value, previewSearch?.value);
   renderRows(visibleRows);
   table.hidden = visibleRows.length === 0;
   previewFeedback.textContent = count
@@ -105,7 +105,7 @@ function renderPreview() {
 }
 
 previewFilter.addEventListener('change', renderPreview);
-previewSearch.addEventListener('input', renderPreview);
+previewSearch?.addEventListener('input', renderPreview);
 
 form.addEventListener('change', event => {
   resetResult();
