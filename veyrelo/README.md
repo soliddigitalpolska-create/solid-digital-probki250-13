@@ -8,15 +8,18 @@ CSV: wybrane reguły kontroli danych; to nie jest certyfikacja ani pełna walida
 
 Kalkulator: wartość uwolnionego czasu nie jest wpływem gotówki ani gwarancją oszczędności. Wyniki zależą od podanych założeń.
 
-## Zacznij od próbki
+## Co sprawdzić przed importem
 
-1. Otwórz [tester CSV](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/csv/) i kliknij **Wstaw fikcyjny przykład**.
-2. Przejrzyj mapowanie kolumn i wynik audytu. Raport JSON wskazuje regułę oraz numer rekordu do sprawdzenia.
-3. Porównaj wynik z [próbą importu pięciu produktów do WooCommerce](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/maly-import-woocommerce/). ZIP zawiera próbkę, CSV przygotowany do importu i wynik kontroli na kopii testowej.
+- **Importer odrzuca wiersze lub rozpoznaje złą cenę.** W [audytorze CSV](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/csv/) wczytaj plik UTF-8 albo wstaw fikcyjny przykład. Raport JSON wskazuje regułę i numer rekordu.
+- **Po imporcie znikają warianty WooCommerce.** W [raporcie próby importu wariantów](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/przyklad-csv/raport/#wynik-importu) sprawdź relację między polem `Parent` a SKU produktu nadrzędnego. Powtórz próbę na kopii testowej sklepu.
+- **Trzeba porównać cennik dostawcy z cenami sklepu.** W [porównywarce cen](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/porownanie-cen/) wczytaj dwa pliki CSV UTF-8 z kolumnami SKU i ceny regularnej w PLN lub uruchom próbę po 3 000 wierszy. Raport JSON wskazuje różnice cen i wyjątki z numerami wierszy.
+- **Dostawca daje osobne XML z ceną regularną i promocją.** W [próbie dla Shopera](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/proba-xml-ceny-shoper/#wynik) zmień datę i sprawdź, kiedy sprzeczne promocje wymagają ręcznej decyzji. Oba przykładowe pliki można pobrać.
 
-Masz dwa cenniki XML? [Przykład Shoper](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/proba-xml-ceny-shoper/) pokazuje, jak sprawdzić okresy promocji i rozpoznać konflikt cen dla tego samego SKU. Możesz pobrać oba pliki i powtórzyć porównanie we własnym narzędziu.
+[Próba importu pięciu produktów do WooCommerce](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/maly-import-woocommerce/) zawiera ZIP z plikiem wejściowym, plikiem przygotowanym do importu i wynikiem z kopii testowej.
 
-[Porównanie cen CSV](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/porownanie-cen/) odtwarza próbę dwóch plików po 3 000 wierszy. Analizuje też własne CSV UTF-8 z kolumnami SKU i ceny regularnej. Raport JSON zawiera ceny różniące się między plikami oraz wyjątki z numerami linii. Próba importu WooCommerce jest oddzielnym krokiem.
+[Diagnoza katalogu](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/cloudcode-pilots/#diagnoza-katalogu) obejmuje dwa pliki CSV lub XML i próbkę do 10 produktów. Wstępna cena to **150 zł netto**, a termin to **jeden dzień roboczy** od otrzymania próbki i uzgodnienia zakresu. Do pierwszego zapytania wystarczą platforma, format plików i opis problemu.
+
+**English** · [Compare prices by SKU](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/porownanie-cen/en/) in two UTF-8 CSV files. The comparison works in your browser and supports Polish zloty (PLN). Try the built-in example, then download the differences and exceptions as JSON.
 
 ## Funkcje briefu, podstawowego audytu CSV i kalkulatora
 

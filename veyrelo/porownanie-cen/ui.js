@@ -1,6 +1,7 @@
 import { decodeUTF8, LIMITS } from '../csv/logic.js';
 import { comparePrices, createExample } from './logic.js';
 import { createInquiry } from './inquiry.js';
+import { getMessages } from './messages.js';
 
 const exampleButton = document.querySelector('#example');
 const form = document.querySelector('#file-form');
@@ -20,7 +21,9 @@ const inquiry = document.querySelector('#inquiry-draft');
 const inquiryCopy = document.querySelector('#inquiry-copy');
 const inquiryStatus = document.querySelector('#inquiry-status');
 const previewLimit = 20;
-const number = new Intl.NumberFormat('pl-PL');
+const language = document.documentElement.lang;
+const messages = getMessages(language);
+const number = new Intl.NumberFormat(language === 'en' ? 'en-GB' : 'pl-PL');
 let reportUrl;
 
 function resetResult() {
@@ -61,32 +64,37 @@ function previewLines(lines) {
 function showResult(result, label, example) {
   const { changes, exceptions, unchanged, shopRecords, supplierRecords } = result;
   heading.textContent = label;
-  summary.textContent = `Eksport sklepu: ${number.format(shopRecords)}. Cennik dostawcy: ${number.format(supplierRecords)}. Do zmiany: ${number.format(changes.length)}. Bez zmiany: ${number.format(unchanged)}. Do wyjaśnienia: ${number.format(exceptions.length)}.`;
+  summary.textContent = [
+    [messages.shop, shopRecords], [messages.supplier, supplierRecords],
+    [messages.change, changes.length], [messages.unchanged, unchanged],
+    [messages.exceptions, exceptions.length],
+  ].map(([name, count]) => `${name}: ${number.format(count)}.`).join(' ');
   if (changes.length > previewLimit || exceptions.length > previewLimit) {
-    summary.textContent += ` Podgląd pokazuje do ${previewLimit} pozycji z każdej listy. Raport JSON zawiera pełny wynik.`;
+    summary.textContent += ` ${messages.previewLimit(previewLimit)}`;
   }
   changePreview.hidden = !changes.length;
   exceptionPreview.hidden = !exceptions.length;
   fillRows(changeRows, changes.slice(0, previewLimit).map(({ sku, oldPrice, newPrice }) =>
-    [sku, `${oldPrice.replace('.', ',')} zł`, `${newPrice.replace('.', ',')} zł`]));
+    [sku, messages.displayPrice(oldPrice), messages.displayPrice(newPrice)]));
   fillRows(exceptionRows, exceptions.slice(0, previewLimit)
     .map(({ sku, reason, shopLines, supplierLines }) =>
       [sku.length > 100 ? `${sku.slice(0, 100)}…` : sku, reason,
         previewLines(shopLines), previewLines(supplierLines)]));
   reportUrl = URL.createObjectURL(new Blob([JSON.stringify(result, null, 2)], { type: 'application/json' }));
   report.href = reportUrl;
-  inquiry.value = createInquiry(example ? undefined : result);
+  inquiry.value = createInquiry(example ? undefined : result, language);
   resultPanel.hidden = false;
   heading.focus();
 }
 
 async function readFile(file, label) {
-  if (!file) throw new Error(`Wybierz plik. ${label}.`);
-  if (file.size > LIMITS.bytes) throw new Error(`${label}: plik przekracza 2 MiB.`);
+  if (!file) throw new Error(`${messages.missingFile} ${label}.`);
+  if (file.size > LIMITS.bytes) throw new Error(`${label}: ${messages.fileTooLarge}`);
   try {
     return decodeUTF8(await file.arrayBuffer());
   } catch (error) {
-    throw new Error(`${label}: ${error.message}`, { cause: error });
+    const description = language === 'en' ? messages.decodeError : error.message;
+    throw new Error(`${label}: ${description}`, { cause: error });
   }
 }
 
@@ -94,11 +102,11 @@ async function runComparison(readInputs, label, example = false) {
   resetResult();
   fileControls.disabled = true;
   exampleButton.disabled = true;
-  progress.textContent = 'Porównuję ceny…';
+  progress.textContent = messages.loading;
   try {
     const { shop, supplier } = await readInputs();
-    showResult(comparePrices(shop, supplier), label, example);
-    progress.textContent = 'Porównanie gotowe.';
+    showResult(comparePrices(shop, supplier, language), label, example);
+    progress.textContent = messages.ready;
   } catch (error) {
     progress.classList.add('error');
     progress.textContent = error.message;
@@ -110,7 +118,7 @@ async function runComparison(readInputs, label, example = false) {
 
 exampleButton.addEventListener('click', () => {
   form.reset();
-  void runComparison(createExample, 'Wynik fikcyjnego przykładu', true);
+  void runComparison(createExample, messages.exampleResult, true);
 });
 
 inquiry.addEventListener('input', () => {
@@ -122,12 +130,12 @@ inquiryCopy.addEventListener('click', async () => {
   if (!draft) return;
   try {
     await navigator.clipboard.writeText(draft);
-    if (inquiry.value.trim() === draft) inquiryStatus.textContent = 'Skopiowano zapytanie.';
+    if (inquiry.value.trim() === draft) inquiryStatus.textContent = messages.copied;
   } catch {
     if (inquiry.value.trim() !== draft) return;
     inquiry.focus();
     inquiry.select();
-    inquiryStatus.textContent = 'Tekst zaznaczono. Użyj polecenia Kopiuj.';
+    inquiryStatus.textContent = messages.copyFallback;
   }
 });
 
@@ -135,9 +143,9 @@ form.addEventListener('change', resetResult);
 form.addEventListener('submit', event => {
   event.preventDefault();
   void runComparison(async () => ({
-    shop: await readFile(shopFile.files[0], 'Eksport sklepu'),
-    supplier: await readFile(supplierFile.files[0], 'Cennik dostawcy'),
-  }), 'Wynik porównania plików');
+    shop: await readFile(shopFile.files[0], messages.shop),
+    supplier: await readFile(supplierFile.files[0], messages.supplier),
+  }), messages.actualResult);
 });
 
 fileControls.disabled = false;

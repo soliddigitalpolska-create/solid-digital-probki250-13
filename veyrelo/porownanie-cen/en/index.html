@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>Compare Prices in Two CSV Files by SKU | Veyrelo</title>
+  <meta name="description" content="Compare regular prices by SKU across two CSV files. Review duplicates, missing rows, and ambiguous prices locally in your browser.">
+  <link rel="canonical" href="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/porownanie-cen/en/">
+  <link rel="alternate" hreflang="en" href="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/porownanie-cen/en/">
+  <link rel="alternate" hreflang="pl" href="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/porownanie-cen/">
+  <link rel="stylesheet" href="../../assets/toolkit.css">
+  <script type="module" src="../ui.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the comparison</a>
+  <header class="topbar">
+    <a class="brand" href="../../">Veyrelo</a>
+    <nav aria-label="Veyrelo tools">
+      <a href="../../csv/">CSV audit (Polish)</a>
+      <a href="../../aktualizacja-cen-woocommerce/#proba">WooCommerce test results (Polish)</a>
+      <a href="../" hreflang="pl" lang="pl">Polski</a>
+    </nav>
+  </header>
+  <main id="main" class="container">
+    <section class="hero" aria-labelledby="page-title">
+      <h1 id="page-title">Compare prices by SKU</h1>
+      <p class="lead">See which prices differ between your supplier’s price list and your store export. Review rows with duplicate SKUs, missing values, or ambiguous prices.</p>
+      <button id="example" class="button primary" type="button" disabled>Try the 3,000-row example</button>
+    </section>
+
+    <section class="panel" aria-labelledby="input-title">
+      <h2 id="input-title">Compare your own files</h2>
+      <p id="file-guide">Use two UTF-8 CSV files with an SKU column and one regular price column, for example “Regular price”. Enter prices in Polish zloty (PLN) without a currency symbol. Each file can contain up to 3,000 rows and be up to 2 MiB. The files are read locally in your browser.</p>
+      <form id="file-form">
+        <fieldset id="file-controls" aria-describedby="file-guide" disabled>
+          <legend>CSV files</legend>
+          <div class="two-col">
+            <div class="field">
+              <label for="shop-file">Store export</label>
+              <input id="shop-file" type="file" accept=".csv,text/csv" required>
+            </div>
+            <div class="field">
+              <label for="supplier-file">Supplier price list</label>
+              <input id="supplier-file" type="file" accept=".csv,text/csv" required>
+            </div>
+          </div>
+          <button class="button" type="submit">Compare files</button>
+        </fieldset>
+      </form>
+      <noscript>Enable JavaScript to compare files in your browser.</noscript>
+      <p id="progress" class="status" role="status"></p>
+    </section>
+
+    <section id="result" class="panel result" aria-labelledby="result-title" hidden>
+      <h2 id="result-title" tabindex="-1">Comparison results</h2>
+      <p id="summary"></p>
+      <div id="change-preview" hidden>
+        <h3>Prices to update</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">SKU</th><th scope="col">Store price</th><th scope="col">Supplier price</th></tr></thead>
+            <tbody id="changes"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="exception-preview" hidden>
+        <h3>Items to review</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">SKU</th><th scope="col">Reason</th><th scope="col">Store export lines</th><th scope="col">Price list lines</th></tr></thead>
+            <tbody id="exceptions"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="actions">
+        <a id="report" class="button secondary" download="veyrelo-price-comparison.json">Download the full JSON report</a>
+        <a href="../../aktualizacja-cen-woocommerce/">See the import preparation service (Polish)</a>
+        <a href="../../../cloudcode-pilots/#diagnoza-katalogu">Ask about a review of up to 10 products (Polish, quotes in PLN)</a>
+      </div>
+      <details>
+        <summary>Draft a message to CloudCode Studio</summary>
+        <p>Add a short description, then copy it into your conversation. The draft uses only summary counts from your files.</p>
+        <label for="inquiry-draft">Message draft</label>
+        <textarea id="inquiry-draft" rows="9"></textarea>
+        <div class="actions">
+          <button id="inquiry-copy" class="button secondary" type="button">Copy message</button>
+          <a href="https://m.me/1105477275979475">Open CloudCode Studio on Messenger</a>
+        </div>
+        <p id="inquiry-status" class="status" role="status"></p>
+      </details>
+    </section>
+  </main>
+  <footer>
+    <p>Veyrelo · CloudCode Studio</p>
+    <a href="https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/tree/main/veyrelo">Documentation and tests on GitHub (Polish)</a>
+  </footer>
+</body>
+</html>

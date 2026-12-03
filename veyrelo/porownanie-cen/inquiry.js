@@ -1,24 +1,51 @@
-export function createInquiry(result) {
-  const lines = [
-    'Dzień dobry, proszę o wycenę diagnozy cenników przed importem do sklepu.',
-    '',
-    'Platforma sklepu:',
-    'Co chcę sprawdzić:',
-    'Termin:',
-  ];
+const prompts = {
+  pl: {
+    greeting: 'Dzień dobry, proszę o wycenę diagnozy cenników przed importem do sklepu.',
+    platform: 'Platforma sklepu:',
+    problem: 'Co chcę sprawdzić:',
+    deadline: 'Termin:',
+    count: 'Liczba pozycji w katalogu:',
+    summary: 'Podsumowanie z lokalnego porównania Veyrelo',
+    shop: 'Eksport sklepu',
+    supplier: 'Cennik dostawcy',
+    rows: 'wierszy',
+    changes: 'Ceny do zmiany',
+    exceptions: 'Pozycje do wyjaśnienia',
+    next: 'Proszę o informację, jak przygotować próbkę do wyceny.',
+  },
+  en: {
+    greeting: 'Hello, I would like a quote for reviewing two price lists before importing them into my store.',
+    platform: 'Store platform:',
+    problem: 'What I need checked:',
+    deadline: 'Deadline:',
+    count: 'Products in the catalog:',
+    summary: 'Summary from the local Veyrelo comparison',
+    shop: 'Store export',
+    supplier: 'Supplier price list',
+    rows: 'rows',
+    changes: 'Prices to update',
+    exceptions: 'Items needing review',
+    next: 'Please let me know how to prepare a sample for the quote.',
+  },
+};
+
+export function createInquiry(result, language) {
+  const { greeting, platform, problem, deadline, count, summary,
+    shop, supplier, rows, changes, exceptions, next } = language === 'en' ? prompts.en : prompts.pl;
+  const lines = [greeting, '', platform, problem, deadline];
 
   if (result) {
     lines.push(
       '',
-      'Podsumowanie z lokalnego porównania Veyrelo',
-      `Eksport sklepu: ${result.shopRecords} wierszy`,
-      `Cennik dostawcy: ${result.supplierRecords} wierszy`,
-      `Ceny do zmiany: ${result.changes.length}`,
-      `Pozycje do wyjaśnienia: ${result.exceptions.length}`,
+      summary,
+      `${shop}: ${result.shopRecords} ${rows}`,
+      `${supplier}: ${result.supplierRecords} ${rows}`,
+      `${changes}: ${result.changes.length}`,
+      `${exceptions}: ${result.exceptions.length}`,
     );
   } else {
-    lines.push('Liczba pozycji w katalogu:');
+    lines.push(count);
   }
-  lines.push('', 'Proszę o informację, jak przygotować próbkę do wyceny.');
+  lines.push('', next);
   return lines.join('\n');
 }
