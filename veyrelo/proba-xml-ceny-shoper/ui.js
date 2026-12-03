@@ -12,6 +12,7 @@ const table = document.querySelector('#tabela-proby');
 const rows = document.querySelector('#porownanie-xml');
 const previewControls = document.querySelector('#filtry-podgladu');
 const previewFilter = document.querySelector('#filtr-wynikow');
+const previewSearch = document.querySelector('#szukaj-sku');
 const previewFeedback = document.querySelector('#status-podgladu');
 const feedback = document.querySelector('#status-proby');
 const resultTitle = document.querySelector('#nazwa-wyniku');
@@ -45,6 +46,7 @@ function resetResult() {
   report.hidden = true;
   previewControls.hidden = true;
   previewFilter.value = 'all';
+  previewSearch.value = '';
   previewFeedback.textContent = '';
   comparisonResults = [];
   if (reportUrl) URL.revokeObjectURL(reportUrl);
@@ -94,7 +96,7 @@ function renderRows(results) {
 }
 
 function renderPreview() {
-  const { rows: visibleRows, count } = getPromotionPreview(comparisonResults, previewFilter.value);
+  const { rows: visibleRows, count } = getPromotionPreview(comparisonResults, previewFilter.value, previewSearch.value);
   renderRows(visibleRows);
   table.hidden = visibleRows.length === 0;
   previewFeedback.textContent = count
@@ -103,6 +105,7 @@ function renderPreview() {
 }
 
 previewFilter.addEventListener('change', renderPreview);
+previewSearch.addEventListener('input', renderPreview);
 
 form.addEventListener('change', event => {
   resetResult();

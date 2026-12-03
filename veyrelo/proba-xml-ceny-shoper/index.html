@@ -69,13 +69,19 @@
         <p id="status-proby" class="status" role="status"></p>
       </form>
       <div id="filtry-podgladu" hidden>
-        <div class="field">
-          <label for="filtr-wynikow">Pokaż w podglądzie</label>
-          <select id="filtr-wynikow" aria-controls="tabela-proby" aria-describedby="opis-filtrow">
-            <option value="all">Wszystkie pozycje</option>
-            <option value="ready">Do akceptacji</option>
-            <option value="review">Do wyjaśnienia</option>
-          </select>
+        <div class="two-col">
+          <div class="field">
+            <label for="filtr-wynikow">Pokaż w podglądzie</label>
+            <select id="filtr-wynikow" aria-controls="tabela-proby" aria-describedby="opis-filtrow">
+              <option value="all">Wszystkie pozycje</option>
+              <option value="ready">Do akceptacji</option>
+              <option value="review">Do wyjaśnienia</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="szukaj-sku">Szukaj po SKU</label>
+            <input id="szukaj-sku" type="search" maxlength="100" spellcheck="false" autocomplete="off" aria-controls="tabela-proby" aria-describedby="opis-filtrow">
+          </div>
         </div>
         <p id="opis-filtrow" class="hint">Pełny raport obejmuje wszystkie pozycje.</p>
         <p id="status-podgladu" class="status" role="status"></p>

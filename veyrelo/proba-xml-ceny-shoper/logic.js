@@ -60,12 +60,14 @@ export function comparePromotions(regular, promotions, date) {
   });
 }
 
-export function getPromotionPreview(results, filter) {
+export function getPromotionPreview(results, filter, search = '') {
   let matches = results;
   if (filter === 'ready') {
     matches = results.filter(({ status }) => status === 'ready');
   } else if (filter === 'review') {
     matches = results.filter(({ status }) => !nonReviewStatuses.has(status));
   }
+  const query = search.trim().toLowerCase();
+  if (query) matches = matches.filter(({ sku }) => sku.toLowerCase().includes(query));
   return { rows: matches.slice(0, previewLimit), count: matches.length };
 }

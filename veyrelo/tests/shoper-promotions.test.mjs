@@ -79,3 +79,14 @@ test('filtry pokazują aktywne decyzje nawet poza pierwszymi 75 pozycjami', () =
   assert.deepEqual(getPromotionPreview(results, 'review'), { rows: [results[76]], count: 1 });
   assert.equal(results.length, 77);
 });
+
+test('wyszukiwanie SKU działa przed limitem i łączy się z filtrem decyzji', () => {
+  const prices = Array.from({ length: 76 }, (_, i) => price(`DEMO-${String(i + 1).padStart(6, '0')}`));
+  const results = comparePromotions(prices, [promotion('DEMO-000076')], start);
+
+  assert.deepEqual(getPromotionPreview(results, 'all', ' demo-000076 '), { rows: [results[75]], count: 1 });
+  assert.deepEqual(getPromotionPreview(results, 'ready', '000076'), { rows: [results[75]], count: 1 });
+  assert.deepEqual(getPromotionPreview(results, 'review', '000076'), { rows: [], count: 0 });
+  assert.deepEqual(getPromotionPreview(results, 'all', 'missing'), { rows: [], count: 0 });
+  assert.equal(results.length, 76);
+});
