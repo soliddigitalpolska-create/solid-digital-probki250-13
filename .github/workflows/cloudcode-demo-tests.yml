@@ -1,0 +1,38 @@
+name: CloudCode demo tests
+
+'on':
+  push:
+    branches: [main]
+    paths:
+      - 'cloudcode-pilots/checkout-reconcile-20261122/**'
+      - 'cloudcode-pilots/promo-rules-20261122/**'
+      - '.github/workflows/cloudcode-demo-tests.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'cloudcode-pilots/checkout-reconcile-20261122/**'
+      - 'cloudcode-pilots/promo-rules-20261122/**'
+      - '.github/workflows/cloudcode-demo-tests.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out the demos
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            cloudcode-pilots/checkout-reconcile-20261122
+            cloudcode-pilots/promo-rules-20261122
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Test checkout and promotion rules
+        run: node --test cloudcode-pilots/checkout-reconcile-20261122/test.mjs cloudcode-pilots/promo-rules-20261122/test.mjs
