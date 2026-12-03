@@ -32,6 +32,8 @@ Skrócony kod UPC-E podaj w pełnym zapisie GTIN-12. Osiem cyfr może oznaczać 
 
 Przy dopasowaniu po SKU, jeśli każdy plik ma jedną kolumnę EAN / GTIN, różne poprawne kody dla wspólnego SKU trafiają do wyjaśnienia. Przykład to ten sam kod magazynowy dla sztuki i dla kartonu. Jeśli plik podaje walutę w kolumnie `Currency` lub `Waluta`, jawna waluta inna niż PLN również trafia do wyjaśnienia.
 
+Dodaj do eksportu WooCommerce `Sale price` albo `Cena promocyjna`, żeby porównywarka mogła odłożyć zmianę, która mogłaby wyczyścić zapisaną promocję. [Próba w WooCommerce 11.3.1](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/aktualizacja-cen-woocommerce/#promocja-a-cena-regularna) pokazuje zachowanie przy nowej cenie regularnej wyższej od 79 zł, równej 79 zł i niższej.
+
 [Pobierz dwa fikcyjne cenniki, próbkę CSV i wynik importu w WooCommerce](https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-ean-wariant-2026-12-03). Test zaktualizował wariant `000101` i potwierdził jego ID, relację z produktem głównym oraz stan magazynowy.
 
 [Instrukcja aktualizacji cen WooCommerce po EAN](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/aktualizacja-cen-po-ean/) pokazuje przygotowanie obu plików oraz kroki próbnej aktualizacji.

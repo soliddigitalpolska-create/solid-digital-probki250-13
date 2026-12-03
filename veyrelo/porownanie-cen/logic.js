@@ -1,5 +1,5 @@
 import { detectDelimiter, getDeclaredDelimiter, parseCSV, parsePrice, validateGTIN } from '../csv/logic.js?v=price-checks-1';
-import { getMessages } from './messages.js?v=price-checks-1';
+import { getMessages } from './messages.js?v=price-checks-2';
 
 const rowLimit = 3000;
 const priceHeaders = new Set(['regular price', 'target regular price pln', 'cena regularna', 'cena']);
@@ -9,6 +9,7 @@ const gtinHeaders = new Set([
   ...gtin8Headers,
 ]);
 const currencyHeaders = new Set(['currency', 'currency code', 'waluta', 'kod waluty']);
+const salePriceHeaders = new Set(['sale price', 'cena promocyjna']);
 const validSku = /^[A-Za-z0-9][A-Za-z0-9_./-]{0,99}$/;
 
 function columnNames(headers) {
@@ -87,6 +88,7 @@ function readPriceRows(text, label, messages, isStore) {
   const gtinIndexes = findColumns(names, gtinHeaders);
   const gtinIndex = gtinIndexes.length === 1 ? gtinIndexes[0] : -1;
   const currencyIndexes = findColumns(names, currencyHeaders);
+  const salePriceIndexes = isStore ? findColumns(names, salePriceHeaders) : [];
 
   const rows = new Map();
   const exceptions = [];
@@ -107,6 +109,7 @@ function readPriceRows(text, label, messages, isStore) {
       line, sku, padded: sku !== rawSku, price: values[priceIndexes[0]].trim(),
       gtinKey: gtinIndex === -1 ? '' : getGtinIdentifier(values[gtinIndex].trim(), names[gtinIndex]).key,
       otherCurrency: hasOtherCurrency(values, currencyIndexes),
+      salePrices: salePriceIndexes.map(index => values[index].trim()),
     });
   }
   return { rows, exceptions, recordCount: records.length };
@@ -123,6 +126,7 @@ function readGtinPriceRows(text, label, messages, isStore) {
   const gtinIndex = gtinIndexes[0];
   const gtinHeader = names[gtinIndex];
   const currencyIndexes = findColumns(names, currencyHeaders);
+  const salePriceIndexes = isStore ? findColumns(names, salePriceHeaders) : [];
 
   const rows = new Map();
   const skuCounts = new Map();
@@ -152,6 +156,7 @@ function readGtinPriceRows(text, label, messages, isStore) {
     addRow(rows, key, {
       line, sku, gtin, padded: sku !== rawSku, price: values[priceIndexes[0]].trim(),
       otherCurrency: hasOtherCurrency(values, currencyIndexes),
+      salePrices: salePriceIndexes.map(index => values[index].trim()),
     });
   }
   return { rows, skuCounts, exceptions, recordCount: records.length };
@@ -197,6 +202,14 @@ function priceError(shop, supplier, oldPrice, newPrice, messages) {
   if (newPrice.error === 'empty') return messages.emptySupplierPrice;
   if (newPrice.error === 'PRICE_AMBIGUOUS') return messages.ambiguousSupplierPrice;
   if (newPrice.error) return messages.invalidSupplierPrice;
+  if (oldPrice.amount === newPrice.amount) return null;
+  const nextCents = BigInt(newPrice.amount.replace('.', ''));
+  for (const storedPrice of shop.salePrices) {
+    if (!storedPrice) continue;
+    const sale = readPrice(storedPrice);
+    if (sale.error) return messages.invalidStoredSalePrice;
+    if (BigInt(sale.amount.replace('.', '')) >= nextCents) return messages.risksClearingSalePrice;
+  }
   return null;
 }
 

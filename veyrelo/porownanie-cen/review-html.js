@@ -11,7 +11,7 @@ const labels = {
     storeLines: 'Wiersze eksportu',
     supplierLines: 'Wiersze cennika',
     method: 'Dopasowanie po',
-    usage: 'Raport służy do sprawdzenia wyniku. Do próbnego importu użyj osobnej próbki CSV z porównywarki.',
+    usage: 'Wynik obejmuje ceny regularne w dostarczonych plikach. Do próbnego importu użyj osobnej próbki CSV, a zapisane zmiany sprawdź w świeżym eksporcie sklepu.',
     empty: 'W sprawdzonych plikach nie ma zmian cen ani pozycji do wyjaśnienia.',
   },
   en: {
@@ -24,7 +24,7 @@ const labels = {
     storeLines: 'Store export lines',
     supplierLines: 'Price list lines',
     method: 'Matched by',
-    usage: 'Use this report to review the results. For a test import, download the separate CSV sample from the comparison page.',
+    usage: 'This report covers regular prices in the files provided. Use the separate CSV sample for a test import, then verify recorded changes in a fresh store export.',
     empty: 'There are no price changes or items to review in these files.',
   },
 };

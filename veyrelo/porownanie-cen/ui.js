@@ -1,8 +1,8 @@
 import { decodeUTF8, LIMITS } from '../csv/logic.js?v=price-checks-1';
-import { buildWooPriceSample, comparePrices, createExample, createGtinExample } from './logic.js?v=price-checks-1';
+import { buildWooPriceSample, comparePrices, createExample, createGtinExample } from './logic.js?v=price-checks-2';
 import { createInquiry } from './inquiry.js';
-import { getMessages } from './messages.js?v=price-checks-1';
-import { buildPriceReviewHtml } from './review-html.js';
+import { getMessages } from './messages.js?v=price-checks-2';
+import { buildPriceReviewHtml } from './review-html.js?v=price-checks-2';
 
 const exampleButton = document.querySelector('#example');
 const gtinExampleButton = document.querySelector('#gtin-example');

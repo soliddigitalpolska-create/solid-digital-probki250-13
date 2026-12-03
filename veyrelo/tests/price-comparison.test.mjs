@@ -108,3 +108,38 @@ test('wstrzymuje jawne waluty inne niż PLN przed eksportem ceny', () => {
     ]);
   }
 });
+
+test('odkłada obniżkę, która mogłaby usunąć zapisaną cenę promocyjną', () => {
+  const stock = [
+    'SKU;EAN;Cena regularna;Cena promocyjna;Date sale price ends',
+    'ABOVE;9521101530001;100,00;79,00;2026-12-10',
+    'EQUAL;9521101530018;100,00;79,00;2026-12-10',
+    'BELOW;9521101530025;100,00;79,00;2026-12-10',
+    'EXPIRED;9521101530032;100,00;79,00;2026-11-29',
+    'NO-SALE;9521101530049;100,00;;',
+    'AMBIGUOUS;9521101530056;100,00;1,234;2026-12-10',
+  ].join('\n');
+  const incoming = [
+    'SKU;EAN;Regular price', 'ABOVE;9521101530001;120.00', 'EQUAL;9521101530018;79.00',
+    'BELOW;9521101530025;75.00', 'EXPIRED;9521101530032;75.00', 'NO-SALE;9521101530049;75.00',
+    'AMBIGUOUS;9521101530056;75.00',
+  ].join('\n');
+  for (const matchBy of ['sku', 'gtin']) {
+    const result = comparePrices(stock, incoming, 'en', matchBy);
+    assert.deepEqual(result.changes.map(({ sku }) => sku).sort(), ['ABOVE', 'NO-SALE']);
+    assert.deepEqual(result.exceptions.map(({ sku, reason }) => [sku, reason]).sort(), [
+      ['AMBIGUOUS', 'The stored sale price needs review'],
+      ['BELOW', 'The new regular price could clear the stored sale price'],
+      ['EQUAL', 'The new regular price could clear the stored sale price'],
+      ['EXPIRED', 'The new regular price could clear the stored sale price'],
+    ]);
+    assert.doesNotMatch(buildWooPriceSample(result), /EQUAL|BELOW|EXPIRED|AMBIGUOUS/);
+  }
+});
+
+test('pozostawia bez zmiany cenę równą cenie aktualnej nawet przy zapisanej promocji', () => {
+  const result = comparePrices('SKU,Regular price,Sale price\nKEEP,79.90,80.00', supplier('KEEP;79,90'));
+  assert.equal(result.unchanged, 1);
+  assert.deepEqual(result.changes, []);
+  assert.deepEqual(result.exceptions, []);
+});

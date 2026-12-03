@@ -57,6 +57,28 @@
       </div>
     </section>
 
+    <section id="promocja-a-cena-regularna" class="panel" aria-labelledby="promocja-tytul">
+      <h2 id="promocja-tytul">Czy zmiana ceny regularnej może wyłączyć promocję?</h2>
+      <p>W próbie WooCommerce 11.3.1 wczytaliśmy wyłącznie SKU i nową cenę regularną. Produkty miały przed próbą zapisaną cenę promocyjną 79 zł i regularną 100 zł.</p>
+      <div class="table-wrap" role="region" aria-labelledby="promocja-tytul" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Nowa regularna</th><th scope="col">Zapisana promocyjna</th><th scope="col">Cena sprzedaży w trakcie promocji</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">120 zł</th><td>79 zł</td><td>79 zł, promocja trwa</td></tr>
+            <tr><th scope="row">79 zł</th><td>Puste pole</td><td>79 zł, promocja wyłączona</td></tr>
+            <tr><th scope="row">75 zł</th><td>Puste pole</td><td>75 zł, promocja wyłączona</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Obniżka do 75 zł wyczyściła także cenę zapisaną dla promocji przyszłej i wygasłej. Daty pozostały w eksporcie. Jeśli chcesz zachować promocję, dodaj kolumnę <code>Sale price</code> do eksportu sklepu. Porównywarka odłoży zmianę do wyjaśnienia, gdy nowa regularna będzie równa zapisanej promocyjnej lub od niej niższa.</p>
+      <p>Odtwórz test na plikach z fikcyjnego sklepu w <a href="../kontrola-importu/">kontroli po imporcie</a>. Zobaczysz pięć zapisanych cen regularnych i cztery nieplanowane zmiany w polu ceny promocyjnej.</p>
+      <div class="actions">
+        <a href="../aktualizacja-cen-po-ean/przyklady/woo-promocja-przed.csv" download>Eksport przed importem</a>
+        <a href="../aktualizacja-cen-po-ean/przyklady/woo-promocja-plan.csv" download>Plik zmian cen</a>
+        <a href="../aktualizacja-cen-po-ean/przyklady/woo-promocja-po.csv" download>Eksport po imporcie</a>
+        <a href="../aktualizacja-cen-po-ean/przyklady/woo-promocja-import.json" download>Wynik natywnego importera</a>
+      </div>
+    </section>
     <section id="kontakt" class="panel" aria-labelledby="kontakt-tytul">
       <h2 id="kontakt-tytul">Zapytaj o wycenę</h2>
       <p>W pierwszej wiadomości podaj liczbę SKU, format cennika i oczekiwany termin. Napisz też, czy masz eksport WooCommerce z kolumnami SKU i cena regularna.</p>

@@ -1,0 +1,24 @@
+{
+    "woocommerce": "11.3.1",
+    "importer": "WC_Product_CSV_Importer",
+    "update_existing": true,
+    "input_sha256": "d775e9bdb48cd3a0fb6e2f89d6a42f541a54c0ea98befc83b3515bd5439bd21e",
+    "native_mapping": {
+        "SKU": "sku",
+        "Regular price": "regular_price"
+    },
+    "native_counts": {
+        "imported": 0,
+        "imported_variations": 0,
+        "failed": 0,
+        "updated": 5,
+        "skipped": 0
+    },
+    "updated_ids": [
+        10,
+        11,
+        12,
+        13,
+        14
+    ]
+}
