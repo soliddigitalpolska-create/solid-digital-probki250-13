@@ -1,7 +1,7 @@
 import { parsePrice } from '../csv/logic.js';
 
 const previewLimit = 75;
-const nonReviewStatuses = new Set(['ready', 'expired', 'future', 'no-promotion']);
+const inactiveStatuses = new Set(['expired', 'future', 'no-promotion']);
 
 function isDate(value) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -60,12 +60,21 @@ export function comparePromotions(regular, promotions, date) {
   });
 }
 
+function statusGroup(status) {
+  if (status === 'ready') return 'ready';
+  return inactiveStatuses.has(status) ? 'inactive' : 'review';
+}
+
+export function summarizePromotions(results) {
+  const counts = { ready: 0, review: 0, inactive: 0 };
+  for (const { status } of results) counts[statusGroup(status)]++;
+  return counts;
+}
+
 export function getPromotionPreview(results, filter, search = '') {
   let matches = results;
-  if (filter === 'ready') {
-    matches = results.filter(({ status }) => status === 'ready');
-  } else if (filter === 'review') {
-    matches = results.filter(({ status }) => !nonReviewStatuses.has(status));
+  if (filter === 'ready' || filter === 'review' || filter === 'inactive') {
+    matches = results.filter(({ status }) => statusGroup(status) === filter);
   }
   const query = search.trim().toLowerCase();
   if (query) matches = matches.filter(({ sku }) => sku.toLowerCase().includes(query));

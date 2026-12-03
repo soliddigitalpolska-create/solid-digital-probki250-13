@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { comparePromotions, getPromotionPreview } from '../proba-xml-ceny-shoper/logic.js';
+import { comparePromotions, getPromotionPreview, summarizePromotions } from '../proba-xml-ceny-shoper/logic.js';
 
 const start = '2026-12-03';
 const end = '2026-12-10';
@@ -77,6 +77,9 @@ test('filtry pokazują aktywne decyzje nawet poza pierwszymi 75 pozycjami', () =
   assert.equal(getPromotionPreview(results, 'all').count, 77);
   assert.deepEqual(getPromotionPreview(results, 'ready'), { rows: [results[75]], count: 1 });
   assert.deepEqual(getPromotionPreview(results, 'review'), { rows: [results[76]], count: 1 });
+  assert.deepEqual(getPromotionPreview(results, 'inactive'), { rows: results.slice(0, 75), count: 75 });
+  assert.deepEqual(getPromotionPreview(results, 'inactive', '000076'), { rows: [], count: 0 });
+  assert.deepEqual(summarizePromotions(results), { ready: 1, review: 1, inactive: 75 });
   assert.equal(results.length, 77);
 });
 

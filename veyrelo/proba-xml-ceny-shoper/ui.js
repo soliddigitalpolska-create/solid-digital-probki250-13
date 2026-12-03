@@ -1,4 +1,4 @@
-import { comparePromotions, getPromotionPreview } from './logic.js?v=sku-preview-1';
+import { comparePromotions, getPromotionPreview, summarizePromotions } from './logic.js?v=status-summary-1';
 import { parsePriceFeed, readPriceFeed } from './feed.js';
 
 const form = document.querySelector('#data-proby');
@@ -131,8 +131,9 @@ form.addEventListener('submit', async event => {
       : await readPriceFeed(promoFile.files[0], 'promo');
     const results = comparePromotions(regular, promotions, selectedDate);
     resultTitle.textContent = `${useExample ? 'Fikcyjna próbka' : 'Własne pliki'} na ${formatDate(selectedDate)}`;
-    const ready = results.filter(({ status }) => status === 'ready').length;
-    feedback.textContent = `Do akceptacji: ${ready} z ${results.length} pozycji.`;
+    const { ready, review, inactive } = summarizePromotions(results);
+    const summaryText = `Sprawdzono ${results.length} pozycji. Do akceptacji ${ready}, do wyjaśnienia ${review}, bez aktywnej promocji ${inactive}.`;
+    feedback.textContent = summaryText;
     const content = JSON.stringify({ currency: 'PLN', date: selectedDate, source: source.value, ready, results }, null, 2);
     reportUrl = URL.createObjectURL(new Blob([content], { type: 'application/json' }));
     report.href = reportUrl;
@@ -146,7 +147,7 @@ form.addEventListener('submit', async event => {
         `Data porównania: ${formatDate(selectedDate)}`,
         `Cennik regularny: ${regular.length} wpisów`,
         `Cennik promocyjny: ${promotions.length} wpisów`,
-        `Do akceptacji: ${ready} z ${results.length} pozycji`,
+        summaryText,
       ].join('\r\n');
       contactMail.href = originalMail + encodeURIComponent(summary);
       contactInfo.hidden = false;

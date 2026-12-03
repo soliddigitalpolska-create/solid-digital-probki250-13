@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="Próba Shoper na fikcyjnych danych. SKU 000106 ma konflikt cen 3 grudnia i jedną aktywną promocję 9 grudnia.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../assets/toolkit.css">
-  <script type="module" src="./ui.js?v=sku-preview-1"></script>
+  <script type="module" src="./ui.js?v=status-summary-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Przejdź do treści</a>
@@ -34,8 +34,8 @@
       <div class="actions"><a class="button" href="#kontakt">Zapytaj o diagnozę cenników</a></div>
     </section>
     <section class="panel" id="wynik" aria-labelledby="nazwa-wyniku">
-      <h2 id="nazwa-wyniku">Dwie z ośmiu pozycji do akceptacji</h2>
-      <p>Pierwszy i ostatni dzień promocji należą do okresu obowiązywania. Porównanie XML działa lokalnie i daje listę do weryfikacji przed aktualizacją sklepu.</p>
+      <h2 id="nazwa-wyniku">Fikcyjna próbka na 03.12.2026</h2>
+      <p>Pierwszy i ostatni dzień promocji należą do okresu obowiązywania. Porównanie XML działa lokalnie i daje raport do weryfikacji. Wdrożenie zmian w Shoper jest osobnym etapem.</p>
       <form id="data-proby" hidden>
         <fieldset id="pola-proby">
           <legend>Zakres porównania</legend>
@@ -48,7 +48,7 @@
           </div>
           <fieldset id="pliki-proby" aria-describedby="format-xml" hidden disabled>
             <legend>Własne pliki</legend>
-            <p id="format-xml">Użyj dwóch XML UTF-8 w PLN o strukturze jak w pobieranych przykładach. Limit to 2 MiB i 3&nbsp;000 wpisów na plik. Raport służy do sprawdzenia przed importem do sklepu.</p>
+            <p id="format-xml">Przygotuj dwa pliki XML UTF-8 w PLN o strukturze z pobieranych przykładów. Limit to 2 MiB i 3&nbsp;000 wpisów na plik.</p>
             <div class="two-col">
               <div class="field">
                 <label for="plik-regularny">Plik z cenami regularnymi</label>
@@ -66,8 +66,8 @@
           </div>
           <button class="button secondary" type="submit">Przelicz wynik na wybrany dzień</button>
         </fieldset>
-        <p id="status-proby" class="status" role="status"></p>
       </form>
+      <p id="status-proby" class="status" role="status">Sprawdzono 8 pozycji. Do akceptacji 2, do wyjaśnienia 3, bez aktywnej promocji 3.</p>
       <div id="filtry-podgladu" hidden>
         <div class="two-col">
           <div class="field">
@@ -76,6 +76,7 @@
               <option value="all">Wszystkie pozycje</option>
               <option value="ready">Do akceptacji</option>
               <option value="review">Do wyjaśnienia</option>
+              <option value="inactive">Bez aktywnej promocji</option>
             </select>
           </div>
           <div class="field">
