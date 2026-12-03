@@ -2,6 +2,7 @@ import { auditWooVariantParents, detectWooVariantColumns, wooProductType } from 
 
 export const LIMITS = Object.freeze({ bytes: 2097152, records: 5000, columns: 50, cells: 100000, field: 10000 });
 const DELIMITERS = [',', ';', '\t'];
+const separatorHintPattern = /^\uFEFF?sep=([,;\t])(?:\r\n|[\r\n])/i;
 const FIELDS = ['sku', 'name', 'price', 'gtin', 'url'];
 const LABELS = {sku:'SKU',name:'Nazwa',price:'Cena',gtin:'GTIN',url:'URL'};
 
@@ -19,10 +20,9 @@ export function parseCSV(source, delimiter) {
   if (typeof source !== 'string') throw new Error('CSV musi być tekstem.');
   checkSize(source);
   if (!DELIMITERS.includes(delimiter)) throw new Error('Nieobsługiwany separator CSV.');
-  const withoutBom = source.replace(/^\uFEFF/, '');
-  const separatorHint = withoutBom.match(/^sep=([,;\t])(?:\r\n|[\r\n])/i);
+  const separatorHint = source.match(separatorHintPattern);
   if (separatorHint && separatorHint[1] !== delimiter) throw new Error('Wskazany separator nie zgadza się z pierwszym wierszem sep=.');
-  const text = separatorHint ? withoutBom.slice(separatorHint[0].length) : withoutBom;
+  const text = separatorHint ? source.slice(separatorHint[0].length) : source.replace(/^\uFEFF/, '');
   if (!text.trim()) throw new Error('Dane CSV są puste.');
   const rows = [];
   let line = separatorHint ? 2 : 1;
@@ -80,6 +80,10 @@ export function parseCSV(source, delimiter) {
   if (state === 'quoted') fail('Niezamknięty cudzysłów');
   if (field.length || values.length || state !== 'start') pushRow();
   return { headers: rows[0].values, records: rows.slice(1), delimiter };
+}
+
+export function getDeclaredDelimiter(text) {
+  return text.match(separatorHintPattern)?.[1];
 }
 
 export function detectDelimiter(text) {

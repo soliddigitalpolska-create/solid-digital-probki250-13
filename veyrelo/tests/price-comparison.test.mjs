@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { comparePrices, createExample } from '../porownanie-cen/logic.js';
+import { buildWooPriceSample, comparePrices, createExample } from '../porownanie-cen/logic.js';
 
 const shop = (...rows) => ['SKU,Regular price', ...rows].join('\n');
 const supplier = (...rows) => ['SKU;Target regular price PLN', ...rows].join('\n');
@@ -65,4 +65,46 @@ test('odrzuca niekompletny plik, powtórzony nagłówek i przekroczony limit', (
 
   const manyRows = Array.from({ length: 3001 }, (_, index) => `${index},20`);
   assert.throws(() => comparePrices(shop(...manyRows), valid), /Eksport sklepu.*3000/);
+});
+
+test('wstrzymuje wspólny SKU z innym potwierdzonym GTIN i zachowuje zgodne zapisy', () => {
+  const stock = 'SKU,"GTIN, UPC, EAN, or ISBN",Regular price\n000101,9521101530001,49.90\n000102,9521101530018,50.00\n000103,,51.00';
+  const incoming = 'SKU;EAN;Regular price\n000101;9521101530018;649.90\n000102;09521101530018;52.00\n000103;96385074;53.00';
+  const result = comparePrices(stock, incoming);
+
+  assert.deepEqual(result.changes.map(({ sku }) => sku), ['000102', '000103']);
+  assert.deepEqual(result.exceptions, [{
+    sku: '000101', reason: 'Wspólny SKU ma różne EAN / GTIN w obu plikach',
+    shopLines: [2], supplierLines: [2],
+  }]);
+  assert.doesNotMatch(buildWooPriceSample(result), /000101|649\.90/);
+});
+
+test('zachowuje ukośnik w SKU sklepu w obu trybach dopasowania', () => {
+  const stock = 'SKU,GTIN,Regular price\nBOARD/OAK,9521101530001,49.90';
+  const incoming = 'SKU;EAN;Regular price\nBOARD/OAK;9521101530001;54.90';
+  for (const matchBy of ['sku', 'gtin']) {
+    const result = comparePrices(stock, incoming, 'en', matchBy);
+    assert.deepEqual(result.exceptions, []);
+    assert.match(buildWooPriceSample(result), /^BOARD\/OAK,54\.90\r?$/m);
+  }
+});
+
+test('wskazuje fizyczną linię uszkodzonego wiersza przy zadeklarowanym separatorze', () => {
+  const malformed = '\uFEFFsep=,\r\nSKU,Regular price,Name\r\n000101,49.90,Board\r\n000102,59.90';
+  for (const [language, message] of [['pl', /Eksport sklepu.*linii 4/], ['en', /Store export.*line 4/]]) {
+    assert.throws(() => comparePrices(malformed, supplier('000101;54.90'), language), message);
+  }
+});
+
+test('wstrzymuje jawne waluty inne niż PLN przed eksportem ceny', () => {
+  const stock = 'SKU,GTIN,Regular price,Currency\n000101,9521101530001,49.90,PLN\n000102,9521101530018,50.00,EUR\n000103,9521101530025,60.00,pln';
+  const incoming = 'SKU;EAN;Regular price;Waluta\n000101;9521101530001;54.90;EUR\n000102;9521101530018;55.00;PLN\n000103;9521101530025;65.00;PLN';
+  for (const matchBy of ['sku', 'gtin']) {
+    const result = comparePrices(stock, incoming, 'en', matchBy);
+    assert.deepEqual(result.changes.map(({ sku }) => sku), ['000103']);
+    assert.deepEqual(result.exceptions.map(({ sku, reason }) => [sku, reason]), [
+      ['000101', 'The supplier currency is not PLN'], ['000102', 'The store currency is not PLN'],
+    ]);
+  }
 });

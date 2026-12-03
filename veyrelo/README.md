@@ -19,7 +19,7 @@ Kalkulator: wartość uwolnionego czasu nie jest wpływem gotówki ani gwarancj�
 
 [Diagnoza katalogu](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/cloudcode-pilots/#diagnoza-katalogu) obejmuje dwa pliki CSV lub XML i próbkę do 10 produktów. Wstępna cena to **150 zł netto**, a termin to **jeden dzień roboczy** od otrzymania próbki i uzgodnienia zakresu. Do pierwszego zapytania wystarczą platforma, format plików i opis problemu.
 
-**English** · [Compare prices by SKU or GTIN](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/porownanie-cen/en/) in two UTF-8 CSV files. The comparison works in your browser and supports Polish zloty (PLN). Try the built-in examples, then download the differences and exceptions as JSON.
+**English** · [Compare prices by SKU or GTIN](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/porownanie-cen/en/) in two UTF-8 CSV files. The comparison works in your browser and supports Polish zloty (PLN). Try the built-in examples, then download the differences and exceptions as HTML or JSON.
 
 ### Dopasowanie po EAN
 
@@ -28,6 +28,8 @@ Kalkulator: wartość uwolnionego czasu nie jest wpływem gotówki ani gwarancj�
 3. Rozstrzygnij duplikaty EAN, powtórzone SKU i rozbieżności przed aktualizacją. Pobierz pełny raport JSON albo próbkę WooCommerce z maksymalnie pięcioma zmienionymi cenami. Próbka zawiera kolumny `SKU` i `Regular price`. Przetestuj aktualizację istniejących produktów na kopii sklepu.
 
 Skrócony kod UPC-E podaj w pełnym zapisie GTIN-12. Osiem cyfr może oznaczać także EAN-8. Gdy źródło potwierdza ten format, użyj nagłówka `EAN-8` lub `GTIN-8`.
+
+Przy dopasowaniu po SKU, jeśli każdy plik ma jedną kolumnę EAN / GTIN, różne poprawne kody dla wspólnego SKU trafiają do wyjaśnienia. Przykład to ten sam kod magazynowy dla sztuki i dla kartonu. Jeśli plik podaje walutę w kolumnie `Currency` lub `Waluta`, jawna waluta inna niż PLN również trafia do wyjaśnienia.
 
 [Pobierz dwa fikcyjne cenniki, próbkę CSV i wynik importu w WooCommerce](https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-ean-wariant-2026-12-03). Test zaktualizował wariant `000101` i potwierdził jego ID, relację z produktem głównym oraz stan magazynowy.
 

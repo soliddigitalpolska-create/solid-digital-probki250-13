@@ -1,5 +1,5 @@
-import { detectDelimiter, parseCSV, parsePrice, validateGTIN } from '../csv/logic.js';
-import { getMessages } from './messages.js';
+import { detectDelimiter, getDeclaredDelimiter, parseCSV, parsePrice, validateGTIN } from '../csv/logic.js?v=price-checks-1';
+import { getMessages } from './messages.js?v=price-checks-1';
 
 const rowLimit = 3000;
 const priceHeaders = new Set(['regular price', 'target regular price pln', 'cena regularna', 'cena']);
@@ -8,7 +8,8 @@ const gtinHeaders = new Set([
   'gtin', 'ean', 'upc', 'gtin, upc, ean, or isbn', 'gtin, upc, ean lub isbn',
   ...gtin8Headers,
 ]);
-const validSku = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$/;
+const currencyHeaders = new Set(['currency', 'currency code', 'waluta', 'kod waluty']);
+const validSku = /^[A-Za-z0-9][A-Za-z0-9_./-]{0,99}$/;
 
 function columnNames(headers) {
   return headers.map(header => header.trim().toLowerCase());
@@ -19,24 +20,25 @@ function findColumns(names, accepted) {
 }
 
 function readTable(text, label, messages, matchByGtin = false, isStore = false) {
-  let detected;
-  try {
-    detected = detectDelimiter(text);
-  } catch (error) {
-    throw new Error(`${label}: ${messages.separator}`, { cause: error });
-  }
   let table;
-  if (detected.delimiter) {
-    table = parseCSV(text, detected.delimiter);
-  } else if (detected.ambiguous) {
-    const matches = detected.candidates.map(candidate => parseCSV(text, candidate)).filter(({ headers }) => {
-      const names = columnNames(headers);
-      return new Set(names).size === names.length
-        && ((matchByGtin && !isStore) || names.includes('sku'))
-        && (!matchByGtin || findColumns(names, gtinHeaders).length === 1)
-        && findColumns(names, priceHeaders).length === 1;
-    });
-    if (matches.length === 1) table = matches[0];
+  try {
+    const declared = getDeclaredDelimiter(text);
+    const { delimiter, candidates } = declared ? { delimiter: declared } : detectDelimiter(text);
+    if (delimiter) {
+      table = parseCSV(text, delimiter);
+    } else {
+      const matches = candidates.map(candidate => parseCSV(text, candidate)).filter(({ headers }) => {
+        const names = columnNames(headers);
+        return new Set(names).size === names.length
+          && ((matchByGtin && !isStore) || names.includes('sku'))
+          && (!matchByGtin || findColumns(names, gtinHeaders).length === 1)
+          && findColumns(names, priceHeaders).length === 1;
+      });
+      if (matches.length === 1) table = matches[0];
+    }
+  } catch (error) {
+    const message = error.code === 'CSV_STRUCTURE' ? messages.invalidStructure(error.line) : messages.separator;
+    throw new Error(`${label}: ${message}`, { cause: error });
   }
   if (!table) throw new Error(`${label}: ${messages.separator}`);
   const { headers, records } = table;
@@ -59,6 +61,22 @@ function addRow(rows, key, row) {
   rows.set(key, matches);
 }
 
+function getGtinIdentifier(value, header) {
+  // UPC-E is a compressed GTIN-12. Its printed digits can pass an EAN-8 checksum.
+  const isGtin8 = gtin8Headers.has(header);
+  const ambiguousUpc = /^\d{8}$/.test(value) && (header === 'upc' || (/^[01]/.test(value) && !isGtin8));
+  const valid = !ambiguousUpc && (!isGtin8 || value.length === 8)
+    && validateGTIN(value).valid && !/^0+$/.test(value);
+  return { key: valid ? value.padStart(14, '0') : '', ambiguousUpc };
+}
+
+function hasOtherCurrency(values, indexes) {
+  return indexes.some(index => {
+    const currency = values[index].trim().toUpperCase();
+    return currency && currency !== 'PLN';
+  });
+}
+
 function readPriceRows(text, label, messages, isStore) {
   const { names, records, priceIndexes } = readTable(text, label, messages);
   const skuIndex = names.indexOf('sku');
@@ -66,6 +84,9 @@ function readPriceRows(text, label, messages, isStore) {
     throw new Error(`${label}: ${messages.requiredColumns}`);
   }
   checkRecordCount(records, label, messages);
+  const gtinIndexes = findColumns(names, gtinHeaders);
+  const gtinIndex = gtinIndexes.length === 1 ? gtinIndexes[0] : -1;
+  const currencyIndexes = findColumns(names, currencyHeaders);
 
   const rows = new Map();
   const exceptions = [];
@@ -84,6 +105,8 @@ function readPriceRows(text, label, messages, isStore) {
 
     addRow(rows, sku.toLowerCase(), {
       line, sku, padded: sku !== rawSku, price: values[priceIndexes[0]].trim(),
+      gtinKey: gtinIndex === -1 ? '' : getGtinIdentifier(values[gtinIndex].trim(), names[gtinIndex]).key,
+      otherCurrency: hasOtherCurrency(values, currencyIndexes),
     });
   }
   return { rows, exceptions, recordCount: records.length };
@@ -99,7 +122,7 @@ function readGtinPriceRows(text, label, messages, isStore) {
   checkRecordCount(records, label, messages);
   const gtinIndex = gtinIndexes[0];
   const gtinHeader = names[gtinIndex];
-  const gtin8Column = gtin8Headers.has(gtinHeader);
+  const currencyIndexes = findColumns(names, currencyHeaders);
 
   const rows = new Map();
   const skuCounts = new Map();
@@ -113,11 +136,8 @@ function readGtinPriceRows(text, label, messages, isStore) {
       skuCounts.set(skuKey, (skuCounts.get(skuKey) ?? 0) + 1);
     }
 
-    // UPC-E is a compressed GTIN-12. Its printed digits can pass an EAN-8 checksum.
-    const ambiguousUpc = /^\d{8}$/.test(gtin)
-      && (gtinHeader === 'upc' || (/^[01]/.test(gtin) && !gtin8Column));
-    if (ambiguousUpc || !validateGTIN(gtin).valid || /^0+$/.test(gtin)
-        || (gtin8Column && gtin.length !== 8)) {
+    const { key, ambiguousUpc } = getGtinIdentifier(gtin, gtinHeader);
+    if (!key) {
       exceptions.push({
         sku,
         gtin,
@@ -129,8 +149,9 @@ function readGtinPriceRows(text, label, messages, isStore) {
       continue;
     }
 
-    addRow(rows, gtin.padStart(14, '0'), {
+    addRow(rows, key, {
       line, sku, gtin, padded: sku !== rawSku, price: values[priceIndexes[0]].trim(),
+      otherCurrency: hasOtherCurrency(values, currencyIndexes),
     });
   }
   return { rows, skuCounts, exceptions, recordCount: records.length };
@@ -153,6 +174,7 @@ function skuMatchError(shopRows, supplierRows, messages) {
   if (!shop) return messages.onlySupplier;
   if (!supplier) return messages.missingSupplier;
   if (shop.sku !== supplier.sku) return messages.differentSku;
+  if (shop.gtinKey && supplier.gtinKey && shop.gtinKey !== supplier.gtinKey) return messages.conflictingGtin;
   return null;
 }
 
@@ -168,7 +190,9 @@ function gtinMatchError(shopRows, supplierRows, messages, skuCounts) {
   return null;
 }
 
-function priceError(oldPrice, newPrice, messages) {
+function priceError(shop, supplier, oldPrice, newPrice, messages) {
+  if (shop.otherCurrency) return messages.shopCurrency;
+  if (supplier.otherCurrency) return messages.supplierCurrency;
   if (oldPrice.error) return messages.invalidStorePrice;
   if (newPrice.error === 'empty') return messages.emptySupplierPrice;
   if (newPrice.error === 'PRICE_AMBIGUOUS') return messages.ambiguousSupplierPrice;
@@ -202,7 +226,7 @@ export function comparePrices(shopText, supplierText, language, matchBy = 'sku')
     const matchError = matchByGtin
       ? gtinMatchError(shopRows, supplierRows, messages, shop.skuCounts)
       : skuMatchError(shopRows, supplierRows, messages);
-    const reason = matchError ?? priceError(oldPrice, newPrice, messages);
+    const reason = matchError ?? priceError(shopRows[0], supplierRows[0], oldPrice, newPrice, messages);
 
     if (reason) {
       const shopLines = shopRows.map(row => row.line);

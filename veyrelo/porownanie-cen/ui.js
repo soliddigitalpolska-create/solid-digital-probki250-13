@@ -1,7 +1,7 @@
-import { decodeUTF8, LIMITS } from '../csv/logic.js';
-import { buildWooPriceSample, comparePrices, createExample, createGtinExample } from './logic.js';
+import { decodeUTF8, LIMITS } from '../csv/logic.js?v=price-checks-1';
+import { buildWooPriceSample, comparePrices, createExample, createGtinExample } from './logic.js?v=price-checks-1';
 import { createInquiry } from './inquiry.js';
-import { getMessages } from './messages.js';
+import { getMessages } from './messages.js?v=price-checks-1';
 import { buildPriceReviewHtml } from './review-html.js';
 
 const exampleButton = document.querySelector('#example');
