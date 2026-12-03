@@ -52,6 +52,21 @@ test('writes the same native WooCommerce sample as the browser', async t => {
   assert.equal(result.stdout, 'SKU,Regular price\r\n000101,24.90\r\n');
 });
 
+test('writes a readable English HTML report to a new UTF-8 output file', async t => {
+  const { shop, supplier } = createGtinExample();
+  const outputName = 'price comparison.html';
+  const paths = await fixture(t, shop, supplier, outputName);
+  const output = join(dirname(paths[0]), outputName);
+  const result = run('--match=gtin', '--lang=en', '--format=html', '--output', output, ...paths);
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout, '');
+  const saved = await readFile(output, 'utf8');
+  assert.match(saved, /<html lang="en">/);
+  assert.match(saved, /000101<\/th><td>9521101530001<\/td><td>19\.90 PLN<\/td><td>24\.90 PLN/);
+  assert.match(saved, /Duplicate GTIN in the supplier list/);
+});
+
 test('returns a failure without writing a partial report on unsupported inputs', async t => {
   const paths = await fixture(t, Buffer.from([255]), 'SKU,Regular price\n001,10');
   const invalidFile = run('--lang=en', ...paths);

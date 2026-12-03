@@ -41,6 +41,7 @@ Skrócony kod UPC-E podaj w pełnym zapisie GTIN-12. Osiem cyfr może oznaczać 
 
 ```text
 node veyrelo/porownanie-cen/cli.mjs --match gtin eksport-sklepu.csv cennik-dostawcy.csv
+node veyrelo/porownanie-cen/cli.mjs --match gtin --format html --output raport.html eksport-sklepu.csv cennik-dostawcy.csv
 node veyrelo/porownanie-cen/cli.mjs --match gtin --format woo-sample --output proba-woo.csv eksport-sklepu.csv cennik-dostawcy.csv
 ```
 

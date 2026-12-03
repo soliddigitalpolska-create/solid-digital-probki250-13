@@ -4,8 +4,10 @@ import { parseArgs } from 'node:util';
 import { decodeUTF8, LIMITS } from '../csv/logic.js';
 import { buildWooPriceSample, comparePrices } from './logic.js';
 import { getMessages } from './messages.js';
+import { buildPriceReviewHtml } from './review-html.js';
 
-const usage = 'node veyrelo/porownanie-cen/cli.mjs [--match sku|gtin] [--lang pl|en] [--format json|woo-sample] [--output FILE] SHOP.csv SUPPLIER.csv';
+const formats = ['json', 'html', 'woo-sample'];
+const usage = `node veyrelo/porownanie-cen/cli.mjs [--match sku|gtin] [--lang pl|en] [--format ${formats.join('|')}] [--output FILE] SHOP.csv SUPPLIER.csv`;
 
 async function readInput(path, label, messages) {
   let file;
@@ -53,7 +55,7 @@ async function main() {
   }
   if (!['sku', 'gtin'].includes(values.match)) throw new Error('--match: sku | gtin');
   if (!['pl', 'en'].includes(values.lang)) throw new Error('--lang: pl | en');
-  if (!['json', 'woo-sample'].includes(values.format)) throw new Error('--format: json | woo-sample');
+  if (!formats.includes(values.format)) throw new Error(`--format: ${formats.join(' | ')}`);
   if (positionals.length !== 2) throw new Error(usage);
 
   const messages = getMessages(values.lang);
@@ -62,8 +64,18 @@ async function main() {
     readInput(positionals[1], messages.supplier, messages),
   ]);
   const result = comparePrices(shop, supplier, values.lang, values.match);
-  const content = values.format === 'json'
-    ? JSON.stringify(result, null, 2) + '\n' : buildWooPriceSample(result);
+  let content;
+  switch (values.format) {
+    case 'html':
+      content = buildPriceReviewHtml(result, values.lang) + '\n';
+      break;
+    case 'woo-sample':
+      content = buildWooPriceSample(result);
+      break;
+    default:
+      content = JSON.stringify(result, null, 2) + '\n';
+      break;
+  }
   if (!content) throw new Error(messages.noChangedPrices);
   if (!values.output) {
     process.stdout.write(content);
