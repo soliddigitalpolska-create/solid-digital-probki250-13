@@ -1,10 +1,21 @@
 import { comparePromotions } from './logic.js';
+import { parsePriceFeed, readPriceFeed } from './feed.js';
 
 const form = document.querySelector('#data-proby');
+const formFields = document.querySelector('#pola-proby');
+const source = document.querySelector('#zrodlo-proby');
+const fileFields = document.querySelector('#pliki-proby');
+const regularFile = document.querySelector('#plik-regularny');
+const promoFile = document.querySelector('#plik-promocyjny');
 const date = document.querySelector('#dzien-proby');
+const table = document.querySelector('#tabela-proby');
 const rows = document.querySelector('#porownanie-xml');
 const feedback = document.querySelector('#status-proby');
 const resultTitle = document.querySelector('#nazwa-wyniku');
+const report = document.querySelector('#raport-proby');
+const previewLimit = 75;
+const periodLimit = 6;
+let reportUrl;
 const statuses = {
   ready: 'Do akceptacji',
   expired: 'Promocja po terminie',
@@ -15,23 +26,23 @@ const statuses = {
   'missing-regular': 'Brak prawidłowej ceny regularnej',
   'duplicate-regular': 'Powtórzony SKU w cenach regularnych',
   'invalid-promotion': 'Nieprawidłowa cena lub okres promocji',
+  'promotion-not-lower': 'Cena promocyjna jest równa cenie regularnej lub wyższa',
   'no-promotion': 'Brak promocji w pliku',
 };
 
-function readSample(sourceId, rootName, itemName) {
-  const source = document.getElementById(sourceId).textContent;
-  const xml = new DOMParser().parseFromString(source, 'application/xml');
-  if (xml.querySelector('parsererror') || xml.documentElement.localName !== rootName) {
-    throw new Error('Nie udało się odczytać przykładowego cennika XML.');
-  }
-  return [...xml.documentElement.children]
-    .filter(item => item.localName === itemName)
-    .map(item => ({
-      sku: item.getAttribute('sku'),
-      amount: item.querySelector('cena')?.textContent.trim() ?? '',
-      from: item.getAttribute('od'),
-      until: item.getAttribute('do'),
-    }));
+function readSample(sourceId, kind) {
+  return parsePriceFeed(document.getElementById(sourceId).textContent, kind);
+}
+
+function resetResult() {
+  table.hidden = true;
+  report.hidden = true;
+  if (reportUrl) URL.revokeObjectURL(reportUrl);
+  reportUrl = undefined;
+  report.removeAttribute('href');
+  feedback.classList.remove('error');
+  feedback.textContent = '';
+  resultTitle.textContent = 'Wynik porównania';
 }
 
 function formatPrice(value) {
@@ -44,15 +55,18 @@ function formatDate(value) {
 
 function renderRows(results) {
   const fragment = document.createDocumentFragment();
-  for (const result of results) {
+  for (const result of results.slice(0, previewLimit)) {
     const row = document.createElement('tr');
     const sku = document.createElement('th');
     sku.scope = 'row';
     sku.textContent = result.sku;
     row.append(sku);
 
-    const periods = result.promotions.map(({ amount, from, until }) =>
+    const periods = result.promotions.slice(0, periodLimit).map(({ amount, from, until }) =>
       `${formatPrice(amount)} · ${formatDate(from)}–${formatDate(until)}`);
+    if (result.promotions.length > periodLimit) {
+      periods.push(`+${result.promotions.length - periodLimit} w raporcie`);
+    }
     for (const value of [
       formatPrice(result.regularPrice),
       periods.join(' / ') || '—',
@@ -67,18 +81,46 @@ function renderRows(results) {
   rows.replaceChildren(fragment);
 }
 
-form.addEventListener('submit', event => {
+form.addEventListener('change', event => {
+  resetResult();
+  if (event.target === source) {
+    const useExample = source.value === 'example';
+    fileFields.hidden = useExample;
+    fileFields.disabled = useExample;
+    date.value = useExample ? date.defaultValue : new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' });
+  }
+});
+
+form.addEventListener('submit', async event => {
   event.preventDefault();
+  resetResult();
+  formFields.disabled = true;
+  feedback.textContent = 'Porównuję cenniki…';
   try {
-    const regular = readSample('xml-regularny', 'cenyRegularne', 'produkt');
-    const promotions = readSample('xml-promocyjny', 'cenyPromocyjne', 'promocja');
-    const results = comparePromotions(regular, promotions, date.value);
+    const useExample = source.value === 'example';
+    const selectedDate = date.value;
+    const regular = useExample ? readSample('xml-regularny', 'regular')
+      : await readPriceFeed(regularFile.files[0], 'regular');
+    const promotions = useExample ? readSample('xml-promocyjny', 'promo')
+      : await readPriceFeed(promoFile.files[0], 'promo');
+    const results = comparePromotions(regular, promotions, selectedDate);
     renderRows(results);
-    resultTitle.textContent = `Wynik na ${formatDate(date.value)}`;
+    resultTitle.textContent = `${useExample ? 'Fikcyjna próbka' : 'Własne pliki'} na ${formatDate(selectedDate)}`;
     const ready = results.filter(({ status }) => status === 'ready').length;
     feedback.textContent = `Do akceptacji: ${ready} z ${results.length} pozycji.`;
+    if (results.length > previewLimit) {
+      feedback.textContent += ` Podgląd pokazuje ${previewLimit} pozycji. Raport zawiera pełną listę.`;
+    }
+    const content = JSON.stringify({ currency: 'PLN', date: selectedDate, source: source.value, ready, results }, null, 2);
+    reportUrl = URL.createObjectURL(new Blob([content], { type: 'application/json' }));
+    report.href = reportUrl;
+    report.hidden = false;
+    table.hidden = false;
   } catch (error) {
+    feedback.classList.add('error');
     feedback.textContent = error.message;
+  } finally {
+    formFields.disabled = false;
   }
 });
 

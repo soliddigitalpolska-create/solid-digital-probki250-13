@@ -35,16 +35,40 @@
     </section>
     <section class="panel" id="wynik" aria-labelledby="nazwa-wyniku">
       <h2 id="nazwa-wyniku">Dwie z ośmiu pozycji do akceptacji</h2>
-      <p>Próba na fikcyjnych danych z 3 grudnia 2026. Ceny w PLN. Pierwszy i ostatni dzień promocji należą do okresu obowiązywania. Odczytaliśmy XML i porównaliśmy daty lokalnie. Zakres próby kończy się na tabeli do akceptacji przed wdrożeniem.</p>
+      <p>Pierwszy i ostatni dzień promocji należą do okresu obowiązywania. Porównanie XML działa lokalnie i daje listę do weryfikacji przed aktualizacją sklepu.</p>
       <form id="data-proby" hidden>
-        <div class="field">
-          <label for="dzien-proby">Data porównania przykładowych cenników</label>
-          <input id="dzien-proby" type="date" value="2026-12-03" required>
-        </div>
-        <button class="button secondary" type="submit">Przelicz wynik na wybrany dzień</button>
+        <fieldset id="pola-proby">
+          <legend>Zakres porównania</legend>
+          <div class="field">
+            <label for="zrodlo-proby">Cenniki do porównania</label>
+            <select id="zrodlo-proby">
+              <option value="example">Fikcyjna próbka</option>
+              <option value="files">Własne pliki XML</option>
+            </select>
+          </div>
+          <fieldset id="pliki-proby" aria-describedby="format-xml" hidden disabled>
+            <legend>Własne pliki</legend>
+            <p id="format-xml">Użyj dwóch XML UTF-8 w PLN o strukturze jak w pobieranych przykładach. Limit to 2 MiB i 3&nbsp;000 wpisów na plik. Raport służy do sprawdzenia przed importem do sklepu.</p>
+            <div class="two-col">
+              <div class="field">
+                <label for="plik-regularny">Plik z cenami regularnymi</label>
+                <input id="plik-regularny" type="file" accept=".xml,text/xml,application/xml" required>
+              </div>
+              <div class="field">
+                <label for="plik-promocyjny">Plik z promocjami</label>
+                <input id="plik-promocyjny" type="file" accept=".xml,text/xml,application/xml" required>
+              </div>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="dzien-proby">Data porównania cenników</label>
+            <input id="dzien-proby" type="date" value="2026-12-03" required>
+          </div>
+          <button class="button secondary" type="submit">Przelicz wynik na wybrany dzień</button>
+        </fieldset>
         <p id="status-proby" class="status" role="status"></p>
       </form>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Wynik porównania cenników">
+      <div class="table-wrap" id="tabela-proby" tabindex="0" role="region" aria-label="Wynik porównania cenników">
         <table>
           <thead><tr><th scope="col">SKU</th><th scope="col">Cena regularna</th><th scope="col">Cena i okres promocji</th><th scope="col">Decyzja</th></tr></thead>
           <tbody id="porownanie-xml">
@@ -60,8 +84,9 @@
         </table>
       </div>
       <div class="actions">
-        <a class="button secondary" href="ceny-regularne.xml" download>Pobierz cennik regularny (XML)</a>
-        <a class="button secondary" href="ceny-promocyjne.xml" download>Pobierz cennik promocyjny (XML)</a>
+        <a id="raport-proby" class="button secondary" download="veyrelo-porownanie-xml.json" hidden>Pobierz raport porównania (JSON)</a>
+        <a class="button secondary" href="ceny-regularne.xml" download>Pobierz przykładowy cennik regularny (XML)</a>
+        <a class="button secondary" href="ceny-promocyjne.xml" download>Pobierz przykładowy cennik promocyjny (XML)</a>
       </div>
       <details>
         <summary>Pokaż przykładowy XML z ceną regularną</summary>

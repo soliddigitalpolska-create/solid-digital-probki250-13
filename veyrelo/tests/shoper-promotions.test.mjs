@@ -19,6 +19,26 @@ test('pierwszy i ostatni dzień promocji należą do okresu', () => {
   }
 });
 
+test('blokuje aktywną promocję równą cenie regularnej lub od niej wyższą', () => {
+  const prices = [price('000101', '19.90'), price('000102', '19.90')];
+  const promotions = [promotion('000101', '19,90'), promotion('000102', '20.00')];
+
+  assert.deepEqual(comparePromotions(prices, promotions, start).map(row => [row.sku, row.status]), [
+    ['000101', 'promotion-not-lower'],
+    ['000102', 'promotion-not-lower'],
+  ]);
+});
+
+test('akceptuje aktywną promocję poniżej ceny regularnej z kropką lub przecinkiem dziesiętnym', () => {
+  const prices = [price('000101', '19.90'), price('000102', '19,90')];
+  const promotions = [promotion('000101', '9,99'), promotion('000102', '9.99')];
+
+  assert.deepEqual(comparePromotions(prices, promotions, start).map(row => [row.sku, row.status]), [
+    ['000101', 'ready'],
+    ['000102', 'ready'],
+  ]);
+});
+
 test('konflikt znika po końcu jednego promocji, a duplikat jest odrębnym problemem', () => {
   const prices = [price('000106'), price('000105'), price('000108')];
   const promotions = [promotion('000106'), promotion('000106', '139.00', start, '2026-12-08'),

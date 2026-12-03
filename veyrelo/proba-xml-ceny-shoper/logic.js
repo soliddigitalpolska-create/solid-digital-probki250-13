@@ -18,7 +18,8 @@ function indexBySku(rows) {
 
 function getStatus(regular, promotions, date) {
   if (regular.length > 1) return 'duplicate-regular';
-  if (!regular.length || !parsePrice(regular[0].amount).valid) return 'missing-regular';
+  const regularPrice = regular.length ? parsePrice(regular[0].amount) : null;
+  if (!regularPrice?.valid) return 'missing-regular';
   if (!promotions.length) return 'no-promotion';
   if (promotions.some(({ amount, from, until }) =>
     !parsePrice(amount).valid || !isDate(from) || !isDate(until) || from > until
@@ -31,7 +32,9 @@ function getStatus(regular, promotions, date) {
     const periods = new Set(active.map(({ from, until }) => `${from}/${until}`));
     return periods.size === 1 ? 'duplicate' : 'overlap';
   }
-  if (active.length === 1) return 'ready';
+  if (active.length === 1) {
+    return parsePrice(active[0].amount).value < regularPrice.value ? 'ready' : 'promotion-not-lower';
+  }
   return promotions.some(({ from }) => from > date) ? 'future' : 'expired';
 }
 
