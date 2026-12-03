@@ -19,10 +19,14 @@ export function parseCSV(source, delimiter) {
   if (typeof source !== 'string') throw new Error('CSV musi być tekstem.');
   checkSize(source);
   if (!DELIMITERS.includes(delimiter)) throw new Error('Nieobsługiwany separator CSV.');
-  const text = source.replace(/^\uFEFF/, '');
+  const withoutBom = source.replace(/^\uFEFF/, '');
+  const separatorHint = withoutBom.match(/^sep=([,;\t])(?:\r\n|[\r\n])/i);
+  if (separatorHint && separatorHint[1] !== delimiter) throw new Error('Wskazany separator nie zgadza się z pierwszym wierszem sep=.');
+  const text = separatorHint ? withoutBom.slice(separatorHint[0].length) : withoutBom;
   if (!text.trim()) throw new Error('Dane CSV są puste.');
   const rows = [];
-  let values = [], field = '', state = 'start', line = 1, startLine = 1, cells = 0;
+  let line = separatorHint ? 2 : 1;
+  let values = [], field = '', state = 'start', startLine = line, cells = 0;
   const fail = message => {
     const error = new Error(`${message} (rekord ${rows.length + 1}, linia ${line}).`);
     error.record = rows.length + 1;

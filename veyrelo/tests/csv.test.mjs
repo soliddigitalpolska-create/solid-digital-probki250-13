@@ -17,6 +17,20 @@ test('reports logical record numbers independently of multiline physical lines',
   assert.equal(table.records[1].line, 4);
   assert.equal(table.records[0].values[1], 'Pierwsza\ndruga');
 });
+test('reads an initial separator line and preserves source line numbers', () => {
+  const contents = '\uFEFFsep=;\r\nSKU;Nazwa;Cena\r\n00012;"Demo\r\nw dwóch liniach";12,90\r\n00013;Drugi;19,90';
+  assert.equal(detectDelimiter(contents).delimiter, ';');
+  const table = parseCSV(contents, ';');
+  assert.deepEqual(table.headers, ['SKU', 'Nazwa', 'Cena']);
+  assert.deepEqual(table.records.map(({ number, line }) => [number, line]), [[2, 3], [3, 5]]);
+  assert.equal(table.records[0].values[0], '00012');
+});
+
+test('rejects a conflicting manual separator and preserves sep= text in later records', () => {
+  assert.throws(() => parseCSV('sep=;\nSKU;Nazwa\n00012;Demo', ','), /wskazany separator/i);
+  const table = parseCSV('SKU,Nazwa\n00012,"sep=;"', ',');
+  assert.equal(table.records[0].values[1], 'sep=;');
+});
 for (const source of ['a;b\n"oops;x', 'a;b\nx"y;z', 'a;b\n"x"extra;y', 'a;b\nx;y;z']) {
   test(`rejects malformed CSV: ${JSON.stringify(source)}`, () => assert.throws(() => parseCSV(source, ';'), /rekord 2/i));
 }

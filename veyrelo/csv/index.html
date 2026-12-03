@@ -33,7 +33,7 @@
       </div>
       <div class="field"><label for="csv-source">Treść CSV</label><textarea id="csv-source" rows="9" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="csv-limits csv-format" placeholder="SKU;Nazwa;Cena;GTIN;URL"></textarea></div>
       <p id="csv-limits" class="muted small">Limity: 2 MiB UTF-8 · 5000 rekordów danych · 50 kolumn · 100 000 komórek z nagłówkiem · 10 000 znaków UTF-16 w komórce.</p>
-      <p id="csv-format" class="muted small">Obsługiwane: BOM UTF-8, cudzysłowy, podwójne cudzysłowy wewnątrz pola i pola wielowierszowe. Liczba pól musi zgadzać się z nagłówkiem; błędne rekordy nie są pomijane.</p>
+      <p id="csv-format" class="muted small">Obsługiwane: BOM UTF-8, początkowy wiersz <code>sep=;</code>, cudzysłowy i pola wielowierszowe. Liczba pól musi zgadzać się z nagłówkiem. Raport pokazuje pierwotne numery linii, a pobrany CSV zaczyna się od nagłówka danych.</p>
       <div class="actions"><button type="button" id="csv-parse" class="button">Wczytaj i zobacz kolumny</button><button type="button" id="csv-demo" class="button secondary">Wstaw fikcyjny przykład</button></div>
       <p id="csv-status" class="status" role="status" aria-live="polite" aria-atomic="true">Wybierz plik lub wklej dane. Nic nie jest przechowywane po zamknięciu strony.</p>
     </section>
