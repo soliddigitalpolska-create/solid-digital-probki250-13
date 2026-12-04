@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "Wbudowany przyklad 3000 wierszy + eksport JSON",
+    "Wbudowany przyklad EAN/GTIN + eksport JSON",
+    "Dwa dolaczone pliki: jedna zmiana i jeden wyjatek",
+    "Eksport czytelnego raportu HTML",
+    "Wersja angielska i jej przyklad",
+    "Brak wyjatkow JS i zadan do zewnetrznych domen podczas prob"
+  ],
+  "source_files_verified": 10,
+  "fake_data": true,
+  "logic_unchanged": true
+}

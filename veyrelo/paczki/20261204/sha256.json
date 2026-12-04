@@ -1,0 +1,127 @@
+{
+  "source_commit": "561f91650d86849cb82f3e07b95ede6761a3aca6",
+  "files": [
+    {
+      "file": "app/veyrelo/porownanie-cen/index.html",
+      "source_git_blob": "bb48d86e142bf6323662c78ab501b51e4608f5b9",
+      "sha256": "eae2c8da467ef3fcf1b6df0670622a28fd0b0cf648139c2ab2fa91e36bee9248"
+    },
+    {
+      "file": "app/veyrelo/porownanie-cen/en/index.html",
+      "source_git_blob": "55f337169d0a5561343f1f66394d0c8b7198995d",
+      "sha256": "b321c46d6c87e286635b3005bfc28ca4c4bf2333a10fa413302c7b8048449ba8"
+    },
+    {
+      "file": "app/veyrelo/assets/toolkit.css",
+      "source_git_blob": "10888184ff5437bc2e4596b8373348607968f703",
+      "sha256": "0d936cb14a79f5b74a318bc6c44b1d117e4ba9910080d355d9796f87efe41b31"
+    },
+    {
+      "file": "app/veyrelo/porownanie-cen/ui.js",
+      "source_git_blob": "5252ca8cddb560bcfa04703087fd69f1772a22b2",
+      "sha256": "8235b495d7cd8b9056c0b1cabd54987cc0702d957b936382fdfd6abe742d5b7e"
+    },
+    {
+      "file": "app/veyrelo/csv/logic.js",
+      "source_git_blob": "4eef6f0bec6bd2a616050a4565144b0e91122962",
+      "sha256": "e96a3a992856db063c95a0da17c86163307628897c35c0ed6c60c3f5b5071f2c"
+    },
+    {
+      "file": "app/veyrelo/porownanie-cen/messages.js",
+      "source_git_blob": "ae0fe86bf4fa0177d6b65cdef48a989d91ce5f90",
+      "sha256": "582c8f969fc2d88da8d14249006ab11c2428db68207a227695d8540e0fa56bf6"
+    },
+    {
+      "file": "app/veyrelo/porownanie-cen/logic.js",
+      "source_git_blob": "0f81238a75fb8afc46e6185a80af714768945c7f",
+      "sha256": "a421b7b929f7a585eef5634f25ee5197fdca51973ab190988e350780f015401b"
+    },
+    {
+      "file": "app/veyrelo/porownanie-cen/review-html.js",
+      "source_git_blob": "2d0d6a33a1eea9b395463978af5d89b4b0125dd9",
+      "sha256": "724abf0fdcd95bafbc89c6aa8139ba1e23593e79c28869c4ff1af7f63eef597d"
+    },
+    {
+      "file": "app/veyrelo/porownanie-cen/inquiry.js",
+      "source_git_blob": "d0dd3c231a8f62a183d4b30e2f90a37ce81f4c03",
+      "sha256": "eb4b0a7110de95c1f2c238069bd109322355857aac4f0c1d168edc2ea487acfc"
+    },
+    {
+      "file": "app/veyrelo/csv/woo-variants.js",
+      "source_git_blob": "ae4a2ec07b63d7caaf400bc5d416fef110b8a9fa",
+      "sha256": "470be5fa81612d94eb27c096ca303dc9c8e28fb3129057bd7e9cb5e55303c893"
+    }
+  ],
+  "navigation_changes": [
+    {
+      "file": "veyrelo/porownanie-cen/index.html",
+      "from": "../",
+      "to": "https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/"
+    },
+    {
+      "file": "veyrelo/porownanie-cen/index.html",
+      "from": "../csv/",
+      "to": "https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/csv/"
+    },
+    {
+      "file": "veyrelo/porownanie-cen/index.html",
+      "from": "../aktualizacja-cen-woocommerce/#proba",
+      "to": "https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/aktualizacja-cen-woocommerce/#proba"
+    },
+    {
+      "file": "veyrelo/porownanie-cen/index.html",
+      "from": "../aktualizacja-cen-po-ean/",
+      "to": "https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/aktualizacja-cen-po-ean/"
+    },
+    {
+      "file": "veyrelo/porownanie-cen/index.html",
+      "from": "../aktualizacja-cen-woocommerce/#promocja-a-cena-regularna",
+      "to": "https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/aktualizacja-cen-woocommerce/#promocja-a-cena-regularna"
+    },
+    {
+      "file": "veyrelo/porownanie-cen/index.html",
+      "from": "../aktualizacja-cen-woocommerce/",
+      "to": "https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/aktualizacja-cen-woocommerce/"
+    },
+    {
+      "file": "veyrelo/porownanie-cen/index.html",
+      "from": "../kontrola-importu/",
+      "to": "https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/kontrola-importu/"
+    },
+    {
+      "file": "veyrelo/porownanie-cen/index.html",
+      "from": "../../cloudcode-pilots/#diagnoza-katalogu",
+      "to": "https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/cloudcode-pilots/#diagnoza-katalogu"
+    },
+    {
+      "file": "veyrelo/porownanie-cen/en/index.html",
+      "from": "../../",
+      "to": "https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/"
+    },
+    {
+      "file": "veyrelo/porownanie-cen/en/index.html",
+      "from": "../../csv/",
+      "to": "https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/csv/"
+    },
+    {
+      "file": "veyrelo/porownanie-cen/en/index.html",
+      "from": "../../aktualizacja-cen-po-ean/en/",
+      "to": "https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/aktualizacja-cen-po-ean/en/"
+    },
+    {
+      "file": "veyrelo/porownanie-cen/en/index.html",
+      "from": "../../aktualizacja-cen-woocommerce/",
+      "to": "https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/aktualizacja-cen-woocommerce/"
+    },
+    {
+      "file": "veyrelo/porownanie-cen/en/index.html",
+      "from": "../../kontrola-importu/en/",
+      "to": "https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/kontrola-importu/en/"
+    },
+    {
+      "file": "veyrelo/porownanie-cen/en/index.html",
+      "from": "../../../cloudcode-pilots/#diagnoza-katalogu",
+      "to": "https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/cloudcode-pilots/#diagnoza-katalogu"
+    }
+  ]
+}
