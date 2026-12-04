@@ -28,6 +28,8 @@ Masz próbkę CSV lub XML do indywidualnego sprawdzenia? [Diagnoza do 10 produkt
 
 ## Najnowsze materiały
 
+**04.12.2026** · [Karta ustaleń i 15 prób katalogu](https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-karta-ustalen-2026-12-04). Po pięć dla WooCommerce, Shoper i Base. Każdy przypadek ma dane wejściowe, raporty HTML i JSON oraz pytania do wyjaśnienia.
+
 **03.12.2026** · Nowe paczki do sprawdzenia lokalnie
 
 - [Porównywarka cen SKU i EAN do terminala 1.2.3](https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-cli-1.2.3-2026-12-03) z kontrolą zapisanych cen promocyjnych i raportem HTML lub JSON

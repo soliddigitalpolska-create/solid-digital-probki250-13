@@ -60,6 +60,8 @@ Wynik trafia na standardowe wyjście. Opcja `--output` zapisuje nowy plik UTF-8 
 
 Pobrany raport WooCommerce, Shoper lub Base można zamienić w kartę ustaleń z liczbą rozbieżności i listą pytań. [Instrukcja, tryb lokalny Ollamy i 15 prób do odtworzenia](operator/README.md).
 
+[Pobierz kod, instrukcję i gotowe wyniki piętnastu prób](https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/veyrelo-karta-ustalen-2026-12-04).
+
 ## Funkcje briefu, podstawowego audytu CSV i kalkulatora
 
 - **B01** Scenariusze briefu: ceny, integracje i raporty
