@@ -1,0 +1,12 @@
+KONTROLA DWÓCH CENNIKÓW CSV — ZAPYTANIE
+
+Platforma sklepu:
+Liczba wierszy w obu CSV:
+Czy oba pliki mają SKU (tak/nie):
+Czy oba cenniki mają ceny regularne w PLN i tę samą podstawę netto/brutto:
+Jaki problem chcesz rozwiązać:
+Oczekiwany termin:
+
+Na początek wystarczy opis, bez plików, danych klientów i loginów. Próbkę danych produktowych przekażemy po ustaleniu zakresu.
+
+Propozycja: 500 zł netto na fakturze (615 zł brutto przy VAT23%). Dwa CSV UTF-8 do1000 wierszy danych każdy, dopasowanie poSKU, raport różnic, do20 pozycji do indywidualnego wyjaśnienia, jedna zbiorcza runda uwag. Termin24h od uzgodnionego startu, kompletu danych i finansowania przezUseme. Bez importu do sklepu i bez ręcznego uzupełniania brakujących danych źródłowych. Zapytanie nie składa zamówienia.

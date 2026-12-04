@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Raport porównania cen · Veyrelo</title>
+<style>
+  body { max-width: 64rem; margin: auto; padding: 1.5rem; color: #172528; background: #fff; font: 1rem/1.5 system-ui, sans-serif; }
+  ul { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; list-style: none; padding: 0; }
+  .table-wrap { margin-block: 1.5rem; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; table-layout: auto; }
+  caption { text-align: left; font-weight: 700; font-size: 1.25rem; padding-bottom: .5rem; }
+  th, td { padding: .5rem; border: 1px solid #b1bdbb; text-align: left; overflow-wrap: anywhere; }
+  thead { background: #edf4f2; }
+  @media print { body { padding: 0; } .table-wrap { overflow: visible; } tr { break-inside: avoid; } }
+</style>
+<main>
+  <p><strong>Własna demonstracja na fikcyjnych danych DEMO. Nie jest realizacją klienta ani plikiem do importu.</strong></p>
+  <h1>Raport porównania cen · Veyrelo</h1>
+  <p>Dopasowanie po SKU. Wynik obejmuje ceny regularne w dostarczonych plikach. Do próbnego importu użyj osobnej próbki CSV, a zapisane zmiany sprawdź w świeżym eksporcie sklepu.</p>
+  <ul><li>Eksport sklepu: <strong>6</strong></li>
+<li>Cennik dostawcy: <strong>7</strong></li>
+<li>Do zmiany: <strong>1</strong></li>
+<li>Bez zmiany: <strong>1</strong></li>
+<li>Do wyjaśnienia: <strong>5</strong></li></ul>
+  <div class="table-wrap" role="region" aria-label="Ceny do zmiany" tabindex="0">
+  <table><caption>Ceny do zmiany</caption><thead><tr><th scope="col">SKU</th><th scope="col">Cena sklepu</th><th scope="col">Cena dostawcy</th></tr></thead><tbody>
+<tr><th scope="row">DEMO-001</th><td>19,90 zł</td><td>24,90 zł</td></tr>
+  </tbody></table>
+</div>
+  <div class="table-wrap" role="region" aria-label="Pozycje do wyjaśnienia" tabindex="0">
+  <table><caption>Pozycje do wyjaśnienia</caption><thead><tr><th scope="col">SKU</th><th scope="col">Powód</th><th scope="col">Wiersze eksportu</th><th scope="col">Wiersze cennika</th></tr></thead><tbody>
+<tr><th scope="row">DEMO-003</th><td>Powtórzony SKU u dostawcy</td><td>4</td><td>4, 5</td></tr>
+<tr><th scope="row">DEMO-004</th><td>Niejednoznaczna cena dostawcy</td><td>5</td><td>6</td></tr>
+<tr><th scope="row">DEMO-005</th><td>Nowa cena regularna może wyczyścić zapisaną cenę promocyjną</td><td>6</td><td>7</td></tr>
+<tr><th scope="row">DEMO-006</th><td>Brak SKU w cenniku dostawcy</td><td>7</td><td>—</td></tr>
+<tr><th scope="row">DEMO-007</th><td>SKU występuje tylko u dostawcy</td><td>—</td><td>8</td></tr>
+  </tbody></table>
+</div>
+  
+</main>
+</html>

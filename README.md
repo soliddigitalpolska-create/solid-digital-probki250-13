@@ -4,6 +4,10 @@ Publiczne narzędzia Veyrelo oraz demonstracje CloudCode Studio. Zobacz, jak prz
 
 **[Otwórz portfolio w GitHub Pages](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/)**
 
+## Mały płatny etap — kontrola dwóch cenników
+
+[Zobacz zakres, fikcyjny przykład i zapytaj przez Useme](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/sprawdzenie-cennikow/). 500 zł netto faktury (615 zł brutto przy VAT23%), dwa CSV UTF-8 do1000 wierszy każdy, SKU, raport HTML/JSON i omówienie do20 wyjątków, jedna runda uwag. Termin24h od uzgodnionego startu, kompletu danych i finansowania Useme. Bez importu do sklepu. Narzędzie do samodzielnego porównania pozostaje darmowe.
+
 ## Veyrelo w praktyce
 
 Veyrelo pomaga sprawdzić dane produktowe przed importem do sklepu. Tester CSV działa w przeglądarce i obrabia plik lokalnie. Poniższe przykłady pokazują konkretne pliki wejściowe i wyniki.

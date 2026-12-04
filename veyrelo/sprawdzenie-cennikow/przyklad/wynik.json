@@ -1,0 +1,63 @@
+{
+  "note": "Własna demonstracja na fikcyjnych danych, nie realizacja klienta.",
+  "currency": "PLN",
+  "shopRecords": 6,
+  "supplierRecords": 7,
+  "changes": [
+    {
+      "sku": "DEMO-001",
+      "oldPrice": "19.90",
+      "newPrice": "24.90"
+    }
+  ],
+  "exceptions": [
+    {
+      "sku": "DEMO-003",
+      "reason": "Powtórzony SKU u dostawcy",
+      "shopLines": [
+        4
+      ],
+      "supplierLines": [
+        4,
+        5
+      ]
+    },
+    {
+      "sku": "DEMO-004",
+      "reason": "Niejednoznaczna cena dostawcy",
+      "shopLines": [
+        5
+      ],
+      "supplierLines": [
+        6
+      ]
+    },
+    {
+      "sku": "DEMO-005",
+      "reason": "Nowa cena regularna może wyczyścić zapisaną cenę promocyjną",
+      "shopLines": [
+        6
+      ],
+      "supplierLines": [
+        7
+      ]
+    },
+    {
+      "sku": "DEMO-006",
+      "reason": "Brak SKU w cenniku dostawcy",
+      "shopLines": [
+        7
+      ],
+      "supplierLines": []
+    },
+    {
+      "sku": "DEMO-007",
+      "reason": "SKU występuje tylko u dostawcy",
+      "shopLines": [],
+      "supplierLines": [
+        8
+      ]
+    }
+  ],
+  "unchanged": 1
+}
