@@ -6,6 +6,6 @@ Dwa CSV UTF-8 do1000 wierszy każdy, SKU, ceny regularne PLN, raport HTML/JSON i
 
 Przykład to fikcyjne dane:6 rekordów sklepu,7 rekordów dostawcy,1 zmiana ceny,1 zgodna pozycja,5 wyjątków. Powtórne SKU nie zostało arbitralnie rozstrzygnięte. Ceny z niejednoznacznym separatorem i zmiana kolidująca z promocją są wstrzymane.
 
-Pliki: sklep.csv, dostawca.csv, wynik.json, raport.html w katalogu przyklad. Wynik obliczono istniejącą porównywarką Veyrelo, bez ręcznego wpisywania wyniku.
+W repozytorium pliki sklep.csv, dostawca.csv, wynik.json i raport.html są w katalogu przyklad. W pobranym ZIP wszystkie pliki są obok siebie: wypakuj archiwum i otwórz raport.html w przeglądarce. Nie wymaga instalacji ani konta. Wynik obliczono istniejącą porównywarką Veyrelo, bez ręcznego wpisywania wyniku.
 
 Nie wysyłaj danych klientów, loginów ani danych kont. Pliki produktowe po uzgodnieniu zakresu. Kontakt i rozliczenie: https://useme.com/pl/roles/contractor/cloudcode-studio,633782/
