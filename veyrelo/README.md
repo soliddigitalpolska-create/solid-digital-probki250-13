@@ -56,6 +56,10 @@ Wynik trafia na standardowe wyjście. Opcja `--output` zapisuje nowy plik UTF-8 
 
 [Zapis identyfikatorów w GS1](https://ref.gs1.org/standards/genspecs/23.0.0/#page=30) · [Dopasowanie przy aktualizacji produktów w WooCommerce](https://woocommerce.com/document/product-csv-importer-exporter/#update-existing-products)
 
+### Karta ustaleń do diagnozy
+
+Pobrany raport WooCommerce, Shoper lub Base można zamienić w kartę ustaleń z liczbą rozbieżności i listą pytań. [Instrukcja, tryb lokalny Ollamy i 15 prób do odtworzenia](operator/README.md).
+
 ## Funkcje briefu, podstawowego audytu CSV i kalkulatora
 
 - **B01** Scenariusze briefu: ceny, integracje i raporty
