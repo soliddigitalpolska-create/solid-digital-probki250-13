@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudCode Studio: rolki, strony i miniatury dla małych firm</title>
+<meta name="description" content="Montaż pionowych filmów z napisami, proste strony dla lokali, miniatury na YouTube i porządek w cennikach sklepów. Zobacz próbki i napisz.">
+<meta name="theme-color" content="#0A2038">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="CloudCode Studio: rolki, strony i miniatury">
+<meta property="og:description" content="Zobacz filmy, strony i miniatury. Potem napisz, jaki masz materiał.">
+<meta property="og:image" content="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/cloudcode-studio/og.png">
+<meta property="og:url" content="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/cloudcode-studio/">
+<link rel="canonical" href="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/cloudcode-studio/">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"CloudCode Studio","url":"https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/cloudcode-studio/","logo":"https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/cloudcode-studio/og.png","description":"Montaż pionowych filmów, proste strony dla lokali, miniatury na YouTube i przygotowanie cenników CSV.","areaServed":"PL","sameAs":["https://useme.com/pl/roles/contractor/cloudcode-studio,633782/","https://www.behance.net/brunolewando3","https://github.com/soliddigitalpolska-create"]}
+</script>
+<style>
+:root{--granat:#0A2038;--granat2:#143353;--cyjan:#5DD9F5;--ziel:#7FEC96;--tlo:#F3F8FB;--tekst:#0A2038;--cichy:#465D75;--linia:#C6D6E2;--maks:1180px;--bok:clamp(20px,5vw,56px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.6 Archivo,system-ui,sans-serif;color:var(--tekst);background:var(--tlo)}
+h1,h2,h3{font-weight:800;font-stretch:112%;line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4.4vw,3rem)}
+h3{font-size:1.3rem;letter-spacing:-.012em}
+p{text-wrap:pretty;max-width:62ch}
+a,button{touch-action:manipulation}a{color:inherit;text-underline-offset:.22em}
+img,video{display:block;max-width:100%}
+:focus-visible{outline:3px solid #0B6FA8;outline-offset:3px;border-radius:4px}
+.ciemne :focus-visible{outline-color:var(--ziel)}
+section[id],footer[id]{scroll-margin-top:16px}
+.w{max-width:var(--maks);margin-inline:auto;padding-inline:var(--bok)}
+.ciemne{background:var(--granat);color:#fff}
+.pomin{position:absolute;left:-999px}.pomin:focus{left:16px;top:16px;background:#fff;color:var(--granat);padding:12px 16px;z-index:9}
+
+.gora{display:flex;align-items:center;justify-content:space-between;gap:8px 28px;flex-wrap:wrap;padding-block:18px}
+.znak{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.1rem;text-decoration:none;min-height:44px}
+.znak svg{width:44px;height:auto}
+.gora nav{display:flex;flex-wrap:wrap;gap:0 24px}
+.gora nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;color:#D5E6F2}
+.gora nav a:hover{color:#fff;text-decoration:underline}
+
+.start{display:grid;gap:36px;padding-block:28px 64px}
+.start h1{font-size:clamp(2.35rem,5.4vw,3.95rem)}
+.start .wstep{margin-top:22px;font-size:1.19rem;line-height:1.55;color:#D5E6F2;max-width:44ch}
+.guzik{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border-radius:8px;background:var(--ziel);color:var(--granat);font-weight:700;text-decoration:none;transition:background-color .18s}
+.guzik:hover{background:#A6F5B6}
+.start .guzik{margin-top:28px}
+
+.odtw{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:0 8px}
+.kadr{position:relative;height:min(66svh,560px);display:flex;align-items:center;justify-content:center}
+.kadr video{max-height:100%;width:auto;border-radius:10px;background:#061526}
+.kadr video.szer{width:100%;height:auto}
+.strz{appearance:none;border:0;background:none;color:var(--cyjan);height:120px;min-width:44px;padding:0;cursor:pointer;display:grid;place-items:center;transition:color .18s}
+.strz svg{width:38px;height:84px}
+.strz:hover{color:#fff}
+.opis{grid-column:1/-1;margin-top:18px;min-height:7.4em}
+.opis h2{font-size:1.4rem}
+.opis p{color:#D5E6F2;margin-top:6px}
+.lista{grid-column:1/-1;list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.lista a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid #3D5C7B;border-radius:8px;text-decoration:none;font-size:1rem;color:#D5E6F2;transition:border-color .18s,color .18s}
+.lista a:hover{border-color:#fff;color:#fff}
+.lista a[aria-current=true]{border-color:var(--ziel);color:#fff;font-weight:700}
+
+.blok{padding-block:clamp(60px,9vw,112px)}
+.blok>.w>p{margin-top:16px}
+.strony{display:grid;gap:44px;margin-top:40px}
+.strony figure{margin:0}
+.strony img{width:100%;height:auto;border-radius:6px;border:1px solid var(--linia)}
+figcaption{margin-top:14px;color:var(--cichy)}
+figcaption b{color:var(--tekst);display:block;font-size:1.13rem}
+
+.minis{background:#fff}
+.siatka{display:grid;gap:16px;margin-top:40px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.siatka img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.siatka img:first-child{grid-column:1/-1}
+
+.sklep{display:grid;gap:40px}
+.tab{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:#fff;font-variant-numeric:tabular-nums}
+caption{text-align:left;padding-bottom:12px;color:var(--cichy)}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--linia)}
+th{font-weight:700}
+.zle{color:#B32020;font-weight:700}.dob{color:#0A6B34;font-weight:700}
+.narz{list-style:none;padding:0;margin-top:22px}
+.narz li{border-top:1px solid var(--linia)}
+.narz a{display:block;padding:14px 0;font-weight:700}
+.narz a:hover{color:#0B6FA8}
+
+.jak ol{padding:0;list-style:none;counter-reset:k;display:grid;gap:30px;margin-top:36px}
+.jak li{counter-increment:k;display:grid;grid-template-columns:44px 1fr;gap:0 14px}
+.jak li::before{content:counter(k);font-weight:800;font-stretch:112%;font-size:2rem;line-height:1;color:#0B6FA8}
+.jak li p{grid-column:2;margin-top:6px;color:var(--cichy)}
+.jak{background:#fff}
+
+.stopka p{color:#D5E6F2}
+.stopka .guziki{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.guzik.drugi{background:none;color:#fff;border:1px solid #6C8AA7}
+.guzik.drugi:hover{background:var(--granat2)}
+.zrodla{border-top:1px solid #2B4A69;margin-top:64px;padding-top:24px;font-size:.94rem;line-height:1.6}
+.zrodla p{max-width:92ch;margin-top:8px}
+
+@media(min-width:900px){
+.start{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:56px;padding-block:32px 88px;align-items:center}
+.odtw{grid-template-columns:52px minmax(0,1fr) 52px}.opis{min-height:5.6em}
+.strony{grid-template-columns:1fr 1fr;gap:36px}
+.siatka{grid-template-columns:repeat(4,minmax(0,1fr))}
+.siatka img:first-child{grid-column:span 2;grid-row:span 2;height:100%}
+.sklep{grid-template-columns:1fr 1.1fr;gap:72px;align-items:start}
+.jak ol{grid-template-columns:repeat(3,1fr);gap:40px}
+}
+@media(max-width:899px){.kadr,.kadr.lezy{height:auto}.kadr video{width:100%;max-width:300px;height:auto;aspect-ratio:9/16;max-height:none}.kadr video.szer{max-width:none;aspect-ratio:16/9}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="pomin" href="#tresc">Przejdź do treści</a>
+<div class="ciemne">
+<header class="w gora">
+  <a class="znak" href="#"><svg viewBox="0 0 720 340" aria-hidden="true"><g fill="none" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"><path stroke="#5DD9F5" d="M168 32 32 168 168 304M552 32 688 168 552 304"/><path stroke="#7FEC96" d="M280 176 344 240 456 96"/></g></svg><span translate="no">CloudCode Studio</span></a>
+  <nav aria-label="Menu"><a href="#strony">Strony</a><a href="#miniatury">Miniatury</a><a href="#sklepy">Sklepy</a><a href="#kontakt">Kontakt</a></nav>
+</header>
+<main id="tresc">
+<section class="w start" aria-label="Filmy">
+  <div>
+    <h1>Rolki, strony i miniatury dla małych firm</h1>
+    <p class="wstep">Film składam z kilku zdjęć, nagrania z telefonu albo zapisu streamu. Robię też proste strony dla lokali i sprawdzam cenniki sklepów przed importem.</p>
+    <a class="guzik" href="#kontakt">Opisz, czego potrzebujesz</a>
+  </div>
+  <div class="odtw" id="odtw">
+    <button class="strz" type="button" id="wstecz" aria-label="Poprzedni film"><svg viewBox="0 0 60 140" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M48 14 12 70l36 56"/></svg></button>
+    <div class="kadr" id="kadr"><video id="film" aria-label="Próbka filmu" controls playsinline preload="none" width="720" height="1280" poster="bella.webp" src="bella.mp4" aria-describedby="opis"></video></div>
+    <button class="strz" type="button" id="dalej" aria-label="Następny film"><svg viewBox="0 0 60 140" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14 48 70 12 126"/></svg></button>
+    <div class="opis" id="opis" aria-live="polite"><h2>Reklama pizzerii, 15 sekund</h2><p>Cały film jest animowany, bez jednego nagrania. Pizzeria Bella to wymyślona marka.</p></div>
+    <ul class="lista" id="lista">
+      <li><a href="bella.mp4" data-id="reklama" data-t="Reklama pizzerii, 15 sekund" data-o="Cały film jest animowany, bez jednego nagrania. Pizzeria Bella to wymyślona marka." aria-current="true">Reklama lokalu</a></li>
+      <li><a href="mydlo.mp4" data-id="produkt" data-t="Reklama produktu z jednego zdjęcia" data-o="20 sekund z jednej fotografii mydła: przybliżenia, ceny i adres sklepu. Mydlarnia Oliwka to wymyślona marka.">Produkt ze zdjęcia</a></li>
+      <li><a href="gaming.mp4" data-id="klip" data-t="Klip z nagrania gry" data-o="17 sekund wycięte z dłuższego filmu, pionowy kadr i napisy. Próbka na otwartym nagraniu z gry 0 A.D.">Klip z gry</a></li>
+      <li><a href="zebatki.mp4" data-id="edukacja" data-w="1" data-t="Fragment filmu dla nauczycieli" data-o="Poziomy film z czołówką, planszą z zadaniem, animacją i napisami. Próbka stylu, 25 sekund.">Film dla klasy</a></li>
+      <li><a href="sku.mp4" data-id="poradnik" data-t="Poradnik dla właściciela sklepu" data-o="21 sekund o tym, jak import cen kasuje SKU. Liczby pochodzą z mojego testu na fikcyjnym produkcie.">Krótki poradnik</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+</div>
+
+<section class="blok" id="strony"><div class="w">
+  <h2>Strony dla lokali</h2>
+  <p>Gość szuka telefonu, menu i godzin. Dostaje je na jednej stronie, która działa też na telefonie. Oba projekty powstały dla wymyślonych restauracji.</p>
+  <div class="strony">
+    <figure><img src="strona-bella.webp" width="1425" height="780" loading="lazy" alt="Strona Pizzerii Bella: czerwone tło, duży nagłówek, przyciski Zadzwoń i zamów oraz Zobacz menu"><figcaption><b>Pizzeria Bella</b>Menu z cenami, dowóz i kod na pierwsze zamówienie. Reklama wyżej używa tych samych kolorów.</figcaption></figure>
+    <figure><img src="strona-rosa.webp" width="1425" height="780" loading="lazy" alt="Strona Trattorii Nonna Rosa: zielone tło, duży nagłówek o makaronie i przycisk do telefonu"><figcaption><b>Trattoria Nonna Rosa</b>Ten sam układ przerobiony na inny lokal: nowe kolory, teksty i menu.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="blok minis" id="miniatury"><div class="w">
+  <h2>Miniatury na YouTube</h2>
+  <p>Jedna myśl na obraz i napis, który da się przeczytać na telefonie. To próbki na pięć różnych tematów.</p>
+  <div class="siatka">
+    <img src="mini-1.webp" width="1280" height="720" loading="lazy" alt="Miniatura „Handel staje?”: stos kontenerów i czerwona pieczątka STOP">
+    <img src="mini-2.webp" width="1280" height="720" loading="lazy" alt="Miniatura „Kto wygra?”: waga z monetami dolara i juana">
+    <img src="mini-3.webp" width="1280" height="720" loading="lazy" alt="Miniatura „Nowy szlak”: uproszczona mapa z przerywaną trasą">
+    <img src="mini-4.webp" width="1280" height="720" loading="lazy" alt="Miniatura „-40% w 12 miesięcy”: czerwony wykres spadający w dół">
+    <img src="mini-5.webp" width="1280" height="720" loading="lazy" alt="Miniatura „Świat 2030”: oś czasu rozchodząca się na trzy scenariusze">
+  </div>
+</div></section>
+
+<section class="blok" id="sklepy"><div class="w sklep">
+  <div>
+    <h2>Cennik sprawdzony przed importem</h2>
+    <p style="margin-top:16px">WooCommerce potrafi zgłosić udany import i przy okazji skasować SKU albo promocję. Porównuję plik z eksportem sklepu i oddaję listę różnic, zanim cokolwiek wgrasz.</p>
+    <ul class="narz">
+      <li><a href="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/aktualizacja-cen-woocommerce/">Darmowe sprawdzenie cennika do WooCommerce</a></li>
+      <li><a href="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/kontrola-identyfikatorow/">Duplikaty SKU i EAN przed importem do Base</a></li>
+    </ul>
+  </div>
+  <div class="tab"><table>
+    <caption>Mój test w WooCommerce na fikcyjnych produktach. W każdym zapisana była promocja 79,00 zł, a plik zmieniał tylko cenę zwykłą.</caption>
+    <thead><tr><th scope="col">Nowa cena zwykła</th><th scope="col">Promocja po imporcie</th></tr></thead>
+    <tbody><tr><td>120,00 zł</td><td class="dob">79,00 zł</td></tr><tr><td>79,00 zł</td><td class="zle">usunięta</td></tr><tr><td>75,00 zł</td><td class="zle">usunięta</td></tr></tbody>
+  </table></div>
+</div></section>
+
+<section class="blok jak" id="jak"><div class="w">
+  <h2>Od wiadomości do pliku</h2>
+  <ol>
+    <li><h3>Piszesz, co masz</h3><p>Wystarczy link do nagrania, kilka zdjęć albo adres sklepu. Dodaj termin.</p></li>
+    <li><h3>Dostajesz cenę i zakres</h3><p>Przed startem wiesz, ile zapłacisz, co jest w cenie i kiedy zobaczysz pierwszą wersję.</p></li>
+    <li><h3>Poprawiamy i odbierasz</h3><p>Zgłaszasz uwagi do pierwszej wersji, a po poprawkach dostajesz gotowy plik lub działającą stronę.</p></li>
+  </ol>
+</div></section>
+
+<footer class="ciemne blok stopka" id="kontakt"><div class="w">
+  <h2>Napisz, jaki masz materiał</h2>
+  <p style="margin-top:16px">Podaj, co chcesz zrobić, na kiedy i gdzie efekt ma się pojawić. Umowę i płatność prowadzimy przez Useme.</p>
+  <div class="guziki">
+    <a class="guzik" href="https://useme.com/pl/roles/contractor/cloudcode-studio,633782/">Napisz przez Useme</a>
+    <a class="guzik drugi" href="https://www.linkedin.com/in/bruno-lewandowski-2a8385422/">Wiadomość na LinkedIn</a>
+    <a class="guzik drugi" href="https://www.behance.net/brunolewando3">Projekty na Behance</a>
+  </div>
+  <div class="zrodla">
+    <p>Muzyka w reklamach pizzerii i mydlarni: „Funky - Upbeat Loop”, ispeakwaves (<a href="https://freesound.org/people/ispeakwaves/sounds/384932/">freesound.org</a>), <a href="https://creativecommons.org/licenses/by/4.0/deed.pl">CC BY 4.0</a>, skrócona. Zdjęcie mydła: DimiTalen, Wikimedia Commons, CC0. Klip z gry: „0 A.D. - Let's Play”, nagranie Fratm, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/3.0/deed.pl">CC BY 3.0</a>, wycięty, wykadrowany i z dodanymi napisami.</p>
+    <p>Pizzeria Bella, Trattoria Nonna Rosa i Mydlarnia Oliwka to marki wymyślone na potrzeby próbek.</p>
+  </div>
+</div></footer>
+
+<script>
+(function(){
+  var film=document.getElementById('film'),kadr=document.getElementById('kadr'),opis=document.getElementById('opis');
+  var poz=[].slice.call(document.querySelectorAll('#lista a')),i=0;
+  function pokaz(n,graj){
+    i=(n+poz.length)%poz.length;var a=poz[i],szer=!!a.dataset.w,plik=a.getAttribute('href');
+    poz.forEach(function(x){x.removeAttribute('aria-current')});a.setAttribute('aria-current','true');
+    film.pause();film.width=szer?1280:720;film.height=szer?720:1280;
+    film.classList.toggle('szer',szer);kadr.classList.toggle('lezy',szer);
+    film.poster=plik.replace('.mp4','.webp');film.src=plik;
+    opis.querySelector('h2').textContent=a.dataset.t;opis.querySelector('p').textContent=a.dataset.o;
+    if(graj){var p=film.play();if(p)p.catch(function(){})}
+  }
+  poz.forEach(function(a,n){a.addEventListener('click',function(e){e.preventDefault();pokaz(n,true);history.replaceState(null,'','#'+a.dataset.id)})});
+  document.getElementById('wstecz').onclick=function(){pokaz(i-1,true)};
+  document.getElementById('dalej').onclick=function(){pokaz(i+1,true)};
+  function zAdresu(){var h=location.hash.slice(1);poz.forEach(function(a,n){if(a.dataset.id===h){pokaz(n,false);document.getElementById('odtw').scrollIntoView({block:'center'})}})}
+  zAdresu();addEventListener('hashchange',zAdresu);
+})();
+</script>
+</body>
+</html>
