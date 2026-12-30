@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pizzeria Bella – pizza z pieca opalanego drewnem, dostawa w 30 minut (strona pokazowa)</title>
+  <meta name="description" content="Neapolitańska pizza z pieca opalanego drewnem. Ciasto dojrzewa 48 godzin, pieczemy ją 90 sekund w 450°C. Na pierwsze zamówienie 20% taniej z kodem BELLA20.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#d7261e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23dc8f3c'/%3E%3Ccircle cx='16' cy='16' r='12' fill='%23f9d46f'/%3E%3Ccircle cx='11' cy='11' r='3' fill='%23b02a1a'/%3E%3Ccircle cx='21' cy='12' r='3' fill='%23b02a1a'/%3E%3Ccircle cx='15' cy='21' r='3' fill='%23b02a1a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pomidor: #d7261e;
+      --pomidor-ciemny: #a91a13;
+      --wegiel: #1f1411;
+      --ciasto: #f6e3c4;
+      --zar: #ff8a1f;
+      --bazylia: #2f7d32;
+      --bialy: #fffaf2;
+      --tekst-max: 34rem;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--wegiel);
+      background: var(--ciasto);
+    }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--zar); outline-offset: 3px; border-radius: 4px; }
+    .wrap { width: min(72rem, 100% - 2.5rem); margin-inline: auto; }
+    h1, h2, h3 { font-family: "Archivo Black", sans-serif; font-weight: 400; line-height: 1.02; letter-spacing: -0.015em; }
+
+    /* przyciski */
+    .btn {
+      display: inline-flex; align-items: center; gap: .6em;
+      padding: .95em 1.6em; border-radius: 999px;
+      font-weight: 700; font-size: 1.05rem; text-decoration: none;
+      transition: transform .15s ease, background-color .15s ease;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn-glowny { background: var(--bialy); color: var(--pomidor); }
+    .btn-glowny:hover { background: #fff; }
+    .btn-drugi { color: var(--bialy); box-shadow: inset 0 0 0 2px rgba(255, 250, 242, .55); }
+    .btn-drugi:hover { box-shadow: inset 0 0 0 2px var(--bialy); }
+    .btn svg { width: 1.1em; height: 1.1em; }
+
+    /* naglowek */
+    .top { background: var(--pomidor); color: var(--bialy); }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; padding-block: 1.1rem; }
+    .logo { font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; font-size: 2rem; line-height: 1; text-decoration: none; }
+    .logo small { display: block; font-family: "Inter", sans-serif; font-style: normal; font-weight: 500; font-size: .72rem; letter-spacing: .06em; opacity: .85; margin-bottom: .2rem; }
+    .top-tel { font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .top-tel span { opacity: .8; font-weight: 500; }
+
+    /* hero */
+    .hero { background: var(--pomidor); color: var(--bialy); padding-bottom: 5rem; overflow: hidden; }
+    .hero .wrap { display: grid; grid-template-columns: 1fr auto; gap: 3.5rem; align-items: center; padding-top: 2.5rem; }
+    .hero h1 { font-size: clamp(2.7rem, 6.4vw, 5.6rem); max-width: 11ch; }
+    .hero p { margin-top: 1.5rem; max-width: var(--tekst-max); font-size: 1.2rem; }
+    .hero p strong { background: var(--bialy); color: var(--pomidor); padding: .05em .4em; border-radius: .3em; white-space: nowrap; }
+    .hero .akcje { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2.2rem; }
+    .telefon-ramka {
+      width: min(19rem, 70vw); aspect-ratio: 9 / 16; border-radius: 2.2rem; overflow: hidden;
+      background: var(--wegiel); border: .55rem solid var(--wegiel);
+      box-shadow: 0 2.5rem 5rem rgba(60, 5, 0, .45);
+    }
+    .telefon-ramka video { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 1.7rem; }
+
+    /* dlaczego */
+    .dlaczego { background: var(--wegiel); color: var(--bialy); padding-block: 5.5rem; }
+    .dlaczego h2 { font-size: clamp(2rem, 4vw, 3rem); max-width: 16ch; }
+    .fakty { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 3rem; list-style: none; }
+    .fakty li { border-top: 2px solid rgba(255, 138, 31, .5); padding-top: 1.2rem; max-width: 22rem; color: rgba(255, 250, 242, .82); }
+    .fakty b { display: block; font-family: "Archivo Black", sans-serif; font-weight: 400; font-size: 1.45rem; line-height: 1.15; color: var(--zar); margin-bottom: .5rem; }
+
+    /* menu */
+    .menu { padding-block: 5.5rem; }
+    .menu-naglowek { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; }
+    .menu h2 { font-size: clamp(2.4rem, 5vw, 3.8rem); color: var(--pomidor); }
+    .menu-naglowek p { max-width: 24rem; }
+    .karta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.2rem 2.5rem; margin-top: 3.2rem; list-style: none; }
+    .pozycja > div { min-width: 0; }
+    @media (max-width: 1100px) { .karta { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .pozycja { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+    .pozycja h3 { font-size: 1.3rem; display: flex; align-items: baseline; gap: .5rem; }
+    .pozycja h3 .kropki { flex: 1; border-bottom: 2px dotted rgba(31, 20, 17, .35); transform: translateY(-.25em); min-width: 1rem; }
+    .pozycja h3 .cena { font-family: "Inter", sans-serif; font-weight: 700; font-size: 1.1rem; white-space: nowrap; }
+    .pozycja p { font-size: .97rem; margin-top: .35rem; color: rgba(31, 20, 17, .78); }
+    .ostra { color: var(--pomidor-ciemny); font-weight: 700; }
+    .foto { width: 7.5rem; aspect-ratio: 1; border-radius: 50%; object-fit: cover; box-shadow: 0 .8rem 1.6rem rgba(0, 0, 0, .2); }
+    /* rysowane dania (widok z góry na talerz) */
+    .rys { position: relative; width: 7.5rem; aspect-ratio: 1; border-radius: 50%;
+      background: radial-gradient(circle, #fffdf7 0 62%, #efe7d6 64%, #fbf7ee 70%);
+      box-shadow: 0 .8rem 1.6rem rgba(60, 40, 20, .2); }
+    .rys::before, .rys::after { content: ""; position: absolute; }
+    .rys-makaron::before { inset: 17%; border-radius: 50%;
+      background: repeating-radial-gradient(circle at 46% 48%, #f4cf6c 0 3px, #e1ad45 4px 5px, #f7d97f 6px 8px); }
+    .rys-makaron::after { inset: 34% 32% 30% 34%; border-radius: 48% 52% 45% 55%;
+      background: radial-gradient(circle at 40% 35%, #b5452a, #7d2414 75%); box-shadow: 0 0 0 3px rgba(125, 36, 20, .35); }
+    .rys-deser::before { inset: 24%; border-radius: 10%;
+      background: radial-gradient(circle, #5a341c 28%, transparent 30%) 0 0 / 7px 7px, linear-gradient(135deg, #8a5634, #6e4127); }
+    .rys-deser::after { width: 10%; height: 10%; left: 58%; top: 30%; border-radius: 50% 0 50% 0; background: #5c9b3a; }
+    .rys-salatka::before { inset: 16%; border-radius: 50%;
+      background: radial-gradient(circle at 30% 35%, #e0452c 0 9%, transparent 10%), radial-gradient(circle at 64% 62%, #e0452c 0 8%, transparent 9%), radial-gradient(circle at 60% 30%, #f6efe0 0 10%, transparent 11%), radial-gradient(circle, #6aa84f, #3f7d2c 80%); }
+    .rys-zupa::before { inset: 14%; border-radius: 50%; background: radial-gradient(circle at 45% 40%, #e9803b, #c4511f 80%); }
+    .rys-zupa::after { width: 12%; height: 6%; left: 44%; top: 44%; border-radius: 50% 0 50% 0; background: #4f8a35; }
+    .znak { width: 7.5rem; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
+      background: var(--pomidor); color: var(--bialy); font-family: "Archivo Black", sans-serif; font-size: 2.6rem; }
+
+    /* rysowana pizza */
+    .pz { position: relative; width: 7.5rem; aspect-ratio: 1; border-radius: 50%;
+      background: radial-gradient(circle at 46% 42%, #f2bd68 0%, #dc8f3c 72%, #b0632a 100%);
+      box-shadow: 0 .8rem 1.6rem rgba(90, 40, 10, .25); }
+    .pz::before { content: ""; position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle, #d8402a, #a82615); }
+    .pz::after { content: ""; position: absolute; inset: 11.5%; border-radius: 50%;
+      background: radial-gradient(circle at 50% 50%, #f9d46f, #efb84b 78%, #dc8a31 100%); }
+    .pz.biala::before { background: #f3e4bf; }
+    .pz.biala::after { background: radial-gradient(circle at 50% 50%, #fbf0d2, #f2dca2 80%, #e2bb6c 100%); }
+    .pz.margherita::after { background: radial-gradient(circle at 50% 50%, #e0452c, #c8321c 80%, #a8261a 100%); }
+    .pz i { position: absolute; z-index: 1; border-radius: 50%; }
+    .t-salami { width: 17%; height: 17%; background: radial-gradient(circle at 38% 34%, #df5338 0 28%, #b02a1a 62%, #7a150c 100%); }
+    .t-ostre { width: 15%; height: 15%; background: radial-gradient(circle at 38% 34%, #c43a24 0 25%, #8e1d10 65%, #5c0f07 100%); }
+    .t-bazylia { width: 13%; height: 7%; border-radius: 50% 0 50% 0 !important; background: linear-gradient(135deg, #4caf50, #2f7d32); }
+    .t-mozz { width: 18%; height: 16%; background: radial-gradient(circle at 45% 40%, #fffdf6, #f4ead3 80%); }
+    .t-grzyb { width: 14%; height: 12%; background: radial-gradient(circle at 50% 35%, #e9d7bd 0 40%, #b89a76 75%, #8d7152 100%); }
+    .t-oliwka { width: 8%; height: 8%; background: radial-gradient(circle, transparent 0 32%, #2b2522 36% 100%); }
+    .t-szynka { width: 19%; height: 13%; border-radius: 40% !important; background: linear-gradient(160deg, #f4a3a0, #dc7d7b); }
+    .t-gorgo { width: 13%; height: 13%; background: radial-gradient(circle at 40% 40%, #f3f1e8, #c9d0c8 70%, #9aa89f 100%); }
+    .t-parm { width: 9%; height: 9%; background: #f1d38a; }
+    .t-chili { width: 12%; height: 5%; border-radius: 50% !important; background: #e33b1f; }
+    .t-cukinia { width: 16%; height: 16%; background: radial-gradient(circle, #e9f0c6 0 55%, #4f8a35 60% 100%); }
+    .t-baklazan { width: 17%; height: 17%; background: radial-gradient(circle, #f0e2c0 0 55%, #4b2a4a 60% 100%); }
+    .t-papryka { width: 15%; height: 6%; border-radius: 50% !important; background: #f2b31b; }
+    .t-rukola { width: 14%; height: 6%; border-radius: 50% 0 50% 0 !important; background: #5d9b3a; }
+
+    /* oferta */
+    .oferta { background: var(--pomidor); color: var(--bialy); padding-block: 4.5rem; }
+    .oferta .wrap { display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center; }
+    .oferta h2 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); }
+    .oferta p { margin-top: 1rem; max-width: var(--tekst-max); font-size: 1.1rem; }
+    .kupon {
+      position: relative; background: var(--bialy); color: var(--wegiel);
+      padding: 1.6rem 2.4rem; border-radius: 1rem; text-align: center;
+      outline: 2px dashed rgba(215, 38, 30, .45); outline-offset: -.6rem;
+    }
+    .kupon::before, .kupon::after { content: ""; position: absolute; top: 50%; width: 1.6rem; height: 1.6rem; margin-top: -.8rem; border-radius: 50%; background: var(--pomidor); }
+    .kupon::before { left: -.8rem; } .kupon::after { right: -.8rem; }
+    .kupon .proc { font-family: "Archivo Black", sans-serif; font-size: 3.4rem; line-height: 1; color: var(--pomidor); }
+    .kupon .kod { display: block; margin-top: .4rem; font-weight: 700; font-size: 1.25rem; letter-spacing: .08em; }
+    .kupon button {
+      margin-top: .9rem; font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer;
+      background: var(--wegiel); color: var(--bialy); border: 0; padding: .55em 1.2em; border-radius: 999px;
+    }
+
+    /* informacje */
+    .info { padding-block: 5.5rem; }
+    .info-siatka { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+    .info h2 { font-size: 1.5rem; color: var(--pomidor); margin-bottom: .8rem; }
+    .info dl { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1.2rem; }
+    .info dt { font-weight: 700; }
+    .info address { font-style: normal; }
+
+    /* final */
+    .final { background: var(--wegiel); color: var(--bialy); padding-block: 5rem; text-align: center; }
+    .final h2 { font-size: clamp(2.4rem, 6vw, 4.6rem); }
+    .final a.tel { display: inline-block; margin-top: 1.6rem; font-family: "Archivo Black", sans-serif; font-size: clamp(1.8rem, 5vw, 3rem); color: var(--zar); text-decoration: none; }
+    .final a.tel:hover { text-decoration: underline; text-underline-offset: .15em; }
+    .final p { margin-top: .6rem; color: rgba(255, 250, 242, .7); }
+    footer { background: var(--wegiel); color: rgba(255, 250, 242, .5); font-size: .85rem; padding: 1.5rem 0 2.5rem; text-align: center; border-top: 1px solid rgba(255, 250, 242, .08); }
+
+    /* pasek zamowienia na telefonie */
+    .pasek { display: none; }
+
+    @media (max-width: 900px) {
+      .hero .wrap { grid-template-columns: 1fr; gap: 3rem; }
+      .telefon-ramka { justify-self: center; }
+      .fakty, .info-siatka { grid-template-columns: 1fr 1fr; }
+      .oferta .wrap { grid-template-columns: 1fr; }
+      .kupon { justify-self: start; }
+    }
+    @media (max-width: 620px) {
+      body { padding-bottom: 4.6rem; }
+      .top-tel span { display: none; }
+      .hero { padding-bottom: 3.5rem; }
+      .hero p { font-size: 1.08rem; }
+      .fakty, .karta, .info-siatka { grid-template-columns: 1fr; }
+      .dlaczego, .menu, .info { padding-block: 4rem; }
+      .pozycja { grid-template-columns: 5.5rem 1fr; }
+      .pz, .foto, .znak, .rys { width: 5.5rem; }
+      .znak { font-size: 2rem; }
+      .pasek {
+        display: flex; position: fixed; left: .75rem; right: .75rem; bottom: .75rem; z-index: 10;
+        justify-content: center; background: var(--wegiel); color: var(--bialy);
+        border-radius: 999px; padding: .95rem; font-weight: 700; text-decoration: none;
+        box-shadow: 0 .6rem 1.6rem rgba(0, 0, 0, .3);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="demo" style="background:#0A2038;color:#fff;font-size:1rem"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:center;padding-block:8px"><span>Strona pokazowa. Lokal, telefon i ceny są wymyślone.</span><a href="./#strony" style="min-height:44px;display:inline-flex;align-items:center;font-weight:700">Wróć do CloudCode Studio</a></div></div>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="#"><small>Pizzeria</small>Bella</a>
+      <a class="top-tel" href="#demo"><span>Zamówienia: </span>123 456 789</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Pizza z pieca opalanego drewnem. U ciebie w 30 minut.</h1>
+          <p>Ciasto dojrzewa dwa dni, a w piecu spędza półtorej minuty. Na pierwsze zamówienie masz 20% taniej z kodem <strong>BELLA20</strong>.</p>
+          <div class="akcje">
+            <a class="btn btn-glowny" href="#demo">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+              Zadzwoń i zamów
+            </a>
+            <a class="btn btn-drugi" href="#menu">Zobacz menu</a>
+          </div>
+        </div>
+        <div class="telefon-ramka">
+          <video id="reklama" src="bella.mp4" poster="bella.webp" muted loop playsinline autoplay preload="metadata" aria-label="Krótki film reklamowy: Pizzeria Bella"></video>
+        </div>
+      </div>
+    </section>
+
+    <section class="dlaczego" aria-labelledby="dlaczego-tytul">
+      <div class="wrap">
+        <h2 id="dlaczego-tytul">Skąd się bierze ten smak</h2>
+        <ul class="fakty">
+          <li><b>Ciasto rośnie 48 godzin</b>Długie dojrzewanie daje lekki, pełen bąbli brzeg i środek, który się nie klei.</li>
+          <li><b>90 sekund w 450°C</b>Piec opalamy bukiem. Pizza wychodzi z przypieczonymi plamkami na brzegu, tak jak w Neapolu.</li>
+          <li><b>Składniki z Włoch</b>Mąka typu 00, pomidory San Marzano i mozzarella fior di latte. Bazylię dokładamy po upieczeniu.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="menu" id="menu" aria-labelledby="menu-tytul">
+      <div class="wrap">
+        <div class="menu-naglowek">
+          <h2 id="menu-tytul">Menu</h2>
+          <p>Wszystkie pizze mają 32 cm. Dowóz jest za darmo przy zamówieniu od 60 zł.</p>
+        </div>
+        <ul class="karta">
+          <li class="pozycja"><div class="pz margherita" data-kind="margherita" aria-hidden="true"></div>
+            <div><h3>Margherita <span class="kropki"></span> <span class="cena">32 zł</span></h3>
+            <p>Sos z pomidorów San Marzano, fior di latte, bazylia, oliwa.</p></div></li>
+          <li class="pozycja"><div class="pz" data-kind="pepperoni" aria-hidden="true"></div>
+            <div><h3>Pepperoni <span class="kropki"></span> <span class="cena">38 zł</span></h3>
+            <p>Sos pomidorowy, mozzarella, salami pepperoni, oregano.</p></div></li>
+          <li class="pozycja"><div class="pz" data-kind="capricciosa" aria-hidden="true"></div>
+            <div><h3>Capricciosa <span class="kropki"></span> <span class="cena">41 zł</span></h3>
+            <p>Szynka cotto, pieczarki, czarne oliwki, mozzarella.</p></div></li>
+          <li class="pozycja"><div class="pz biala" data-kind="formaggi" aria-hidden="true"></div>
+            <div><h3>Quattro formaggi <span class="kropki"></span> <span class="cena">42 zł</span></h3>
+            <p>Bez sosu: mozzarella, gorgonzola, parmezan, pecorino.</p></div></li>
+          <li class="pozycja"><div class="pz" data-kind="diavola" aria-hidden="true"></div>
+            <div><h3>Diavola <span class="kropki"></span> <span class="cena">40 zł</span></h3>
+            <p>Ostre salami, nduja, świeże chili, odrobina miodu. <span class="ostra">Ostra.</span></p></div></li>
+          <li class="pozycja"><div class="pz" data-kind="ortolana" aria-hidden="true"></div>
+            <div><h3>Ortolana <span class="kropki"></span> <span class="cena">37 zł</span></h3>
+            <p>Grillowana cukinia, bakłażan, papryka, rukola. Wegetariańska.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="oferta" aria-labelledby="oferta-tytul">
+      <div class="wrap">
+        <div>
+          <h2 id="oferta-tytul">Pierwsze zamówienie 20% taniej</h2>
+          <p>Podaj kod przy zamawianiu przez telefon. Rabat obejmuje całe pierwsze zamówienie, także dowóz.</p>
+        </div>
+        <div class="kupon">
+          <div class="proc">−20%</div>
+          <span class="kod" id="kod">BELLA20</span>
+          <button type="button" id="kopiuj">Skopiuj kod</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="info" aria-label="Godziny, dowóz i adres">
+      <div class="wrap info-siatka">
+        <div>
+          <h2>Godziny otwarcia</h2>
+          <dl>
+            <dt>pon.–czw.</dt><dd>12:00–22:00</dd>
+            <dt>pt.–sob.</dt><dd>12:00–23:00</dd>
+            <dt>niedz.</dt><dd>13:00–21:00</dd>
+          </dl>
+        </div>
+        <div>
+          <h2>Dowóz</h2>
+          <p>Dowozimy do 5 km od pizzerii, zwykle w 30 minut. Od 60 zł dowóz jest za darmo, poniżej kosztuje 6 zł.</p>
+        </div>
+        <div>
+          <h2>Na miejscu</h2>
+          <address>ul. Piekarska 12<br>Wejście od podwórza, 24 miejsca przy stołach</address>
+        </div>
+      </div>
+    </section>
+
+    <section class="final" aria-labelledby="final-tytul">
+      <h2 id="final-tytul">Głodny? Zadzwoń.</h2>
+      <a class="tel" href="#demo">123 456 789</a>
+      <p>Odbieramy w godzinach otwarcia. Kod BELLA20 działa przy pierwszym zamówieniu.</p>
+    </section>
+  </main>
+
+  <footer>Pizzeria Bella to marka demonstracyjna. Strona i film pokazują, jak może wyglądać pakiet dla lokalnej restauracji.</footer>
+
+  <a class="pasek" href="#demo">Zadzwoń i zamów: 123 456 789</a>
+
+  <script>
+    // dodatki na rysowanych pizzach (stałe pozycje w procentach: lewo, góra, obrót)
+    const dodatki = {
+      margherita: [["mozz", 24, 26], ["mozz", 56, 22], ["mozz", 62, 56], ["mozz", 28, 58], ["bazylia", 44, 40, 30], ["bazylia", 40, 66, -20], ["bazylia", 66, 40, 70]],
+      pepperoni: [["salami", 25, 20], ["salami", 57, 20], ["salami", 68, 50], ["salami", 40, 42], ["salami", 17, 52], ["salami", 45, 69]],
+      capricciosa: [["szynka", 22, 26, 20], ["szynka", 56, 60, -30], ["grzyb", 58, 24], ["grzyb", 30, 58], ["grzyb", 46, 44], ["oliwka", 70, 44], ["oliwka", 24, 44], ["oliwka", 44, 72], ["oliwka", 50, 26]],
+      formaggi: [["gorgo", 26, 28], ["gorgo", 60, 58], ["gorgo", 34, 62], ["parm", 58, 28], ["parm", 46, 46], ["parm", 22, 50], ["parm", 70, 42], ["mozz", 46, 20]],
+      diavola: [["ostre", 24, 24], ["ostre", 58, 22], ["ostre", 66, 54], ["ostre", 30, 58], ["ostre", 48, 44], ["chili", 42, 30, 40], ["chili", 56, 68, -30], ["chili", 20, 44, 80]],
+      ortolana: [["cukinia", 24, 26], ["cukinia", 58, 56], ["baklazan", 56, 22], ["baklazan", 26, 56], ["papryka", 44, 44, 30], ["papryka", 62, 40, -40], ["rukola", 38, 30, 20], ["rukola", 44, 68, -30]]
+    };
+    document.querySelectorAll(".pz[data-kind]").forEach((pz) => {
+      (dodatki[pz.dataset.kind] || []).forEach(([typ, x, y, rot = 0]) => {
+        const el = document.createElement("i");
+        el.className = "t-" + typ;
+        el.style.left = x + "%";
+        el.style.top = y + "%";
+        if (rot) el.style.rotate = rot + "deg";
+        pz.appendChild(el);
+      });
+    });
+
+    // kopiowanie kodu rabatowego
+    const przycisk = document.getElementById("kopiuj");
+    przycisk.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("BELLA20");
+        przycisk.textContent = "Skopiowano";
+      } catch {
+        przycisk.textContent = "Kod: BELLA20";
+      }
+    });
+
+    // bez ruchu dla osób, które wyłączyły animacje
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const v = document.getElementById("reklama");
+      v.removeAttribute("autoplay");
+      v.pause();
+      v.controls = true;
+    }
+  </script>
+</body>
+</html>

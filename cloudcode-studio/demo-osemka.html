@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ósemka, serwis rowerowy (strona pokazowa)</title>
+<meta name="description" content="Strona pokazowa CloudCode Studio: serwis rowerowy z kalkulatorem ceny naprawy.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#C7B5FF">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap">
+<style>
+:root{--lila:#C7B5FF;--sliwka:#2A1145;--pomar:#FF6B2C;--jasny:#F4EFFF;--cichy:#5B4478;--bok:clamp(20px,5vw,64px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1.125rem/1.5 Gabarito,system-ui,sans-serif;color:var(--sliwka);background:var(--lila)}
+::selection{background:var(--sliwka);color:var(--lila)}
+h1,h2,h3{line-height:1;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--sliwka);outline-offset:3px;border-radius:6px}
+.w{max-width:1240px;margin-inline:auto;padding-inline:var(--bok)}
+.pokaz{background:var(--sliwka);color:#fff;font-size:1rem}
+.pokaz .w{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:center;padding-block:8px}
+.pokaz a{min-height:44px;display:inline-flex;align-items:center;font-weight:700}
+.pokaz :focus-visible,.finisz :focus-visible{outline-color:var(--pomar)}
+header.w{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:20px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:900;font-size:1.65rem;letter-spacing:-.03em;text-decoration:none}
+.logo svg{width:30px;height:46px}
+header .tel{font-weight:700;font-size:1.2rem;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.start{position:relative;overflow:hidden}
+.start .w{padding-top:clamp(24px,4vw,52px)}
+h1{font-size:clamp(3rem,8.4vw,6rem);max-width:12ch;font-weight:900;letter-spacing:-.035em;line-height:.94}
+.start p{font-size:1.3rem;line-height:1.42;max-width:36ch;margin-top:24px}
+.guzik{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 28px;border-radius:14px;background:var(--sliwka);color:#fff;font:inherit;font-weight:700;font-size:1.15rem;text-decoration:none;border:0;cursor:pointer;transition:background-color .18s}
+.guzik:hover{background:#45206E}
+.start .guzik{margin-top:28px}
+.rower{display:block;width:min(100%,900px);height:auto;margin:clamp(8px,2vw,24px) auto -6px}
+.kolo{transform-box:fill-box;transform-origin:center;rotate:var(--kat,0deg)}
+.cennik{background:var(--jasny);padding-block:clamp(64px,9vw,120px)}
+h2{font-size:clamp(2.2rem,5vw,3.8rem)}
+.uklad{display:grid;gap:36px;margin-top:40px}
+fieldset{border:0;padding:0;min-width:0}
+legend{padding:0;font-size:1.2rem;color:var(--cichy);max-width:52ch}
+.poz{display:grid;grid-template-columns:32px 1fr auto;gap:16px;align-items:center;min-height:68px;padding:12px 0;border-bottom:2px solid #DCCFFA;cursor:pointer}
+.poz:first-of-type{margin-top:14px}
+.poz input{appearance:none;width:32px;height:32px;border:2.5px solid var(--sliwka);border-radius:9px;margin:0;display:grid;place-items:center;cursor:pointer;background:#fff;transition:background-color .15s}
+.poz input:checked{background:var(--pomar)}
+.poz input:checked::after{content:"";width:9px;height:16px;border:solid var(--sliwka);border-width:0 4px 4px 0;rotate:42deg;translate:0 -2px}
+.poz b{font-size:1.25rem;font-weight:700;display:block;line-height:1.2}
+.poz span span{color:var(--cichy);font-size:1.05rem}
+.poz .cena{font-weight:700;font-size:1.25rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.suma{background:var(--pomar);border-radius:26px;padding:clamp(24px,4vw,40px);align-self:start}
+.suma output{display:block;font-size:clamp(4rem,9vw,6rem);font-weight:900;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;margin-top:10px}
+.suma p{margin-top:12px;max-width:34ch}
+.suma .guzik{margin-top:24px;width:100%}
+.jak{padding-block:clamp(64px,9vw,120px)}
+.jak .kol{display:grid;gap:36px;margin-top:40px}
+.jak h3{font-size:1.6rem}
+.jak p{margin-top:10px;max-width:38ch}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 24px;margin-top:10px;font-variant-numeric:tabular-nums}
+dt{font-weight:700}
+.finisz{background:var(--sliwka);color:#fff;padding-block:clamp(56px,8vw,96px)}
+.finisz a.tel{display:inline-block;font-size:clamp(2.8rem,9vw,6rem);font-weight:900;letter-spacing:-.035em;line-height:1;color:var(--lila);margin-top:18px;text-decoration:none;white-space:nowrap}
+.finisz a.tel:hover{color:var(--pomar)}
+.finisz small{display:block;font-size:1rem;margin-top:36px;color:#CDBCEB;max-width:60ch}
+@media(min-width:880px){
+.uklad{grid-template-columns:1.35fr 1fr;gap:64px}.suma{position:sticky;top:28px}
+.jak .kol{grid-template-columns:repeat(3,1fr);gap:48px}
+.start .w{display:grid;grid-template-columns:1fr auto;align-items:end;gap:48px}.start p{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.kolo{rotate:none}}
+</style>
+</head>
+<body>
+<div class="pokaz" id="demo"><div class="w"><span>Strona pokazowa. Firma, telefon i ceny są wymyślone.</span><a href="./#strony">Wróć do CloudCode Studio</a></div></div>
+<header class="w">
+  <a class="logo" href="#demo"><svg viewBox="0 0 60 92" fill="none" stroke="currentColor" stroke-width="13" aria-hidden="true"><circle cx="30" cy="25" r="18"/><circle cx="30" cy="66" r="19.5"/></svg>Ósemka</a>
+  <a class="tel" href="#demo">123 456 789</a>
+</header>
+<main>
+<section class="start">
+  <div class="w">
+    <h1>Rower oddajesz dziś, jedziesz jutro</h1>
+    <div><p>Hamulce, przerzutki, przebite dętki i pogięte koła. Cenę znasz, zanim przyjedziesz.</p><a class="guzik" href="#cennik">Policz cenę naprawy</a></div>
+  </div>
+  <svg class="rower" viewBox="0 0 900 480" role="img" aria-label="Rysunek roweru z pomarańczową ramą">
+    <defs><g id="szp" stroke="#2A1145" stroke-width="3"><path d="M0-128V128M-128 0H128M-90.500-90.500 90.500 90.500M90.500-90.500-90.500 90.500M-49-118 49 118M49-118-49 118M-118-49 118 49M-118 49 118-49"/></g></defs>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g class="kolo"><circle cx="210" cy="330" r="136" stroke="#2A1145" stroke-width="18"/><use href="#szp" x="210" y="330"/><rect x="206" y="206" width="8" height="26" rx="3" fill="#FF6B2C"/></g>
+      <g class="kolo"><circle cx="690" cy="330" r="136" stroke="#2A1145" stroke-width="18"/><use href="#szp" x="690" y="330"/><rect x="686" y="206" width="8" height="26" rx="3" fill="#FF6B2C"/></g>
+      <path stroke="#2A1145" stroke-width="7" d="M210 312 412 294M210 348 412 366"/>
+      <path stroke="#FF6B2C" stroke-width="20" d="M210 330 412 330 346 138 210 330M352 156 604 138M412 330 616 176M596 112 620 190 690 330"/>
+      <path stroke="#2A1145" stroke-width="16" d="M346 138 332 96M592 98 574 58H640Q664 60 660 84"/>
+      <path stroke="#2A1145" stroke-width="24" d="M288 90H376"/>
+      <circle cx="412" cy="330" r="36" stroke="#2A1145" stroke-width="13" fill="#C7B5FF"/>
+      <path stroke="#2A1145" stroke-width="12" d="M412 330 452 402M430 404H476M412 330 372 258M350 256H396"/>
+      <circle cx="210" cy="330" r="16" fill="#2A1145"/><circle cx="690" cy="330" r="14" fill="#2A1145"/>
+    </g>
+  </svg>
+</section>
+<section class="cennik" id="cennik"><div class="w">
+  <h2>Co się zepsuło?</h2>
+  <form class="uklad" id="licz">
+    <fieldset><legend>Zaznacz usterki, a cena policzy się sama. Części doliczamy osobno, po Twojej zgodzie.</legend>
+      <label class="poz"><input type="checkbox" value="90" checked><span><b>Przegląd przed sezonem</b><span>smarowanie, regulacja, dokręcenie śrub</span></span><span class="cena">90 zł</span></label>
+      <label class="poz"><input type="checkbox" value="25"><span><b>Wymiana dętki</b><span>jedno koło</span></span><span class="cena">25 zł</span></label>
+      <label class="poz"><input type="checkbox" value="35" checked><span><b>Regulacja hamulców</b><span>przód i tył</span></span><span class="cena">35 zł</span></label>
+      <label class="poz"><input type="checkbox" value="40"><span><b>Regulacja przerzutek</b><span>z czyszczeniem napędu</span></span><span class="cena">40 zł</span></label>
+      <label class="poz"><input type="checkbox" value="45"><span><b>Centrowanie koła</b><span>gdy zrobiła się ósemka</span></span><span class="cena">45 zł</span></label>
+      <label class="poz"><input type="checkbox" value="50"><span><b>Wymiana łańcucha</b><span>ze sprawdzeniem kasety</span></span><span class="cena">50 zł</span></label>
+    </fieldset>
+    <div class="suma"><h3>Robocizna razem</h3><output id="suma" aria-live="polite">125 zł</output><p id="ile">2 zaznaczone usługi. Odbiór następnego dnia roboczego po 15:00.</p><a class="guzik" href="#telefon">Umów rower</a></div>
+  </form>
+</div></section>
+<section class="jak"><div class="w">
+  <h2>Przyjedź albo przyprowadź</h2>
+  <div class="kol">
+    <div><h3>Godziny</h3><dl><dt>pon.–pt.</dt><dd>9:00–18:00</dd><dt>sob.</dt><dd>9:00–14:00</dd><dt>niedz.</dt><dd>zamknięte</dd></dl></div>
+    <div><h3>Adres</h3><p>ul. Szprychowa 8, wejście od podwórka. Rower możesz oprzeć przy zielonej bramie.</p></div>
+    <div><h3>Odbiór z domu</h3><p>W promieniu 5 km przyjeżdżamy po rower za 20 zł. Zadzwoń dzień wcześniej.</p></div>
+  </div>
+</div></section>
+</main>
+<footer class="finisz" id="telefon"><div class="w"><h2>Zadzwoń i podaj, co stuka</h2><a class="tel" href="#demo">123 456 789</a><small>Serwis Ósemka nie istnieje. Tę stronę zrobiło CloudCode Studio, żeby pokazać, jak może wyglądać strona małego warsztatu.</small></div></footer>
+<script>
+(function(){
+  var f=document.getElementById('licz'),s=document.getElementById('suma'),i=document.getElementById('ile');
+  f.addEventListener('submit',function(e){e.preventDefault()});
+  function licz(){var z=[].slice.call(f.querySelectorAll('input:checked')),n=z.length,r=z.reduce(function(a,x){return a+ +x.value},0);
+    s.textContent=r+' zł';
+    i.textContent=n?(n===1?'1 zaznaczona usługa':n<5?n+' zaznaczone usługi':n+' zaznaczonych usług')+'. Odbiór następnego dnia roboczego po 15:00.':'Zaznacz przynajmniej jedną usługę z listy.'}
+  f.addEventListener('change',licz);licz();
+  var k=document.querySelectorAll('.kolo'),t=false;
+  addEventListener('scroll',function(){if(t)return;t=true;requestAnimationFrame(function(){k.forEach(function(x){x.style.setProperty('--kat',scrollY*.42+'deg')});t=false})},{passive:true});
+})();
+</script>
+</body>
+</html>
