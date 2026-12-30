@@ -93,6 +93,10 @@ section[id],footer[id]{scroll-margin-top:0}
 .siatka img:first-child{grid-column:1/-1}
 .ciemne p{color:#D9E8F3}
 
+.mecze{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(min(66vw,250px),1fr);gap:16px;margin-top:clamp(36px,5vw,64px);padding:0 var(--bok);margin-inline:auto;max-width:1560px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--bok)}
+.mecze li{scroll-snap-align:start}.mecze img{width:100%;height:auto;aspect-ratio:4/5;border-radius:12px}
+.grafiki{background:#DDF4FB}.grafiki .guzik:hover{background:var(--ziel)}.grafiki .guzik{margin-top:24px}
+
 .zielone{background:var(--ziel)}
 .sklep{display:grid;gap:44px}
 .sklep p{margin-top:20px}
@@ -158,7 +162,7 @@ dialog button svg{width:26px;height:52px}
 <div class="pole">
 <header class="w gora">
   <a class="znak" href="#"><svg viewBox="0 0 720 340" aria-hidden="true"><g fill="none" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"><path stroke="#0A2038" d="M168 32 32 168 168 304M552 32 688 168 552 304"/><path stroke="#fff" d="M280 176 344 240 456 96"/></g></svg><span translate="no">CloudCode Studio</span></a>
-  <nav aria-label="Menu"><a href="#strony">Strony</a><a href="#miniatury">Miniatury</a><a href="#sklepy">Sklepy</a><a href="#kontakt">Kontakt</a></nav>
+  <nav aria-label="Menu"><a href="#strony">Strony</a><a href="#miniatury">Miniatury</a><a href="#mecze">Grafiki</a><a href="#sklepy">Sklepy</a><a href="#kontakt">Kontakt</a></nav>
 </header>
 <main id="tresc">
 <section aria-label="Filmy">
@@ -206,6 +210,17 @@ dialog button svg{width:26px;height:52px}
   </div>
 </div></section>
 
+<section class="blok grafiki" id="mecze">
+  <div class="w wstep2"><h2>Grafiki meczowe dla klubu</h2><div><p>Zapowiedź, skład, gol, wynik i tabela w jednym stylu. Szablon możesz wypróbować: wpisz swój klub, zmień kolory i pobierz obrazek na post albo relację.</p><a class="guzik" href="grafiki-meczowe.html">Wpisz swój klub</a></div></div>
+  <ul class="mecze" tabindex="0" aria-label="Przykłady grafik meczowych">
+    <li><img src="mecz-zapowiedz.webp" width="720" height="900" loading="lazy" alt="Zapowiedź meczu Zimorodek – Kometa Łąkowo: rysunek nurkującego ptaka, data i godzina"></li>
+    <li><img src="mecz-sklad.webp" width="720" height="900" loading="lazy" alt="Skład drużyny: jedenaście numerów i nazwisk"></li>
+    <li><img src="mecz-gol.webp" width="720" height="900" loading="lazy" alt="Grafika po golu: wielki napis GOOOL, strzelec i 67. minuta"></li>
+    <li><img src="mecz-wynik.webp" width="720" height="900" loading="lazy" alt="Wynik końcowy 3:1 z nazwiskami strzelców"></li>
+    <li><img src="mecz-tabela.webp" width="720" height="900" loading="lazy" alt="Tabela ligowa z wyróżnionym Zimorodkiem"></li>
+  </ul>
+</section>
+
 <section class="blok zielone" id="sklepy"><div class="w sklep">
   <div>
     <h2>Cennik sprawdzony przed importem</h2>
@@ -241,7 +256,7 @@ dialog button svg{width:26px;height:52px}
   </div>
   <div class="zrodla">
     <p>Muzyka w reklamach pizzerii i mydlarni oraz w poradzie z lektorem: „Funky - Upbeat Loop”, ispeakwaves (<a href="https://freesound.org/people/ispeakwaves/sounds/384932/">freesound.org</a>), <a href="https://creativecommons.org/licenses/by/4.0/deed.pl">CC BY 4.0</a>, skrócona. Zdjęcie mydła: DimiTalen, Wikimedia Commons, CC0. Klip z gry: „0 A.D. - Let's Play”, nagranie Fratm, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/3.0/deed.pl">CC BY 3.0</a>, wycięty, wykadrowany i z dodanymi napisami. Wywiad z dr Hannah Cloke: The Royal Society, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/3.0/deed.pl">CC BY 3.0</a>, wycięty, wykadrowany, z dodanym nagłówkiem i napisami.</p>
-    <p>Pizzeria Bella, Trattoria Nonna Rosa, serwis Ósemka i Mydlarnia Oliwka to marki wymyślone na potrzeby próbek.</p>
+    <p>Pizzeria Bella, Trattoria Nonna Rosa, serwis Ósemka, Mydlarnia Oliwka i KS Zimorodek to marki wymyślone na potrzeby próbek.</p>
   </div>
 </div></footer>
 

@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grafiki meczowe: wpisz wynik i pobierz obrazek | CloudCode Studio</title>
+<meta name="description" content="Szablony grafik dla klubu piłkarskiego: zapowiedź, skład, gol, wynik i tabela. Zmień kolory i dane, pobierz PNG na post albo relację.">
+<meta name="theme-color" content="#5DD9F5">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Sofia+Sans+Extra+Condensed:wght@700;900&display=swap">
+<style>
+:root{--granat:#0A2038;--cyjan:#5DD9F5;--ziel:#7FEC96;--linia:#7F98AC;--bok:max(clamp(20px,4vw,56px),calc((100vw - 1320px)/2))}
+*{box-sizing:border-box;margin:0}
+body{font:400 1.0625rem/1.5 Archivo,system-ui,sans-serif;color:var(--granat);background:#fff}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--granat);outline-offset:3px;border-radius:6px}
+.gora{background:var(--cyjan);padding:16px var(--bok) clamp(28px,4vw,48px)}
+.gora>a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+h1{font-weight:800;font-stretch:118%;font-size:clamp(2.1rem,4.6vw,4rem);line-height:1;letter-spacing:-.03em;margin-top:18px;max-width:17ch;text-wrap:balance}
+.gora p{margin-top:16px;max-width:56ch;font-size:1.15rem;text-wrap:pretty}
+main{display:grid;gap:32px;padding:clamp(24px,3.4vw,48px) var(--bok) 72px}
+.podglad{min-width:0}
+canvas{display:block;width:auto;height:auto;max-width:100%;max-height:min(78vh,900px);margin-inline:auto;border-radius:10px;box-shadow:0 14px 44px rgb(10 32 56/.24)}
+.rzad{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+button{font:inherit;font-weight:700;min-height:52px;padding:10px 24px;border-radius:12px;border:0;background:var(--granat);color:#fff;cursor:pointer;transition:background-color .18s,color .18s}
+button:hover{background:var(--ziel);color:var(--granat)}
+button.lekki{background:none;color:var(--granat);box-shadow:inset 0 0 0 2px var(--granat)}
+button.lekki:hover{background:var(--ziel)}
+.stan{min-height:1.6em;text-align:center;margin-top:10px}
+fieldset{border:0;padding:0;margin:0 0 30px;min-width:0}
+legend{font-weight:800;font-stretch:112%;font-size:1.3rem;letter-spacing:-.01em;margin-bottom:14px;padding:0}
+.wybor{display:flex;flex-wrap:wrap;gap:8px}
+.wybor label{position:relative;display:inline-flex}
+.wybor input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.wybor span{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;border-radius:10px;background:#E4F7FC;font-weight:600;transition:background-color .18s}
+.wybor label:hover span{background:var(--cyjan)}
+.wybor input:checked+span{background:var(--granat);color:#fff}
+.wybor input:focus-visible+span{outline:3px solid var(--granat);outline-offset:3px}
+.pola{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}
+.pola>label{display:grid;gap:6px;font-weight:600;align-content:start}
+.pola .cale{grid-column:1/-1}
+.pola small{font-weight:400;font-size:.95rem}
+input:not([type=radio]),textarea,select{font:inherit;color:inherit;width:100%;min-height:50px;padding:10px 12px;border:2px solid var(--linia);border-radius:10px;background:#fff}
+input:hover,textarea:hover,select:hover{border-color:var(--granat)}
+textarea{resize:vertical;line-height:1.45}
+input[type=color]{padding:5px;cursor:pointer}
+input[type=file]{padding:9px;font-size:1rem}
+[hidden]{display:none!important}
+.koniec{padding:0 var(--bok) 56px}.koniec p{max-width:62ch}
+.koniec p+p{margin-top:10px}
+body.sam{background:none}body.sam>:not(main),body.sam form,body.sam .rzad,body.sam .stan{display:none}
+body.sam main{padding:0;display:block}body.sam canvas{max-width:none;max-height:none;border-radius:0;box-shadow:none;margin:0}
+@media(min-width:960px){main{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:start}.podglad{order:2;position:sticky;top:24px}}
+@media(max-width:959px){main{display:flex;flex-direction:column}.podglad{display:contents}canvas{position:sticky;top:10px;z-index:1;max-height:42vh;align-self:center;margin:0;border-radius:0;box-shadow:0 0 0 100vmax #fff;clip-path:inset(-10px -100vmax)}form{order:1}.rzad{order:2;margin:0}.stan{order:3;margin:0}input,textarea,select{scroll-margin-top:46vh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="gora">
+  <a href="./">Wróć do portfolio CloudCode Studio</a>
+  <h1>Wpisz wynik i pobierz grafikę meczową</h1>
+  <p>Pięć szablonów w kolorach klubu, na post i na relację. Poniżej KS Zimorodek, klub wymyślony na potrzeby próbki. Wpisz swój.</p>
+</header>
+<main>
+  <section class="podglad" aria-label="Podgląd grafiki">
+    <canvas id="k" width="1080" height="1350" role="img" aria-label="Podgląd grafiki meczowej"></canvas>
+    <div class="rzad"><button type="button" id="pobierz">Pobierz tę grafikę</button><button type="button" id="wszystkie" class="lekki">Pobierz wszystkie pięć</button></div>
+    <p class="stan" id="stan" role="status"></p>
+  </section>
+  <form id="f" autocomplete="off">
+    <fieldset><legend>Grafika</legend>
+      <div class="wybor">
+        <label><input type="radio" name="typ" value="zapowiedz" checked><span>Zapowiedź</span></label>
+        <label><input type="radio" name="typ" value="sklad"><span>Skład</span></label>
+        <label><input type="radio" name="typ" value="gol"><span>Gol</span></label>
+        <label><input type="radio" name="typ" value="wynik"><span>Wynik</span></label>
+        <label><input type="radio" name="typ" value="tabela"><span>Tabela</span></label>
+      </div>
+      <div class="wybor" style="margin-top:12px">
+        <label><input type="radio" name="fmt" value="post" checked><span>Post 4:5</span></label>
+        <label><input type="radio" name="fmt" value="relacja"><span>Relacja 9:16</span></label>
+      </div>
+    </fieldset>
+    <fieldset><legend>Mecz</legend>
+      <div class="pola">
+        <label>Nasz klub<input name="klub" value="Zimorodek" maxlength="22"></label>
+        <label>Rywal<input name="rywal" value="Kometa Łąkowo" maxlength="22"></label>
+        <label data-dla="zapowiedz sklad wynik gol">Gdzie gramy<select name="gdzie"><option value="dom">U siebie</option><option value="wyjazd">Na wyjeździe</option></select></label>
+        <label>Rozgrywki<input name="liga" value="Klasa A, 14. kolejka" maxlength="34"></label>
+        <label data-dla="zapowiedz sklad">Dzień<input name="dzien" value="Sobota 13.03" maxlength="18"></label>
+        <label data-dla="zapowiedz sklad">Godzina<input name="godz" value="15:00" maxlength="6"></label>
+        <label class="cale" data-dla="zapowiedz">Miejsce<input name="miejsce" value="Boisko przy Stawowej 4" maxlength="40"></label>
+        <label data-dla="gol wynik">Nasze gole<input name="my" type="number" min="0" max="29" value="3" inputmode="numeric"></label>
+        <label data-dla="gol wynik">Gole rywala<input name="oni" type="number" min="0" max="29" value="1" inputmode="numeric"></label>
+        <label data-dla="gol">Strzelec<input name="strzelec" value="Adrian Pliszka" maxlength="26"></label>
+        <label data-dla="gol">Minuta<input name="minuta" value="67" maxlength="5"></label>
+        <label class="cale" data-dla="wynik">Bramki dla nas <small>każdy strzelec w nowej linii, najwyżej 5</small><textarea name="bramki" rows="3">Pliszka 12’, 67’
+Rudzik 81’</textarea></label>
+        <label class="cale" data-dla="sklad">Skład <small>numer i nazwisko, każdy zawodnik w nowej linii</small><textarea name="sklad" rows="11">1 Nurek
+2 Czajka
+4 Bielik
+5 Drozd
+3 Kulik
+6 Szpak
+8 Pliszka
+10 Rudzik
+7 Jaskółka
+11 Zięba
+9 Dudek</textarea></label>
+        <label class="cale" data-dla="tabela">Tabela <small>drużyna i punkty, każda w nowej linii, najwyżej 10</small><textarea name="tabela" rows="8">Błysk Młynki 35
+Zimorodek 34
+Granit Zagórze 29
+Kometa Łąkowo 27
+Tęcza Podlesie 22
+Wicher Olszyna 18
+Iskra Dąbrowa 13
+Fala Zalewki 9</textarea></label>
+      </div>
+    </fieldset>
+    <fieldset><legend>Barwy, zdjęcie i partnerzy</legend>
+      <div class="pola">
+        <label>Kolor główny<input name="k1" type="color" value="#0B4FB3"></label>
+        <label>Kolor dodatkowy<input name="k2" type="color" value="#FF7A1F"></label>
+        <label class="cale">Partnerzy <small>po przecinku, najwyżej 4</small><input name="partnerzy" value="Pizzeria Bella, Serwis Ósemka, Mydlarnia Oliwka" maxlength="90"></label>
+        <label class="cale" data-dla="zapowiedz gol sklad">Zdjęcie zamiast ptaka <small>zostaje na Twoim urządzeniu, strona nigdzie go nie wysyła</small><input name="foto" type="file" accept="image/*"></label>
+      </div>
+    </fieldset>
+    <button type="reset" class="lekki">Przywróć przykład</button>
+  </form>
+</main>
+<footer class="koniec">
+  <p>Dla klubu robię taki zestaw z jego herbem, logotypami partnerów i układem dopasowanym do profilu. <a href="./#kontakt">Napisz, czego potrzebuje Twój klub</a>.</p>
+  <p>KS Zimorodek, rywale, zawodnicy i partnerzy na przykładach są wymyśleni.</p>
+</footer>
+<script>
+(function(){
+'use strict';
+var k=document.getElementById('k'),c=k.getContext('2d'),f=document.getElementById('f'),stan=document.getElementById('stan');
+var FN='"Sofia Sans Extra Condensed","Arial Narrow",sans-serif',foto=null,W=1080,H=1350,d={},K={};
+var TYPY=['zapowiedz','sklad','gol','wynik','tabela'];
+
+function rgb(h){return [1,3,5].map(function(i){return parseInt(h.substr(i,2),16)})}
+function mix(a,b,t){a=rgb(a);b=rgb(b);return '#'+a.map(function(v,i){return Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')}).join('')}
+function jasn(h){var x=rgb(h).map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*x[0]+.7152*x[1]+.0722*x[2]}
+function kontr(a,b){a=jasn(a);b=jasn(b);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)}
+function napis(tlo){return kontr('#ffffff',tlo)>=kontr(K.ink,tlo)?'#ffffff':K.ink}
+/* kolor dodatkowy tylko tam, gdzie da się go przeczytać */
+function akcent(tlo){return kontr(K.b,tlo)>=2.6?K.b:napis(tlo)}
+
+function font(s,w){c.font=(w||900)+' '+s+'px '+FN}
+function wys(s,w){font(s,w);return c.measureText('H').actualBoundingBoxAscent}
+function szer(t,s,w){font(s,w);return c.measureText(t).width}
+/* największy rozmiar, który mieści się w szerokości i w wysokości wersalika */
+function dop(t,maxW,maxH,w){var s=maxH/(wys(100,w)/100),m=szer(t,s,w);return m>maxW?s*maxW/m:s}
+/* y = górna krawędź wersalików */
+function pisz(t,x,y,s,kol,al,w){font(s,w);c.fillStyle=kol;c.textAlign=al||'left';c.textBaseline='alphabetic';c.fillText(t,x,y+wys(s,w));return wys(s,w)}
+function pole(p,kol){c.beginPath();p.forEach(function(q,i){i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.closePath();c.fillStyle=kol;c.fill()}
+function W_(t){return String(t).trim().toLocaleUpperCase('pl')}
+
+/* zimorodek z kilku kształtów; dziób w prawo, środek ciała w (0,0) */
+function ptak(x,y,sk,kat,p){
+  c.save();c.translate(x,y);c.rotate(kat*Math.PI/180);c.scale(sk,sk);
+  function s(kol,g){c.beginPath();g();c.closePath();c.fillStyle=kol;c.fill()}
+  s(p.ogon,function(){c.moveTo(-300,-52);c.lineTo(-560,-96);c.lineTo(-520,-34);c.lineTo(-575,4);c.lineTo(-290,40)});
+  s(p.brzuch,function(){c.moveTo(-330,-20);c.bezierCurveTo(-190,190,120,214,300,120);c.lineTo(330,-20)});
+  s(p.grzbiet,function(){c.moveTo(-340,-34);c.bezierCurveTo(-180,-150,60,-176,250,-170);c.bezierCurveTo(330,-168,392,-118,408,-34);c.lineTo(250,10);c.bezierCurveTo(60,34,-160,30,-340,-34)});
+  s(p.brzuch,function(){c.moveTo(262,-14);c.lineTo(410,-34);c.bezierCurveTo(410,30,360,96,286,128);c.bezierCurveTo(236,92,230,40,262,-14)});
+  s(p.latka||p.bialy,function(){c.moveTo(280,-26);c.bezierCurveTo(222,-44,158,-14,138,52);c.bezierCurveTo(196,74,262,44,280,-26)});
+  s(p.dziob,function(){c.moveTo(386,-82);c.lineTo(830,2);c.lineTo(398,14)});
+  s(p.dziob2,function(){c.moveTo(398,14);c.lineTo(830,2);c.lineTo(388,52)});
+  s(p.skrzydlo,function(){c.moveTo(150,-92);c.bezierCurveTo(-40,-120,-200,-260,-470,-330);c.bezierCurveTo(-420,-220,-390,-190,-330,-150);c.lineTo(-420,-150);c.bezierCurveTo(-330,-60,-250,-30,-170,-14);c.bezierCurveTo(-60,20,90,10,150,-92)});
+  s(p.pioro,function(){c.moveTo(120,-84);c.bezierCurveTo(-40,-92,-150,-150,-290,-196);c.bezierCurveTo(-210,-96,-80,-36,40,-34)});
+  s(p.bialy,function(){c.arc(322,-84,25,0,7)});s(K.ink,function(){c.arc(328,-82,15,0,7)});
+  c.restore();
+}
+function barwy(tlo){
+  var jas=mix(K.a,'#ffffff',.62),cie=K.ink;
+  return tlo==='b'?{ogon:cie,brzuch:'#ffffff',grzbiet:K.a,bialy:'#ffffff',latka:kontr(K.b,'#ffffff')<1.5?jas:K.b,dziob:cie,dziob2:mix(cie,'#ffffff',.18),skrzydlo:cie,pioro:jas}
+    :tlo==='j'?{ogon:cie,brzuch:K.b,grzbiet:K.a,bialy:'#ffffff',dziob:cie,dziob2:mix(cie,'#ffffff',.18),skrzydlo:mix(K.a,cie,.5),pioro:jas}
+    :{ogon:cie,brzuch:K.b,grzbiet:jas,bialy:'#ffffff',latka:kontr(K.b,'#ffffff')<1.5?mix(K.a,'#ffffff',.3):'#ffffff',dziob:cie,dziob2:mix(cie,'#ffffff',.2),skrzydlo:'#ffffff',pioro:mix(K.a,'#ffffff',.3)};
+}
+function obraz(p){ /* zdjęcie przycięte do wielokąta */
+  c.save();c.beginPath();p.forEach(function(q,i){i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.closePath();c.clip();
+  var xs=p.map(function(q){return q[0]}),ys=p.map(function(q){return q[1]}),x=Math.min.apply(0,xs),y=Math.min.apply(0,ys),w=Math.max.apply(0,xs)-x,h=Math.max.apply(0,ys)-y;
+  var s=Math.max(w/foto.width,h/foto.height);
+  c.drawImage(foto,x+(w-foto.width*s)/2,y+(h-foto.height*s)*.35,foto.width*s,foto.height*s);c.restore();
+}
+
+function partnerzy(){ /* biały pas na dole; zwraca jego górną krawędź */
+  var l=d.partnerzy.split(',').map(function(t){return t.trim()}).filter(Boolean).slice(0,4),dol=d.fmt==='relacja'?250:0,h=l.length?104:0,y=H-dol-h;
+  if(!l.length)return H-dol;
+  c.fillStyle='#fff';c.fillRect(0,y,W,h);if(kontr(K.b,'#ffffff')<1.5){c.fillStyle=K.a;c.fillRect(0,y,W,6)}
+  var s=46,luz=40,sum;
+  do{sum=l.reduce(function(a,t){return a+szer(t,s,700)},0);if(sum+luz*(l.length-1)<=W-2*M)break;s-=1}while(s>20);
+  var odst=l.length>1?(W-2*M-sum)/(l.length-1):0,x=l.length>1?M:(W-sum)/2;
+  l.forEach(function(t){pisz(t,x,y+(h-wys(s,700))/2,s,K.ink,'left',700);x+=szer(t,s,700)+odst});
+  return y;
+}
+var M=72;
+function gorna(){return d.fmt==='relacja'?250:M}
+function pary(){return d.gdzie==='dom'?[d.klub,d.rywal]:[d.rywal,d.klub]}
+
+var R={
+zapowiedz:function(){
+  c.fillStyle=K.a;c.fillRect(0,0,W,H);
+  var g=gorna(),dol=partnerzy(),pas=168,py=dol-pas,nT=napis(K.a);
+  /* dół: nazwy, pas z terminem */
+  var p=pary(),s2=dop(W_(p[1]),W-2*M,176),h2=wys(s2),y2=py-52-h2,s1=dop(W_(p[0]),W-2*M,176),h1=wys(s1),y1=y2-44-h1;
+  var szczyt=y1-(foto?116:60);
+  if(foto)obraz([[0,0],[W,0],[W,szczyt-120],[0,szczyt]]);
+  else{
+    pole([[W*.42,0],[W,0],[W,szczyt-60]],mix(K.a,K.ink,.34));
+    var sk=Math.min(1.02,(szczyt-g)/640);ptak(W*.46,g+(szczyt-g)*.40,sk,33,barwy('a'));
+  }
+  
+  
+  pisz(d.liga,M,y1-40-wys(50,700),50,nT,'left',700);
+  [[p[0],y1,s1],[p[1],y2,s2]].forEach(function(q){pisz(W_(q[0]),M,q[1],q[2],q[0]===d.klub?nT:mix(K.a,'#ffffff',jasn(K.a)>.5?0:.62))});
+  c.fillStyle=K.b;c.fillRect(0,py,W,pas);
+  var nb=napis(K.b),sg=dop(d.godz,330,104),sd=dop(W_(d.dzien),W-2*M-szer(d.godz,sg)-56,70);
+  pisz(d.godz,W-M,py+(pas-wys(sg))/2,sg,nb,'right');
+  var hh=wys(sd)+18+wys(44,700),yy=py+(pas-hh)/2;
+  pisz(W_(d.dzien),M,yy,sd,nb);
+  pisz(d.miejsce,M,yy+wys(sd)+18,Math.min(44,dop(d.miejsce,W-2*M-szer(d.godz,sg)-56,60,700)),nb,'left',700);
+},
+sklad:function(){
+  var t=mix(K.a,'#ffffff',.86);c.fillStyle=t;c.fillRect(0,0,W,H);
+  var g=gorna(),dol=partnerzy();
+  if(foto)obraz([[W*.60,0],[W,0],[W,dol],[W*.70,dol]]);
+  else{pole([[W*.66,0],[W,0],[W,dol],[W*.80,dol]],K.a);ptak(W*.80,g+(dol-g)*.40,1.02,84,barwy('a'));}
+  var st=dop('SKŁAD',W*.52,190);var ht=pisz('SKŁAD',M-6,g,st,K.a);
+  var l=d.sklad.split('\n').map(function(x){return x.trim()}).filter(Boolean).slice(0,11);
+  var y0=g+ht+54,stopka=d.dzien+', '+d.godz+', '+d.rywal,ys=dol-46-wys(42,700),kr=(ys-40-y0)/Math.max(l.length,1),s=Math.min(kr/ (wys(100)/100)*.72,92);
+  l.forEach(function(x,i){var m=x.match(/^(\d+)\s+(.*)$/)||[0,'',x],y=y0+i*kr;
+    pisz(m[1],M+78,y,s,akcentCiemny(t),'right');pisz(m[2],M+108,y,Math.min(s,dop(m[2],W*.42,300)),K.ink)});
+  pisz(stopka,M,ys,Math.min(42,dop(stopka,W*.62,60,700)),K.ink,'left',700);
+},
+gol:function(){
+  c.fillStyle=K.b;c.fillRect(0,0,W,H);
+  var g=gorna(),dol=partnerzy(),nb=napis(K.b),n=Math.max(1,Math.min(9,+d.my||1)),t='G'+'O'.repeat(n)+'L';
+  var pas=330,py=dol-pas;
+  var s=dop(t,W-2*M,460),h=wys(s);
+  pisz(t,W/2,g,s,'#ffffff'===nb?'#ffffff':K.ink,'center');
+  var od=g+h+30;
+  if(foto)obraz([[0,od+70],[W,od],[W,py],[0,py]]);
+  else ptak(W*.45,od+(py-od)*.74,Math.min(1.12,(py-od)*.74/425),14,barwy('b'));
+  c.fillStyle=K.a;c.fillRect(0,py,W,pas);
+  var na=napis(K.a),m=d.minuta.replace(/[^\d+]/g,'')+'’',sm=dop(m,300,190);
+  pisz(m,W-M,py+(pas-wys(sm))/2,sm,akcent(K.a),'right');
+  var mx=W-2*M-szer(m,sm)-50,sn=dop(d.strzelec,mx,104),p=pary(),wyn=p[0]+' '+(d.gdzie==='dom'?d.my+':'+d.oni:d.oni+':'+d.my)+' '+p[1],sw=Math.min(54,dop(wyn,mx,90,700)),hh=wys(sn)+34+wys(sw,700),yy=py+(pas-hh)/2;
+  pisz(d.strzelec,M,yy,sn,na);pisz(wyn,M,yy+wys(sn)+34,sw,na,'left',700);
+},
+wynik:function(){
+  c.fillStyle=K.a;c.fillRect(0,0,W,H);
+  var g=gorna(),dol=partnerzy(),dom=d.gdzie==='dom',p=pary(),w=dom?[+d.my||0,+d.oni||0]:[+d.oni||0,+d.my||0];
+  /* skos dzieli pole na dwie drużyny, strona rywala jest ciemna */
+  if(dom)pole([[W*.58,0],[W,0],[W,dol],[W*.42,dol]],K.ink);else pole([[0,0],[W*.58,0],[W*.42,dol],[0,dol]],K.ink);
+  var lewo=dom?K.a:K.ink,prawo=dom?K.ink:K.a;
+  pisz(d.liga,M,g,50,napis(lewo),'left',700);
+  pisz('Koniec meczu',W-M,g,50,napis(prawo),'right',700);
+  var l=d.bramki.split('\n').map(function(x){return x.trim()}).filter(Boolean).slice(0,5),kr=62,hb=l.length*kr;
+  var yb=dol-54-Math.max(hb,kr),sN=Math.min(dop(W_(p[0]),W*.42-M-10,92),dop(W_(p[1]),W*.42-M-10,92)),yN=yb-40-wys(sN);
+  var y0=g+110,hc=Math.min(yN-50-y0,620),yc=y0+(yN-50-y0-hc)/2;
+  [0,1].forEach(function(i){var t=String(w[i]),nasz=(i===0)===dom,s=dop(t,W*.40,hc),x=i?W-M-W*.19:M+W*.19,tlo=nasz?K.a:K.ink;
+    pisz(t,x,yc+(hc-wys(s))/2,s,nasz?akcent(tlo):mix(K.ink,'#ffffff',.78),'center')});
+  pisz(W_(p[0]),M,yN,sN,napis(lewo));pisz(W_(p[1]),W-M,yN,sN,napis(prawo),'right');
+  l.forEach(function(x,i){pisz(x,dom?M:W-M,yb+i*kr,Math.min(50,dop(x,W*.36,60,700)),napis(K.a),dom?'left':'right',700)});
+},
+tabela:function(){
+  var t=K.ink;c.fillStyle=t;c.fillRect(0,0,W,H);
+  var g=gorna(),dol=partnerzy();
+  var s=dop('TABELA',W*.62,230),h=pisz('TABELA',M-6,g,s,'#ffffff');
+  pisz(d.liga,M,g+h+34,54,'#ffffff','left',700);
+  c.save();c.beginPath();c.rect(0,0,W,g+h+120);c.clip();var bt=barwy('a');bt.dziob='#ffffff';bt.dziob2=mix(K.ink,'#ffffff',.6);ptak(W*.90,g-20,.60,104,bt);c.restore();
+  var l=d.tabela.split('\n').map(function(x){return x.trim()}).filter(Boolean).slice(0,10).map(function(x){var m=x.match(/^(.*?)\s+(-?\d+)$/);return m?[m[1],m[2]]:[x,'']});
+  var y0=g+h+34+wys(54,700)+58,kr=Math.min((dol-44-y0)/Math.max(l.length,1),130),sz=Math.min(kr*.66/(wys(100)/100)*.82,84);
+  l.forEach(function(x,i){var y=y0+i*kr,my=W_(x[0])===W_(d.klub),kol='#ffffff';
+    if(my){var wyr=kontr(K.b,t)<2?K.a:K.b;pole([[0,y],[W-M-44,y],[W-4,y+kr*.5],[W-M-44,y+kr],[0,y+kr]],wyr);kol=napis(wyr)}
+    var yt=y+(kr-wys(sz))/2;
+    pisz(String(i+1),M+56,yt,sz,kol,'right');pisz(x[0],M+96,yt,Math.min(sz,dop(x[0],W*.56,200)),kol);
+    pisz(x[1],W-M-60,yt,sz,kol,'right');
+  });
+}
+};
+function akcentCiemny(t){var x=K.b;for(var i=0;i<8&&kontr(x,t)<3;i++)x=mix(x,K.ink,.16);return x}
+
+function czytaj(){var o={};new FormData(f).forEach(function(v,n){if(typeof v==='string')o[n]=v});return o}
+function rysuj(typ){
+  d=czytaj();typ=typ||d.typ;d.klub=d.klub.trim()||'Nasz klub';d.rywal=d.rywal.trim()||'Rywal';
+  W=1080;H=d.fmt==='relacja'?1920:1350;k.width=W;k.height=H;
+  K={a:d.k1,b:d.k2,ink:mix(d.k1,'#03060D',.82)};
+  R[typ]();partnerzy();
+  k.setAttribute('aria-label','Podgląd grafiki: '+typ+', '+pary().join(' – '));
+}
+function pokazPola(){var t=f.elements.typ.value;f.querySelectorAll('[data-dla]').forEach(function(e){e.hidden=e.dataset.dla.split(' ').indexOf(t)<0})}
+function odswiez(){pokazPola();rysuj()}
+function nazwa(t){return (d.klub+'-'+t+'-'+d.fmt).toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[^a-z0-9]+/g,'-')+'.png'}
+function zapisz(t){return new Promise(function(ok){rysuj(t);k.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nazwa(t);document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);ok()},350)},'image/png')})}
+
+f.addEventListener('input',function(e){if(e.target.name!=='foto')odswiez()});
+f.addEventListener('submit',function(e){e.preventDefault()});
+f.addEventListener('reset',function(){foto=null;setTimeout(odswiez,0)});
+f.elements.foto.addEventListener('change',function(e){var p=e.target.files[0];if(!p){foto=null;return odswiez()}
+  var u=URL.createObjectURL(p),i=new Image();i.onload=function(){foto=i;odswiez();stan.textContent=''};i.onerror=function(){foto=null;stan.textContent='Nie mogę otworzyć tego pliku. Wybierz zdjęcie JPG albo PNG.'};i.src=u});
+document.getElementById('pobierz').onclick=function(){zapisz(f.elements.typ.value).then(function(){stan.textContent='Grafika jest w pobranych plikach.'})};
+document.getElementById('wszystkie').onclick=async function(){for(var i=0;i<TYPY.length;i++)await zapisz(TYPY[i]);rysuj();stan.textContent='Pięć grafik jest w pobranych plikach.'};
+
+var q=new URLSearchParams(location.search);
+['typ','fmt','gdzie','my','oni','klub','rywal','k1','k2'].forEach(function(n){if(q.has(n)&&f.elements[n])f.elements[n].value=q.get(n)});
+if(q.has('sam'))document.body.classList.add('sam');
+odswiez();
+var pl='AĄĆĘŁŃÓŚŹŻaąćęłńóśźż0123456789:’';
+Promise.all([document.fonts.load('900 100px "Sofia Sans Extra Condensed"',pl),document.fonts.load('700 100px "Sofia Sans Extra Condensed"',pl)]).then(odswiez,odswiez);
+})();
+</script>
+</body>
+</html>
