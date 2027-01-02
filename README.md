@@ -1,6 +1,6 @@
-# Solid Digital — autorskie próbki portfolio
+# Velkadra — autorskie próbki portfolio
 
-Publiczne narzędzia Veyrelo oraz demonstracje CloudCode Studio. Zobacz, jak przygotowujemy dane przed importem do sklepu. W przykładach znajdziesz fikcyjne pliki wejściowe, raporty i wyniki prób na środowisku testowym.
+Publiczne narzędzia Veyrelo oraz demonstracje Velkadra. Zobacz, jak przygotowujemy dane przed importem do sklepu. W przykładach znajdziesz fikcyjne pliki wejściowe, raporty i wyniki prób na środowisku testowym.
 
 **[Otwórz portfolio w GitHub Pages](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/)**
 
@@ -22,7 +22,7 @@ Veyrelo pomaga sprawdzić dane produktowe przed importem do sklepu. Tester CSV d
 | Sprawdź promocje i ceny bazowe Shopera | [Porównaj dwa XML i opcjonalny eksport CSV sklepu](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/proba-xml-ceny-shoper/) |
 | Wykryj zduplikowane kody przed importem do Base | [Porównaj SKU i EAN z arkusza oraz eksportu katalogu](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/veyrelo/kontrola-identyfikatorow/) |
 
-[Dokumentacja i testy Veyrelo](veyrelo/README.md) · [Zapytania o dostosowanie lub wdrożenie przez CloudCode Studio](https://useme.com/pl/roles/contractor/cloudcode-studio,633782/)
+[Dokumentacja i testy Veyrelo](veyrelo/README.md) · [Zapytania o dostosowanie lub wdrożenie przez Velkadra](https://useme.com/pl/roles/contractor/cloudcode-studio,633782/)
 
 [Zadaj publiczne pytanie o Veyrelo na GitHubie](https://github.com/soliddigitalpolska-create/soliddigitalpolska-create/issues/new/choose).
 
@@ -46,7 +46,7 @@ Masz próbkę CSV lub XML do indywidualnego sprawdzenia? [Diagnoza do 10 produkt
 
 **22.11.2026 — trzy nowe, przetestowane demonstracje**
 
-- [Krótkie portfolio CloudCode Studio](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/cloudcode-pilots/)
+- [Krótkie portfolio Velkadra](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/cloudcode-pilots/)
 - [Autorski baner i roll-up: dwie palety, marginesy i eksport SVG](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/cloudcode-pilots/moto-baner-rollup-20261122/)
 - [Film produktowy 15 s: własny model 3D, kamera, napisy i audio](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/cloudcode-pilots/product-motion-20261122/)
 - [Kontrola checkoutu i eksportu: kaucja, waluta, duplikaty, 20 testów](https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/cloudcode-pilots/checkout-reconcile-20261122/)

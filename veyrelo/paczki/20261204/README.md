@@ -1,6 +1,6 @@
 # Veyrelo — przenośne porównanie cen CSV
 
-Bezpłatne narzędzie CloudCode Studio. Porównuje dwie listy cen po SKU lub EAN/GTIN. Wyjątki wymagają decyzji użytkownika; raport nie zmienia cen w sklepie.
+Bezpłatne narzędzie Velkadra. Porównuje dwie listy cen po SKU lub EAN/GTIN. Wyjątki wymagają decyzji użytkownika; raport nie zmienia cen w sklepie.
 
 ## Najprostszy start
 

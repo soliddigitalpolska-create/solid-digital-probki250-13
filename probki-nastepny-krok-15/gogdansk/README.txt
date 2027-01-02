@@ -1,4 +1,4 @@
-SOLID DIGITAL / WŁASNA DEMONSTRACJA TURYSTYCZNA
+VELKADRA / WŁASNA DEMONSTRACJA TURYSTYCZNA
 
 Fikcyjna marka: Szlak Motławy. Programy i ceny wyłącznie demonstracyjne.
 Brak klienta, wyników kampanii, prawdziwych rezerwacji oraz płatności.

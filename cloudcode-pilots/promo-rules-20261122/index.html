@@ -1,8 +1,8 @@
-<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2+1 czy piąta za pół ceny? · CloudCode Studio</title>
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2+1 czy piąta za pół ceny? · Velkadra</title>
 <meta name="description" content="Kalkulator promocji dla sklepu. Porównaj 2+1, rabat na jedną piątą sztukę i rabat na każdą piątą, z wykluczeniem wybranych produktów.">
 <link rel="canonical" href="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/cloudcode-pilots/promo-rules-20261122/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="CloudCode Studio">
+<meta property="og:site_name" content="Velkadra">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:url" content="https://soliddigitalpolska-create.github.io/solid-digital-probki250-13/cloudcode-pilots/promo-rules-20261122/">
 <meta property="og:title" content="Kalkulator promocji. 2+1 czy co piąta za pół ceny?">
@@ -12,7 +12,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <style>:root{color-scheme:light;font:16px/1.6 system-ui;color:#152b35;background:#edf3ef}*{box-sizing:border-box}body{margin:0;padding:clamp(18px,5vw,64px)}main{max-width:1040px;margin:auto}small{letter-spacing:.09em;text-transform:uppercase}h1{font-size:clamp(32px,6vw,64px);line-height:1.05;max-width:850px}h1 span{color:#26765a}p{max-width:780px}.box{background:white;border:1px solid #cfdbd3;border-radius:20px;padding:24px;margin:20px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}label{display:block}input,select,button{font:inherit;padding:10px;border:1px solid #abc0b3;border-radius:9px;max-width:100%}input[type=number]{width:110px}button{background:#174e39;color:white;cursor:pointer}strong.total{font-size:42px;display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#132b22;color:#d9ffe7;padding:20px;border-radius:12px}a{color:#174e39}.note{font-size:14px}</style>
-<main><small>CloudCode Studio / autorskie demo / fikcyjny koszyk</small><h1>Ten sam koszyk.<br><span>Trzy różne rabaty.</span></h1><p>Ustal, co dokładnie oznacza „piąta sztuka za 50%”. Zobacz różnicę między jednym rabatem a powtarzaniem go na każde pięć sztuk. To kalkulator zasad — nie aplikacja Shopify i nie dowód działania promocji w kasie.</p>
+<main><small>Velkadra / autorskie demo / fikcyjny koszyk</small><h1>Ten sam koszyk.<br><span>Trzy różne rabaty.</span></h1><p>Ustal, co dokładnie oznacza „piąta sztuka za 50%”. Zobacz różnicę między jednym rabatem a powtarzaniem go na każde pięć sztuk. To kalkulator zasad — nie aplikacja Shopify i nie dowód działania promocji w kasie.</p>
 <section class="box"><h2>Fikcyjne produkty</h2><div class="grid"><div><h3>Produkt A · 100,00 zł</h3><label>Liczba sztuk A <input id="qa" type="number" min="0" max="100" value="10"></label><label><input type="checkbox" id="ea" checked> Produkt A bierze udział w promocji</label></div><div><h3>Produkt B · 60,00 zł</h3><label>Liczba sztuk B <input id="qb" type="number" min="0" max="100" value="0"></label><label><input type="checkbox" id="eb" checked> Produkt B bierze udział w promocji</label></div></div>
 <p><label>Reguła promocji <select id="rule"><option value="two-plus-one">2+1 — co trzy sztuki jedna gratis</option><option value="fifth-once">Piąta za 50% — jeden rabat na koszyk</option><option value="every-fifth">Co piąta za 50% — rabat powtarzany</option></select></label></p><button id="run">Przelicz koszyk</button></section>
 <section class="box" aria-live="polite"><h2>Wynik według wybranej zasady</h2><div class="grid"><div>Do zapłaty <strong class="total" id="total">—</strong></div><div>Rabat <strong class="total" id="discount">—</strong></div></div><p id="explain"></p><pre id="json"></pre></section>
@@ -20,7 +20,7 @@
 <section class="box" id="wycena" aria-labelledby="wycena-promocji">
   <h2 id="wycena-promocji">Próba reguły dla Twojego sklepu</h2>
   <p>Opisz jedną planowaną promocję. Możemy przygotować tabelę fikcyjnych koszyków z oczekiwaną kwotą, progiem rabatu i przypadkiem produktu wyłączonego z promocji. Tabela pomaga sprawdzić konfigurację przed startem kampanii.</p>
-  <p><a href="mailto:solid.digital.polska@gmail.com?subject=Test%20regu%C5%82y%20promocji%20%7C%20CloudCode%20Studio&amp;body=Dzie%C5%84%20dobry%2C%0D%0A%0D%0AProsz%C4%99%20o%20wycen%C4%99%20przygotowania%20scenariuszy%20dla%20jednej%20promocji.%0D%0APlatforma%20sklepu%3A%0D%0AJak%20ma%20dzia%C5%82a%C4%87%20rabat%3A%0D%0APrzyk%C5%82ad%20koszyka%20i%20oczekiwana%20kwota%3A%0D%0AOczekiwany%20termin%3A%0D%0A">Zapytaj o wycenę scenariuszy promocji</a> · <a href="https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/cloudcode-promocje-qa-1.1-2026-12-03">Pobierz lokalny kalkulator 1.1 i testy</a></p>
+  <p><a href="mailto:solid.digital.polska@gmail.com?subject=Test%20regu%C5%82y%20promocji%20%7C%20Velkadra&amp;body=Dzie%C5%84%20dobry%2C%0D%0A%0D%0AProsz%C4%99%20o%20wycen%C4%99%20przygotowania%20scenariuszy%20dla%20jednej%20promocji.%0D%0APlatforma%20sklepu%3A%0D%0AJak%20ma%20dzia%C5%82a%C4%87%20rabat%3A%0D%0APrzyk%C5%82ad%20koszyka%20i%20oczekiwana%20kwota%3A%0D%0AOczekiwany%20termin%3A%0D%0A">Zapytaj o wycenę scenariuszy promocji</a> · <a href="https://github.com/soliddigitalpolska-create/solid-digital-probki250-13/releases/tag/cloudcode-promocje-qa-1.1-2026-12-03">Pobierz lokalny kalkulator 1.1 i testy</a></p>
 </section></main>
 <script type="module">
   import { calculate } from './promotion.mjs';

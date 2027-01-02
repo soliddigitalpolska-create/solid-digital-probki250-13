@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Próbki kwalifikacji WooCommerce | CloudCode Studio</title>
+  <title>Próbki kwalifikacji WooCommerce | Velkadra</title>
   <style>
     :root{font-family:Inter,system-ui,sans-serif;color:#1b2826;background:#f6f5f0;line-height:1.6;font-synthesis:none;--dark:#173630;--ink:#233b36;--muted:#4e615a;--line:#ced9d1;--paper:#fff;--green:#006754}
     *{box-sizing:border-box}
@@ -41,7 +41,7 @@
 <body>
   <header>
     <div class="wrap">
-      <p class="brand">CloudCode Studio</p>
+      <p class="brand">Velkadra</p>
       <h1>Próbka kwalifikacji WooCommerce</h1>
       <p id="intro">Przegląd domen z obserwacją, sposobem weryfikacji i eksportem do kolejki.</p>
     </div>
@@ -155,7 +155,7 @@
     function render() {
       const profile = profiles[profileInput.value];
       document.getElementById('intro').textContent = profile.intro;
-      document.title = `${profile.label} | CloudCode Studio`;
+      document.title = `${profile.label} | Velkadra`;
       const inquiry = new URLSearchParams({subject: `Kwalifikacja WooCommerce — ${profile.label}`});
       document.getElementById('inquiry').href = `mailto:solid.digital.polska@gmail.com?${inquiry.toString().replaceAll('+', '%20')}`;
       visibleRows = profile.rows.filter((row) => severityInput.value === 'all' || severityInput.value === row[2]);
